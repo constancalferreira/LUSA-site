@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{if(Math.min(screen.width,window.innerWidth)<=720&&location.search.indexOf('desktop')<0&&location.protocol!=='about:'){location.replace('mobile.html');}}catch(e){}</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath fill='%23111111' d='M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#111111">
+<style>
+  :root{
+    --ink-c:#111111; --charcoal:#2E2D2B; --smoke:#6F6C66; --fog:#B9B5AC; --bone:#E4DED2; --paper:#F4F0E6;
+    --bg:#111111; --panel:#2E2D2B; --ink:#F4F0E6; --teal:#F4F0E6; --teal-soft:rgba(244,240,230,0.09);
+    --gold:#B9B5AC; --muted:#B9B5AC; --line:rgba(244,240,230,0.16);
+    --display:'Archivo','Arial Black',sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:80px; color-scheme:dark;}
+  body{
+    margin:0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"), var(--bg); color:var(--ink);
+    font-family:var(--body); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:var(--display); font-stretch:125%; font-weight:800; letter-spacing:0.01em; margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+  @media (max-width:720px){.wrap{padding:0 22px;}}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:40; background:rgba(17,17,17,0.9);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding-top:20px; padding-bottom:20px;}
+  
+  .logo{display:inline-flex; align-items:center; gap:.33em; font-family:'Archivo','Arial Black',sans-serif; font-stretch:125%; font-weight:800;
+    letter-spacing:.04em; text-transform:uppercase; font-size:26px; line-height:1; color:inherit; text-decoration:none;}
+  .logo svg{height:1.12em; width:.93em; flex:none; fill:currentColor;}
+  .logo span{display:block; padding-top:.04em;}
+
+  .nav-inner .logo{font-size:22px; color:var(--paper);}
+  nav.links{display:flex; gap:34px; font-size:14px; color:var(--muted);}
+  nav.links a{text-decoration:none; transition:color .2s ease;}
+  nav.links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-size:13px; font-weight:600; background:var(--paper); color:var(--ink-c);
+    padding:10px 18px; border-radius:10px; text-decoration:none;
+  }
+  @media (max-width:860px){nav.links{display:none;}}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-block; background:var(--paper); color:var(--ink-c); border:none; padding:14px 24px;
+    font-family:var(--body); font-weight:600; font-size:14px; text-decoration:none;
+    border-radius:10px; cursor:pointer; white-space:nowrap; transition:background .2s ease;
+  }
+  .btn:hover{background:var(--bone);}
+  .btn-text{font-size:14px; font-weight:600; color:var(--teal); text-decoration:underline; text-underline-offset:4px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 64px;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:72px; align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr; gap:44px;}}
+  .hero h1{font-size:clamp(34px, 4.8vw, 62px); line-height:1.06; max-width:12ch;}
+  .hero p.sub{margin-top:26px; font-size:18px; color:var(--muted); max-width:40ch; line-height:1.6;}
+  .hero-actions{margin-top:36px; display:flex; align-items:center; gap:28px; flex-wrap:wrap;}
+  .hero-img{aspect-ratio:4/5; overflow:hidden; border-radius:10px;}
+  .hero-img img{width:100%; height:100%; object-fit:cover;}
+
+  .drop-bar{
+    margin-top:72px; padding-top:30px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+  }
+  .xcountdown{display:flex; gap:26px;}
+  .xcountdown .num{font-family:var(--body); font-weight:600; font-size:28px; line-height:1; font-variant-numeric:tabular-nums;}
+  .xcountdown .lab{font-size:11px; color:var(--muted); margin-top:6px;}
+  .drop-bar .note{font-size:13.5px; color:var(--muted); max-width:44ch;}
+
+  /* ---------- Philosophy ---------- */
+  .philosophy{padding:120px 0 100px;}
+  .philosophy h2{font-size:clamp(30px,3.8vw,48px); max-width:16ch; line-height:1.12;}
+  .philosophy .body-col{display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-top:40px; align-items:start;}
+  @media (max-width:820px){.philosophy .body-col{grid-template-columns:1fr; gap:22px;}}
+  .philosophy p.lede{font-size:17px; color:var(--muted); max-width:44ch; line-height:1.65;}
+  .philosophy a.link{display:inline-block; margin-top:20px; font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:4px; color:var(--teal);}
+
+  /* ---------- Founders ---------- */
+  .founders{padding:20px 0 120px;}
+  .founders-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:72px; align-items:center;}
+  @media (max-width:900px){.founders-grid{grid-template-columns:1fr; gap:36px;}}
+  .founders h2{font-size:clamp(26px,3vw,36px); margin-bottom:22px; max-width:18ch; line-height:1.18;}
+  .founders p.body{font-size:15.5px; color:var(--muted); line-height:1.7; max-width:48ch;}
+  .founders p.body + p.body{margin-top:16px;}
+  .founders-img{aspect-ratio:5/4; overflow:hidden; border-radius:10px;}
+  .founders-img img{width:100%; height:100%; object-fit:cover;}
+
+  /* ---------- Made to order ---------- */
+  .mto{padding:110px 0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"), var(--panel);}
+  .mto-grid{display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start;}
+  @media (max-width:900px){.mto-grid{grid-template-columns:1fr; gap:36px;}}
+  .mto h2{font-size:clamp(28px,3.4vw,42px); max-width:15ch; line-height:1.14; margin-bottom:22px;}
+  .mto p.body{font-size:16px; color:var(--muted); line-height:1.7; max-width:46ch;}
+  .spec-list{display:flex; flex-direction:column;}
+  .spec-row{display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-top:1px solid var(--line); font-size:14.5px;}
+  .spec-row:last-child{border-bottom:1px solid var(--line);}
+  .spec-row .k{color:var(--muted);}
+  .spec-row .v{font-weight:600; text-align:right;}
+
+
+  /* ---------- Shop ---------- */
+  .shop{padding:110px 0 30px;}
+  .shop-head{max-width:620px; margin-bottom:56px;}
+  .shop-head h2{font-size:clamp(30px,3.8vw,46px); line-height:1.12; max-width:15ch;}
+  .shop-head p{margin-top:20px; font-size:16.5px; color:var(--muted); line-height:1.65; max-width:50ch;}
+  .pgroup{margin-bottom:52px;}
+  .pgroup h3{font-size:22px; margin-bottom:4px;}
+  .pgroup .gsub{font-size:14px; color:var(--muted); margin-bottom:20px;}
+  .pgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:900px){.pgrid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.pgrid{grid-template-columns:1fr;}}
+  .pcard{display:block; align-self:start; width:100%; text-align:left; background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer;}
+  .pcard .pv{background:var(--panel); border-radius:16px; aspect-ratio:4/3; overflow:hidden; transition:background .2s ease;}
+  .pcard:hover .pv{background:var(--teal-soft);}
+  .pcard:focus-visible{outline:2px solid var(--teal); outline-offset:4px; border-radius:16px;}
+  .pv svg{width:100%; height:100%; display:block;}
+  .pcard .pt{margin-top:14px;}
+  .pcard .pn{font-weight:600; font-size:16px;}
+  .pcard .pdsc{font-size:13.5px; color:var(--muted); margin-top:4px; line-height:1.5;}
+  .pcard .pp{display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; font-size:13px; color:var(--muted);}
+  .pcard .pp b{font-family:var(--body); font-size:21px; font-weight:500; color:var(--ink);}
+
+  dialog.pdlg{border:0; padding:0; border-radius:16px; background:var(--bg); color:var(--ink); width:min(1060px,calc(100% - 40px)); max-height:calc(100dvh - 40px); overflow:auto;}
+  dialog.pdlg::backdrop{background:rgba(17,17,17,0.72);}
+  html.lock{overflow:hidden;}
+  .pd-close{position:absolute; top:12px; right:12px; z-index:6; width:42px; height:42px; border-radius:50%; border:0; background:rgba(17,17,17,0.88); font-size:22px; line-height:1; cursor:pointer; color:var(--ink);}
+  .pd-grid{display:grid; grid-template-columns:1.05fr 0.95fr; position:relative;}
+  @media (max-width:820px){.pd-grid{grid-template-columns:1fr;}}
+  .pd-gallery{padding:20px; background:var(--panel);}
+  .pd-stage{position:relative; aspect-ratio:4/3; background:var(--bg); border-radius:12px; overflow:hidden; touch-action:pan-y;}
+  .pd-slide{position:absolute; inset:0; display:none;}
+  .pd-slide.on{display:block;}
+  .pd-slide svg, .pd-slide img, .pd-slide video{width:100%; height:100%; object-fit:cover; display:block;}
+  .pd-cap{position:absolute; left:12px; bottom:12px; font-size:12px; background:rgba(17,17,17,0.9); padding:5px 10px; border-radius:10px; pointer-events:none;}
+  .pd-nav{color:var(--paper); position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:0; background:rgba(17,17,17,0.88); font-size:20px; line-height:1; cursor:pointer; color:var(--ink); z-index:3;}
+  .pd-nav.prev{left:10px;} .pd-nav.next{right:10px;}
+  .pd-thumbs{display:flex; gap:8px; margin-top:12px; overflow-x:auto; scrollbar-width:none;}
+  .pd-thumbs::-webkit-scrollbar{display:none;}
+  .pd-thumb{flex:0 0 74px; aspect-ratio:4/3; border:2px solid transparent; border-radius:12px; overflow:hidden; padding:0; background:var(--bg); cursor:pointer;}
+  .pd-thumb svg, .pd-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .pd-thumb.on{border-color:var(--teal);}
+  .vph{width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#111a19; color:#e8efed; font-size:13px;}
+  .vph .play{width:58px; height:58px; border-radius:50%; border:1.5px solid rgba(255,255,255,.7); display:flex; align-items:center; justify-content:center;}
+  .pd-info{padding:38px 36px 34px;}
+  @media (max-width:520px){.pd-info{padding:26px 20px 30px;}}
+  .pd-kind{font-family:var(--mono); font-size:12px; color:var(--gold); margin-bottom:6px;}
+  .pd-info h3{font-size:30px; line-height:1.1;}
+  .pd-price{margin-top:12px; font-family:var(--body); font-size:26px; font-weight:500;}
+  .pd-price span{font-family:var(--body); font-size:13px; color:var(--muted); font-weight:400; margin-left:8px;}
+  .pd-desc{margin-top:16px; font-size:15px; color:var(--muted); line-height:1.65;}
+  .pd-specs{margin:20px 0 0; padding:0; list-style:none; font-size:13.5px;}
+  .pd-specs li{display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-top:1px solid var(--line);}
+  .pd-specs li:last-child{border-bottom:1px solid var(--line);}
+  .pd-specs .k{color:var(--muted);} .pd-specs .v{font-weight:600; text-align:right;}
+  .pd-order{margin-top:28px; padding-top:26px; border-top:1px solid var(--line);}
+  .pd-order .lab{font-size:13px; font-weight:600; margin-bottom:8px;}
+  .pd-order .choices{margin-bottom:18px;}
+  .qty{display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:10px;}
+  .qty button{width:44px; height:44px; border:0; background:none; font-size:20px; cursor:pointer; color:var(--ink);}
+  .qty output{min-width:34px; text-align:center; font-weight:600;}
+  .ord-total{display:flex; justify-content:space-between; align-items:baseline; margin:22px 0 8px; font-size:14px;}
+  .ord-total b{font-family:var(--body); font-size:26px; font-weight:500;}
+  .ord-note{font-size:12.5px; color:var(--muted); line-height:1.55; margin-bottom:18px;}
+  .pd-order .btn{width:100%;}
+  .pd-order .linkbtn{display:inline-block; margin-top:14px;}
+  .ord-sum{font-size:13.5px; color:var(--muted); margin-bottom:18px; line-height:1.55;}
+  .hidden{display:none !important;}
+
+  /* ---------- Configurator ---------- */
+  .custom{padding:120px 0 110px;}
+  .custom-head{max-width:620px; margin-bottom:56px;}
+  .custom-head h2{font-size:clamp(30px,3.8vw,46px); line-height:1.12; max-width:15ch;}
+  .custom-head p{margin-top:20px; font-size:16.5px; color:var(--muted); line-height:1.65; max-width:50ch;}
+  .cfg{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;}
+  @media (max-width:980px){.cfg{grid-template-columns:1fr; gap:36px;}}
+  .stage{position:sticky; top:96px;}
+  @media (max-width:980px){.stage{position:static;}}
+  .render{background:var(--panel); border-radius:16px; padding:12px 12px 4px;}
+  .render svg{width:100%; height:auto; display:block; touch-action:none;}
+  .render svg.draggable #artG{cursor:grab;}
+  .render svg.dragging #artG{cursor:grabbing;}
+  .render .hint{font-size:12.5px; color:var(--muted); text-align:center; padding:0 0 12px; min-height:30px;}
+  .readout{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:22px;}
+  @media (max-width:520px){.readout{grid-template-columns:1fr 1fr;}}
+  .readout .k{font-size:12px; color:var(--muted);}
+  .readout .v{font-family:var(--body); font-size:24px; font-weight:500; font-variant-numeric:tabular-nums; margin-top:2px;}
+  .readout .v small{font-family:var(--body); font-size:12px; color:var(--muted); font-weight:400; margin-left:2px;}
+  .foil-wrap{margin-top:26px; padding-top:22px; border-top:1px solid var(--line);}
+  .foil-wrap .cap{font-size:13px; color:var(--muted); margin-bottom:6px;}
+  .foil-wrap svg{width:100%; max-width:380px; height:auto; display:block;}
+  .caveat{margin-top:20px; font-size:12.5px; color:var(--muted); line-height:1.55; max-width:52ch;}
+
+  fieldset{border:0; padding:0; margin:0 0 40px; min-width:0;}
+  legend{padding:0; font-family:var(--body); font-size:21px; font-weight:500; margin-bottom:6px;}
+  .group-sub{font-size:14px; color:var(--muted); margin-bottom:16px; line-height:1.55;}
+  .choice{display:block; cursor:pointer; position:relative;}
+  .choice input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer;}
+  .choice .card{display:block; border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--bg); transition:border-color .2s ease, background .2s ease;}
+  .choice:hover .card{border-color:rgba(244,240,230,0.4);}
+  .choice input:checked + .card{border-color:var(--teal); background:var(--teal-soft);}
+  .choice input:focus-visible + .card{outline:2px solid var(--teal); outline-offset:3px;}
+  .card .t{display:block; font-weight:600; font-size:15px;}
+  .card .m{display:block; font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .card .d{display:block; font-size:13.5px; color:var(--muted); margin-top:8px; line-height:1.55;}
+  .choices{display:grid; gap:10px;}
+  .choices.three{grid-template-columns:repeat(3,1fr);}
+  .choices.three .choice{display:flex;}
+  .choices.three .card{flex:1;}
+  .choices.two{grid-template-columns:1fr 1fr;}
+  .choices.two .choice{display:flex;}
+  .choices.two .card{flex:1;}
+  @media (max-width:520px){.choices.two{grid-template-columns:1fr;}}
+  .size-label{font-size:14px; font-weight:600; margin:26px 0 10px;}
+  @media (max-width:520px){.choices.three{grid-template-columns:1fr;}}
+  .thumb{width:100%; height:auto; max-height:64px; display:block; margin-bottom:10px;}
+
+  .slider{margin-bottom:22px;}
+  .slider .row{display:flex; justify-content:space-between; align-items:baseline; font-size:14px; margin-bottom:8px;}
+  .slider .row output{font-weight:600; font-variant-numeric:tabular-nums;}
+  input[type=range]{width:100%; accent-color:var(--teal); margin:0;}
+
+  .upload-btn{
+    display:inline-block; border:1px dashed rgba(244,240,230,0.4); border-radius:12px; padding:16px 20px;
+    font-size:14px; font-weight:600; cursor:pointer; background:var(--bg); width:100%; text-align:center;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .upload-btn:hover{background:var(--teal-soft); border-color:var(--teal);}
+  .upload-btn span{display:block; font-weight:400; color:var(--muted); font-size:12.5px; margin-top:3px;}
+  #artFile{position:absolute; opacity:0; width:1px; height:1px;}
+  #artFile:focus-visible + label.upload-btn{outline:2px solid var(--teal); outline-offset:3px;}
+  .art-panel{display:none; margin-top:16px;}
+  .art-panel.on{display:block;}
+  .art-file{display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; margin-bottom:18px;}
+  .art-file .name{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .linkbtn{background:none; border:0; padding:0; font:inherit; font-size:13px; color:var(--teal); text-decoration:underline; text-underline-offset:3px; cursor:pointer; white-space:nowrap;}
+  .err{font-size:13px; color:#E8A598; margin-top:10px; min-height:0;}
+
+  /* ---------- Meeting ---------- */
+  .meeting{padding:110px 0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"), var(--panel);}
+  .meeting-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:72px; align-items:start;}
+  @media (max-width:900px){.meeting-grid{grid-template-columns:1fr; gap:44px;}}
+  .meeting h2{font-size:clamp(28px,3.4vw,42px); line-height:1.14; max-width:14ch; margin-bottom:20px;}
+  .meeting p.body{font-size:16px; color:var(--muted); line-height:1.7; max-width:46ch;}
+  .meeting ul{margin:22px 0 0; padding:0; list-style:none; font-size:14.5px; color:var(--muted);}
+  .meeting ul li{padding:10px 0; border-top:1px solid var(--line);}
+  .meeting ul li:last-child{border-bottom:1px solid var(--line);}
+  .summary{margin-top:32px; background:var(--bg); border-radius:12px; padding:22px 24px;}
+  .summary h3{font-size:17px; margin-bottom:10px;}
+  .summary dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:8px 20px; font-size:13.5px;}
+  .summary dt{color:var(--muted);}
+  .summary dd{margin:0; font-weight:600;}
+  .form{background:var(--bg); border-radius:12px; padding:34px;}
+  @media (max-width:520px){.form{padding:24px 20px;}}
+  .form h3{font-size:22px; margin-bottom:6px;}
+  .form .sub{font-size:13.5px; color:var(--muted); margin-bottom:24px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:13px; font-weight:600; margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%; background:transparent; border:1px solid var(--line); color:var(--ink);
+    padding:13px 14px; font-family:var(--body); font-size:14px; border-radius:10px;
+  }
+  .field textarea{min-height:92px; resize:vertical;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--teal); outline-offset:2px;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:520px){.two{grid-template-columns:1fr;}}
+  .form .fine{font-size:12.5px; color:var(--muted); margin-top:14px; line-height:1.5;}
+  .sent{display:none; padding:6px 0;}
+  .sent.on{display:block;}
+  .sent h3{margin-bottom:10px;}
+  .sent p{font-size:14.5px; color:var(--muted); line-height:1.6; margin-bottom:18px;}
+
+  /* ---------- Community ---------- */
+  .community{padding:120px 0 100px;}
+  .community-top{display:grid; grid-template-columns:0.55fr 0.45fr; gap:60px; align-items:end; margin-bottom:56px;}
+  @media (max-width:860px){.community-top{grid-template-columns:1fr; gap:20px;}}
+  .community h2{font-size:clamp(26px,3vw,38px); max-width:16ch; line-height:1.15;}
+  .community p.lede{font-size:15.5px; color:var(--muted); line-height:1.65;}
+  .voice-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:44px;}
+  @media (max-width:860px){.voice-grid{grid-template-columns:1fr; gap:36px;}}
+  .voice-cell{border-top:1px solid var(--line); padding-top:24px;}
+  .voice-cell .name{font-weight:600; font-size:15px;}
+  .voice-cell .role{font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .voice-cell .quote{margin-top:16px; font-family:var(--body); font-weight:500; font-size:17px; line-height:1.5;}
+
+  /* ---------- Journal ---------- */
+  .journal{padding:20px 0 120px;}
+  .journal h2{font-size:clamp(24px,2.6vw,32px); margin-bottom:44px;}
+  .journal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:34px;}
+  @media (max-width:860px){.journal-grid{grid-template-columns:1fr; gap:36px;}}
+  .journal-card img{aspect-ratio:4/3; object-fit:cover; border-radius:10px; margin-bottom:18px; width:100%;}
+  .journal-card .tag{font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:8px;}
+  .journal-card h3{font-size:18px; font-weight:600; line-height:1.35; margin-bottom:8px;}
+  .journal-card p{font-size:13.5px; color:var(--muted); line-height:1.5;}
+
+  /* ---------- Final CTA / waitlist ---------- */
+  .final{padding:110px 0; border-top:1px solid var(--line);}
+  .final h2{font-size:clamp(30px,4.4vw,46px); max-width:16ch; line-height:1.1;}
+  .final p.lede{margin-top:18px; font-size:15.5px; color:var(--muted); max-width:44ch;}
+  .waitlist-form{display:flex; gap:10px; max-width:440px; margin-top:32px;}
+  @media (max-width:520px){.waitlist-form{flex-direction:column;}}
+  .waitlist-form input{
+    flex:1; background:transparent; border:1px solid var(--line); color:var(--ink);
+    padding:14px 16px; font-family:var(--body); font-size:14px; border-radius:10px;
+  }
+  .waitlist-form input::placeholder{color:var(--muted);}
+  .waitlist-form input:focus{outline:2px solid var(--teal); outline-offset:2px;}
+  .confirm{font-size:14px; color:var(--teal); margin-top:14px; display:none;}
+
+  footer{border-top:1px solid var(--line); padding:44px 0;}
+  .footer-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:30px; font-size:13.5px; color:var(--muted);}
+  @media (max-width:720px){.footer-grid{grid-template-columns:1fr; gap:22px;}}
+  .footer-grid .h{color:var(--ink); font-weight:600; margin-bottom:10px; font-size:13px;}
+  .footer-grid a{text-decoration:none;}
+  .footer-grid a:hover{color:var(--ink);}
+  .footer-bottom{margin-top:36px; padding-top:20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
+
+  .hero-img, .founders-img{position:relative; border-radius:22px;}
+  .hero-img::after, .founders-img::after, .jimg::after{content:""; position:absolute; inset:0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"); pointer-events:none;}
+  .hero-img img, .founders-img img, .jimg img{}
+  .jimg{position:relative; overflow:hidden; border-radius:16px; aspect-ratio:4/3; margin-bottom:18px;}
+  .jimg img{width:100%; height:100%; object-fit:cover; margin:0; border-radius:0; aspect-ratio:auto;}
+  .hero-grid>*, .founders-grid>*, .mto-grid>*, .meeting-grid>*, .cfg>*, .community-top>*{min-width:0;}
+  .final .wrap{max-width:1180px;}
+  .cta-box{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"), var(--ink-c); border:1px solid var(--line); border-radius:26px; padding:64px 56px;}
+  @media (max-width:720px){.cta-box{padding:40px 26px;}}
+  footer .logo{font-size:20px; color:var(--paper); margin-bottom:12px;}
+  .waitlist-form input{min-width:0;}
+
+  /* lighter ground behind the black fins */
+  .render, .pcard .pv, .pd-stage, .pd-thumb{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"), var(--fog);}
+  .pcard:hover .pv{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"), var(--bone);}
+  .render .hint{color:var(--charcoal);}
+  .pd-thumb.on{border-color:var(--paper);}
+
+  /* bigger opening */
+  .hero{padding:130px 0 100px;}
+  .hero-grid{grid-template-columns:1.5fr 0.7fr; gap:64px; align-items:end;}
+  @media (max-width:900px){.hero{padding:80px 0 60px;} .hero-grid{grid-template-columns:1fr; gap:48px;}}
+  .hero h1{font-size:clamp(40px, 6.6vw, 96px); line-height:1.02; max-width:none;}
+  .hero p.sub{font-size:clamp(17px,1.5vw,21px); max-width:36ch; margin-top:32px;}
+  .hero-actions{margin-top:42px;}
+  .hero .btn{padding:18px 32px; font-size:15px;}
+  .hero .btn-text{font-size:15px;}
+
+  /* photos in natural colour */
+  .hero-img img, .founders-img img, .jimg img{filter:none;}
+  .hero-img::after, .founders-img::after, .jimg::after{display:none;}
+
+  /* photo: model holding black fins */
+  .holdfin{padding:0 0 110px;}
+  .holdfin figure{margin:0;}
+  .holdfin .ph{position:relative; aspect-ratio:16/8; border-radius:22px; overflow:hidden; background:var(--charcoal);}
+  .holdfin .ph img{width:100%; height:100%; object-fit:cover; display:block;}
+  .holdfin .ph .slot{display:none; position:absolute; inset:0; align-items:center; justify-content:center; text-align:center; padding:24px;
+    font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--fog); border:1px dashed rgba(244,240,230,.3); border-radius:22px;}
+  .holdfin.empty .ph img{display:none;}
+  .holdfin.empty .ph .slot{display:flex;}
+  .holdfin figcaption{margin-top:14px; font-size:13px; color:var(--muted);}
+  @media (max-width:720px){.holdfin .ph{aspect-ratio:4/3;}}
+
+    .fin-gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .fin-gallery .ph{position:relative; aspect-ratio:4/5; border-radius:22px; overflow:hidden; background:var(--charcoal);}
+  .fin-gallery .ph img{width:100%; height:100%; object-fit:cover; display:block;}
+  .fin-gallery .ph .slot{display:none; position:absolute; inset:0; align-items:center; justify-content:center; text-align:center; padding:20px; font-family:var(--mono); font-size:11px; color:var(--fog); border:1px dashed rgba(244,240,230,.3); border-radius:22px;}
+  .fin-gallery .ph.empty img{display:none;} .fin-gallery .ph.empty .slot{display:flex;}
+  @media (max-width:720px){.fin-gallery{grid-template-columns:1fr;} .fin-gallery .ph{aspect-ratio:4/3;}}
+
+  /* intro */
+  body.intro-on{overflow:hidden;}
+  .intro{position:fixed; inset:0; z-index:1000; background:#111; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 2s cubic-bezier(.4,0,.2,1), visibility 2s; border:0; padding:0; width:100%; color:var(--paper); font:inherit;}
+  .intro.gone{opacity:0; visibility:hidden; pointer-events:none;}
+  .intro video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .intro .fallback{position:absolute; inset:-20%; background:
+    repeating-linear-gradient(100deg, rgba(228,222,210,0) 0 60px, rgba(228,222,210,.07) 90px, rgba(228,222,210,0) 140px),
+    linear-gradient(180deg,#111 0%,#2E2D2B 100%); animation:sweep 14s linear infinite;}
+  @keyframes sweep{to{transform:translateX(-140px);}}
+  .intro.has-video .fallback{display:none;}
+  .intro::before{content:""; position:absolute; inset:0; background:rgba(17,17,17,.42); z-index:1;}
+  .intro-center{position:relative; z-index:2; text-align:center; padding:0 24px; opacity:0; transition:opacity 2.4s ease;}
+  .intro-center.show{opacity:1;}
+  .intro-logo{display:inline-flex; align-items:center; gap:.33em; font-family:'Archivo',sans-serif; font-weight:800; font-stretch:125%; letter-spacing:.04em; font-size:clamp(64px,15vw,200px); color:var(--paper);}
+  .intro-logo svg{height:.95em; width:auto; fill:currentColor;}
+  .intro-hint{display:block; margin-top:28px; font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--bone); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{50%{opacity:.35;}}
+  @media (prefers-reduced-motion:reduce){.intro .fallback,.intro-hint{animation:none;}}
+
+  .intro .yt{position:absolute; top:50%; left:50%; width:max(100vw,177.78vh); height:max(100vh,56.25vw); transform:translate(-50%,-50%); border:0; pointer-events:none;}
+  .intro.has-video .yt{display:none;}
+
+  /* smooth hand-over from intro to site */
+  body > header.nav, body > main{transition:opacity 1.8s ease .25s, transform 1.8s cubic-bezier(.2,.7,.2,1) .25s;}
+  body.intro-on > header.nav, body.intro-on > main{opacity:0; transform:translateY(14px);}
+  .intro-center{transition:opacity 2.4s ease, transform 2s cubic-bezier(.4,0,.2,1);}
+  .intro.gone .intro-center{opacity:0; transform:scale(1.06);}
+</style>
+</head>
+<body>
+<button class="intro" id="intro" aria-label="Enter the Lusa website">
+  <video id="introVideo" autoplay muted loop playsinline preload="auto">
+    <source src="images/waves.mp4" type="video/mp4">
+  </video>
+  <div class="fallback"></div>
+  <iframe class="yt" src="https://www.youtube-nocookie.com/embed/fG_X-cx5Szg?autoplay=1&start=0&enablejsapi=1&mute=1&loop=1&playlist=fG_X-cx5Szg&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1" title="" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>
+  <div class="intro-center">
+    <span class="intro-logo"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg><span>LUSA</span></span>
+  </div>
+</button>
+<script>
+(function(){
+  var el=document.getElementById('intro'), v=document.getElementById('introVideo'), c=document.querySelector('.intro-center'), yt=document.querySelector('.intro .yt');
+  document.body.classList.add('intro-on');
+  var started=false;
+  function start(){ if(started) return; started=true; setTimeout(function(){c.classList.add('show');},1000); }
+  try{ v.currentTime=0; }catch(e){}
+  v.addEventListener('playing',function(){el.classList.add('has-video'); start();});
+  v.addEventListener('error',function(){});
+  var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){});
+  if(yt){
+    window.addEventListener('message',function(e){
+      if(!yt.contentWindow||e.source!==yt.contentWindow) return;
+      var d=e.data; if(typeof d==='string'){try{d=JSON.parse(d);}catch(x){return;}}
+      if(d&&d.event==='onStateChange'&&d.info===1) start();
+      if(d&&d.event==='infoDelivery'&&d.info&&d.info.playerState===1) start();
+    });
+    yt.addEventListener('load',function(){
+      try{ yt.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');
+           yt.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*'); }catch(x){}
+    });
+  }
+  setTimeout(start,5000);
+  function enter(){el.classList.add('gone'); document.body.classList.remove('intro-on'); window.scrollTo(0,0); setTimeout(function(){try{v.pause();}catch(e){}},2200);}
+  el.addEventListener('click',enter);
+})();
+</script>
+
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="LUSA"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg><span>LUSA</span></a>
+    <nav class="links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#made-to-order">Made to order</a>
+      <a href="#shop">Fins</a>
+      <a href="#custom">Custom fin</a>
+      <a href="#community">Community</a>
+    </nav>
+    <a class="nav-cta" href="#waitlist">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Made only when you order it.</h1>
+        <p class="sub">Recycled carbon fiber, bio-resin, and no surplus. Every Lusa fin is made to order in Portugal, because wasting material is the opposite of why we started.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#shop">Shop fins</a>
+          <a class="btn-text" href="#custom">Design your own fin</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1471078783291-a6bb47e2cd07?fm=jpg&q=80&w=1600&auto=format&fit=crop" alt="Surfer riding a wave, carving a bottom turn">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <h2>Carbon fiber shouldn't outlive the wave it was shaped for.</h2>
+    <div class="body-col">
+      <div>
+        <p class="lede">Surfing runs on respect for the ocean, yet the fin under nearly every board is virgin carbon fiber with nowhere to go at the end of its life. Portugal imports about 97% of the fins it rides.</p>
+        <a class="link" href="#made-to-order">Why we only make to order</a>
+      </div>
+      <p class="lede">Lusa fins are 60% recycled carbon fiber and 40% bio-resin, designed in simulation and made in Portugal. They perform like the carbon you already trust. They just start from material that already exists.</p>
+    </div>
+  </div>
+</section>
+
+<section class="founders" id="founders">
+  <div class="wrap founders-grid">
+    <div class="founders-img">
+      <img src="https://images.unsplash.com/photo-1748638904723-d833c6cf542b?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Surfers walking along the beach at sunset in Ericeira, Portugal">
+    </div>
+    <div>
+      <h2>Three surfers who got tired of replacing fins they couldn't recycle</h2>
+      <p class="body">After enough prototypes and simulation runs, the geometry held up in real swell, not just on screen. We stayed small on purpose: three founders and one production teammate, working in Portugal.</p>
+      <p class="body">Being small is what lets us make to order. We build what's asked for, when it's asked for, so there's no stock to discount, store or throw away.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mto" id="made-to-order">
+  <div class="wrap mto-grid">
+    <div>
+      <h2>Made to order, because waste isn't how we work</h2>
+      <p class="body">Most fins are made in bulk, shipped to shops and left to wait. We do it the other way round. Your order starts the production, so every fin we make already has a surfer waiting for it.</p>
+    </div>
+    <div class="spec-list">
+      <div class="spec-row"><span class="k">Production</span><span class="v">Made to order, no stock</span></div>
+      <div class="spec-row"><span class="k">Recycled carbon fiber</span><span class="v">60%</span></div>
+      <div class="spec-row"><span class="k">Bio-resin</span><span class="v">40%</span></div>
+      <div class="spec-row"><span class="k">Geometry</span><span class="v">CFD-optimised</span></div>
+      <div class="spec-row"><span class="k">Made in</span><span class="v">Portugal</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SHOP ======================= -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <h2>Our fins, made when you order</h2>
+      <p>Every set is made to order, so nothing is produced until someone buys it. Pick a set, choose your size and we start production.</p>
+    </div>
+    <div id="shopGroups"></div>
+  </div>
+</section>
+
+<dialog class="pdlg" id="pdlg" aria-labelledby="pdTitle">
+  <button class="pd-close" id="pdClose" type="button" aria-label="Close">&times;</button>
+  <div class="pd-grid">
+    <div class="pd-gallery">
+      <div class="pd-stage" id="pdStage"></div>
+      <div class="pd-thumbs" id="pdThumbs"></div>
+    </div>
+    <div class="pd-info" id="pdInfo"></div>
+  </div>
+</dialog>
+
+<!-- ======================= CUSTOM FIN CONFIGURATOR ======================= -->
+<section class="custom" id="custom">
+  <div class="wrap">
+    <div class="custom-head">
+      <h2>Design a fin for one surfer</h2>
+      <p>Choose a side profile, tell us who's riding it, and pick your size. Then book a short meeting and we'll turn it into a fin made for you alone.</p>
+    </div>
+
+    <div class="cfg">
+      <!-- Stage -->
+      <div class="stage">
+        <div class="render">
+          <svg id="finSvg" viewBox="0 0 640 560" role="img" aria-label="Live render of the custom fin in side profile">
+            <defs>
+              <linearGradient id="carbonGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#121918"/>
+                <stop offset="1" stop-color="#060a09"/>
+              </linearGradient>
+              <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0.9">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="0.14" stop-color="#fff" stop-opacity="0.30"/>
+                <stop offset="0.26" stop-color="#fff" stop-opacity="0.03"/>
+                <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="0.62" stop-color="#fff" stop-opacity="0.12"/>
+                <stop offset="0.74" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="spec" cx="0.72" cy="0.22" r="0.35">
+                <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.5"/></filter>
+              <clipPath id="finClip"><path id="clipPathEl" d=""/></clipPath>
+            </defs>
+            <path id="tabsEl" d="" fill="#131c1b" stroke="rgba(0,0,0,0.6)" stroke-width="1"/>
+            <g clip-path="url(#finClip)">
+              <rect x="0" y="0" width="640" height="560" fill="url(#carbonGrad)"/>
+              <g id="chips"></g>
+              <path id="edgeGlow" d="" fill="none" stroke="#fff" stroke-opacity="0.42" stroke-width="7" filter="url(#blur)" pointer-events="none"/>
+              <rect x="0" y="0" width="640" height="560" fill="url(#gloss)" pointer-events="none"/>
+              <rect x="0" y="0" width="640" height="560" fill="url(#spec)" pointer-events="none"/>
+              <text id="finText" fill="#fff" stroke="#000" stroke-opacity="0.6" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round" font-family="Inter, sans-serif" font-weight="600" lengthAdjust="spacing" pointer-events="none"></text>
+            </g>
+            <path id="finOutline" d="" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="1.2" pointer-events="none"/>
+            <g id="dims" font-family="Inter, sans-serif" font-size="13" fill="#2E2D2B"></g>
+          </svg>
+          <p class="hint" id="stageHint">Forged carbon texture shown for illustration.</p>
+        </div>
+
+        <div class="readout" aria-live="polite">
+          <div><div class="k">Suggested size</div><div class="v" id="rSize">M</div></div>
+          <div><div class="k">Depth</div><div class="v"><span id="rDepth">112</span><small>mm</small></div></div>
+          <div><div class="k">Base</div><div class="v"><span id="rBase">110</span><small>mm</small></div></div>
+          <div><div class="k">Area</div><div class="v"><span id="rArea">0</span><small>cm²</small></div></div>
+        </div>
+
+        <p class="caveat">Size and dimensions are an indicative starting point based on the render. We confirm the final geometry with you in the meeting.</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <fieldset>
+          <legend>Fin type</legend>
+          <p class="group-sub">The type sets how far the fin is swept back. More sweep gives longer, smoother arcs. Less sweep gives quicker pivots.</p>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="type" value="pivot">
+              <span class="card"><svg class="thumb" data-thumb="pivot" viewBox="0 0 76 64" aria-hidden="true"></svg>
+              <span class="t">Pivot</span><span class="m">Sweep 30°</span>
+              <span class="d">Turns and releases quickly. Tight, snappy turns in smaller, punchier waves.</span></span></label>
+            <label class="choice"><input type="radio" name="type" value="allround">
+              <span class="card"><svg class="thumb" data-thumb="allround" viewBox="0 0 76 64" aria-hidden="true"></svg>
+              <span class="t">All-round</span><span class="m">Sweep 34°</span>
+              <span class="d">An even mix of pivot and drive. The easy choice if you surf a bit of everything.</span></span></label>
+            <label class="choice"><input type="radio" name="type" value="carver" checked>
+              <span class="card"><svg class="thumb" data-thumb="carver" viewBox="0 0 76 64" aria-hidden="true"></svg>
+              <span class="t">Carver</span><span class="m">Sweep 37°</span>
+              <span class="d">Built for long, flowing arcs. Smooth drive through the turn and a stable feel on open faces.</span></span></label>
+            <label class="choice"><input type="radio" name="type" value="drive">
+              <span class="card"><svg class="thumb" data-thumb="drive" viewBox="0 0 76 64" aria-hidden="true"></svg>
+              <span class="t">Drive</span><span class="m">Sweep 41°</span>
+              <span class="d">The most sweep. Holds a line with power and speed through hard turns in bigger or more powerful surf.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Where you surf</legend>
+          <p class="group-sub">Your break is printed on the fin and helps us when we talk through the design.</p>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="break" value="point" checked>
+              <span class="card"><span class="t">Point break</span>
+              <span class="d">Long, peeling waves where you hold a line for a while.</span></span></label>
+            <label class="choice"><input type="radio" name="break" value="beach">
+              <span class="card"><span class="t">Beach break</span>
+              <span class="d">Shorter, faster sections where you change direction often.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The surfer</legend>
+          <p class="group-sub">Weight and height pick the fin size. We offer two sizes, M and L, so every fin stays close to a proven shape.</p>
+          <div class="slider">
+            <div class="row"><label for="weight">Weight</label><output id="weightOut" for="weight">75 kg</output></div>
+            <input type="range" id="weight" min="40" max="120" step="1" value="75">
+          </div>
+          <div class="slider">
+            <div class="row"><label for="height">Height</label><output id="heightOut" for="height">175 cm</output></div>
+            <input type="range" id="height" min="140" max="205" step="1" value="175">
+          </div>
+          <div class="size-label" id="sizeNote">Suggested size: M</div>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="size" value="M" checked>
+              <span class="card"><span class="t">M</span><span class="m" data-size-dims="M"></span></span></label>
+            <label class="choice"><input type="radio" name="size" value="L">
+              <span class="card"><span class="t">L</span><span class="m" data-size-dims="L"></span></span></label>
+          </div>
+        </fieldset>
+
+        <a class="btn" href="#meeting">Book a meeting about this fin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= MEETING ======================= -->
+<section class="meeting" id="meeting">
+  <div class="wrap meeting-grid">
+    <div>
+      <h2>Request a meeting</h2>
+      <p class="body">A fin for one surfer starts with a conversation. In a short video call we go through your design and everything the render can't show.</p>
+      <ul>
+        <li>Final dimensions, checked against your board and fin system</li>
+        <li>How you surf</li>
+        <li>Price and delivery</li>
+      </ul>
+      <div class="summary" aria-live="polite">
+        <h3>Your fin so far</h3>
+        <dl id="summaryList"></dl>
+      </div>
+    </div>
+
+    <div class="form">
+      <div id="meetingFormWrap">
+        <p class="sub">Pick a day and time that suits you. Times are in Lisbon time.</p>
+        <form id="meetingForm">
+          <div class="two">
+            <div class="field"><label for="mName">Name</label><input id="mName" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="mEmail">Email</label><input id="mEmail" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="mDate">Preferred day</label><input id="mDate" type="date" required></div>
+            <div class="field"><label for="mTime">Preferred time</label>
+              <select id="mTime" required>
+                <option value="10:00">10:00</option>
+                <option value="11:30">11:30</option>
+                <option value="14:00">14:00</option>
+                <option value="16:00">16:00</option>
+                <option value="18:00">18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="mNotes">Board and fin system (optional)</label><textarea id="mNotes" placeholder="For example: 6'0 shortboard, FCS II boxes. Anything else you want us to know."></textarea></div>
+          <button class="btn" type="submit">Request meeting</button>
+          <p class="fine">Your design summary is included in the request.</p>
+        </form>
+      </div>
+      <div class="sent" id="meetingSent">
+        <h3>Request ready to send</h3>
+        <p>Your email app should open with the request filled in. If it doesn't, use the button below. We'll reply to confirm the time.</p>
+        <a class="btn" id="mailLink" href="#">Open email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="wrap">
+    <div class="community-top">
+      <h2>Ridden and tested by people who'd tell us if it didn't work</h2>
+      <p class="lede">Before a fin ships, it goes through riders who don't owe us politeness, from big-wave sessions to national competition. Their feedback has changed more than one design.</p>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-cell">
+        <div class="name">Salvador Couto</div>
+        <div class="role">Big-wave surfer</div>
+        <div class="quote">"I tested it in real size before I trusted it. The bottom-turn response matches the virgin carbon I've ridden for years."</div>
+      </div>
+      <div class="voice-cell">
+        <div class="name">Tomás Lacerda</div>
+        <div class="role">Professional surfer</div>
+        <div class="quote">"First Portuguese-made fin I've taken into competition without thinking twice about it."</div>
+      </div>
+      <div class="voice-cell">
+        <div class="name">Tiago Faria</div>
+        <div class="role">National Sub-20 Champion</div>
+        <div class="quote">"You feel the difference in drive through a tight turn — and I like knowing where the material came from."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journal">
+  <div class="wrap">
+    <h2>Journal</h2>
+    <div class="journal-grid">
+      <div class="journal-card">
+        <div class="jimg"><img src="https://images.unsplash.com/photo-1471078783291-a6bb47e2cd07?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Surfer riding a large wave"></div>
+        <div class="tag">The problem</div>
+        <h3>Why 97% of the fins ridden in Portugal are imported</h3>
+        <p>And why that's less about quality and more about who's ever bothered to build the alternative.</p>
+      </div>
+      <div class="journal-card">
+        <div class="jimg"><img src="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Surfer carving on an ocean wave"></div>
+        <div class="tag">The material</div>
+        <h3>What "forged carbon" actually means</h3>
+        <p>Short-strand recycled tow, compression-molded — not a marketing word for the same old fiberglass.</p>
+      </div>
+      <div class="journal-card">
+        <div class="jimg"><img src="https://images.unsplash.com/photo-1748638904723-d833c6cf542b?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Surfers walking on the beach at sunset"></div>
+        <div class="tag">The team</div>
+        <h3>Riders who tell us the truth</h3>
+        <p>Meet the surfers who test every design before it becomes a product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="waitlist">
+  <div class="wrap">
+    <div class="cta-box">
+    <h2>Join the waitlist</h2>
+    <p class="lede">Made to order. No stock sitting in a warehouse — just the people on this list, first.</p>
+    <form class="waitlist-form" id="waitlist-form">
+      <input type="email" id="email" placeholder="you@example.com" aria-label="Email address" required>
+      <button class="btn" type="submit">Join the waitlist</button>
+    </form>
+    <p class="confirm" id="confirm-msg">You're on the list — check your inbox to confirm.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="LUSA"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg><span>LUSA</span></a>
+        <div>Sustainability. Performance. Lusa.</div>
+      </div>
+      <div>
+        <div class="h">Contact</div>
+        <a href="mailto:lusaindustries@gmail.com">lusaindustries@gmail.com</a>
+      </div>
+      <div>
+        <div class="h">Follow</div>
+        <a href="https://instagram.com/lusaindustries" target="_blank" rel="noopener">@lusaindustries</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lusa Industries</span>
+      <span>Made in Portugal</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- Waitlist ---------- */
+  var form = document.getElementById('waitlist-form'), msg = document.getElementById('confirm-msg');
+  form.addEventListener('submit', function(e){ e.preventDefault(); form.style.display='none'; msg.style.display='block'; });
+
+  /* =====================================================================
+     FIN CONFIGURATOR
+     ===================================================================== */
+  var NS = 'http://www.w3.org/2000/svg';
+  var K = 3.0, X0 = 70, YB = 455, VW = 640; // px per mm, base-front x, baseline y, viewBox width
+
+  var TYPES = {
+    pivot:    {label:'Pivot',     sweep:30},
+    allround: {label:'All-round', sweep:34},
+    carver:   {label:'Carver',    sweep:37},
+    drive:    {label:'Drive',     sweep:41}
+  };
+  var BREAKS = {point:'Point break', beach:'Beach break'};
+  // Indicative dimensions in mm. Replace with Lusa's real M and L dimensions.
+  var SIZES = { M:{depth:112, base:88}, L:{depth:120, base:94} };
+  function bez(p0,p1,p2,p3,n){
+    var out=[]; for(var i=0;i<=n;i++){ var t=i/n,u=1-t;
+      out.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],
+                u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]); }
+    return out;
+  }
+  function quad(p0,p1,p2,n){
+    var out=[]; for(var i=0;i<=n;i++){ var t=i/n,u=1-t;
+      out.push([u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0], u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1]]); }
+    return out;
+  }
+  function f(n){ return n.toFixed(1); }
+  function xAtY(pts,y){
+    for(var i=0;i<pts.length-1;i++){
+      var a=pts[i], b=pts[i+1];
+      if((a[1]-y)*(b[1]-y)<=0 && a[1]!==b[1]) return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]);
+    }
+    return null;
+  }
+
+  // Fin outline: broad rounded tip, convex leading edge, gently concave trailing edge
+  function fin(sweep, depthMm, baseMm, k, x0, yb){
+    var H=depthMm*k, B=baseMm*k;
+    var sx=1.45*Math.tan(sweep*Math.PI/180)/1.09;
+    function P(x,y){ return [x0+x*sx*H, yb-y*H]; }
+    var L=[x0,yb], Bt=[x0+B,yb];
+    var c1=P(0.14,0.42), c2=P(0.50,0.93), E=P(0.97,0.99), Q=P(1.12,1.04), T2=P(1.17,0.86);
+    var w=[Bt[0]-T2[0],Bt[1]-T2[1]], wl=Math.hypot(w[0],w[1]);
+    var m=[-w[1]/wl, w[0]/wl], b=0.07*wl;
+    var d1=[T2[0]+.3*w[0]+m[0]*b, T2[1]+.3*w[1]+m[1]*b];
+    var d2=[T2[0]+.7*w[0]+m[0]*b*.9, T2[1]+.7*w[1]+m[1]*b*.9];
+    var d='M'+f(L[0])+' '+f(L[1])+
+      ' C'+f(c1[0])+' '+f(c1[1])+' '+f(c2[0])+' '+f(c2[1])+' '+f(E[0])+' '+f(E[1])+
+      ' Q'+f(Q[0])+' '+f(Q[1])+' '+f(T2[0])+' '+f(T2[1])+
+      ' C'+f(d1[0])+' '+f(d1[1])+' '+f(d2[0])+' '+f(d2[1])+' '+f(Bt[0])+' '+f(Bt[1])+' Z';
+    var lead=bez(L,c1,c2,E,40), cap=quad(E,Q,T2,12), trail=bez(T2,d1,d2,Bt,40);
+    var pts=[].concat(lead,cap,trail);
+    var A=0,minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+    for(var i=0;i<pts.length;i++){
+      var q=pts[i], r=pts[(i+1)%pts.length];
+      A+=q[0]*r[1]-r[0]*q[1];
+      minX=Math.min(minX,q[0]); maxX=Math.max(maxX,q[0]); minY=Math.min(minY,q[1]); maxY=Math.max(maxY,q[1]);
+    }
+    return {d:d, areaCm2:Math.abs(A/2)/(k*k)/100, bbox:{x:minX,y:minY,w:maxX-minX,h:maxY-minY},
+            lead:lead, trail:trail, baseRight:Bt[0], topY:yb-H, H:H, B:B};
+  }
+
+  // Two base tabs under the fin body
+  function tabsPath(x0,yb,B,hh){
+    var h=hh||26, out='';
+    [[0.08,0.30],[0.46,0.68]].forEach(function(t){
+      var a=x0+t[0]*B, b=x0+t[1]*B;
+      out+='M'+f(a)+' '+f(yb-1)+' L'+f(b)+' '+f(yb-1)+' L'+f(b-4)+' '+f(yb+h)+' L'+f(a+4)+' '+f(yb+h)+' Z ';
+    });
+    return out;
+  }
+
+  function suggestSize(w,h){ return (0.7*(w-40)/80 + 0.3*(h-140)/65) >= 0.5 ? 'L' : 'M'; }
+
+  /* ----- Forged-carbon texture (seeded so it never flickers) ----- */
+  function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed);
+    t=t+Math.imul(t^t>>>7,61|t)^t; return((t^t>>>14)>>>0)/4294967296; }; }
+  (function chips(){
+    // Forged carbon: thousands of thin, overlapping strands, grouped in patches that share a direction.
+    // Strands facing the light catch a glint, the rest stay near black.
+    var r=rng(11), g=document.getElementById('chips'), LA=-0.9, patches=[];
+    for(var p=0;p<70;p++) patches.push({x:20+r()*600, y:20+r()*480, a:r()*Math.PI});
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<3000;i++){
+      var cx=20+r()*600, cy=20+r()*490, best=0, bd=1e9;
+      for(var q=0;q<patches.length;q++){ var dx=patches[q].x-cx, dy=patches[q].y-cy, d=dx*dx+dy*dy; if(d<bd){bd=d;best=q;} }
+      var ang=patches[best].a+(r()-.5)*1.5;
+      var len=14+Math.pow(r(),1.5)*80, w=3+r()*9, c=Math.cos(ang), sn=Math.sin(ang);
+      var base=[[-len/2,-w*.3],[-len/2+3,-w/2],[len/2-3,-w/2],[len/2,w*.2],[len/2-4,w/2],[-len/2+2,w/2]], pts=[];
+      for(var k=0;k<base.length;k++) pts.push(f(cx+base[k][0]*c-base[k][1]*sn)+','+f(cy+base[k][0]*sn+base[k][1]*c));
+      var glint=Math.pow(Math.abs(Math.cos(ang-LA)),5);
+      var l=3+r()*9+glint*r()*46+(r()<0.07?22:0);
+      var e=document.createElementNS(NS,'polygon');
+      e.setAttribute('points',pts.join(' '));
+      e.setAttribute('fill','hsl(190,'+(2+r()*6)+'%,'+l.toFixed(1)+'%)');
+      e.setAttribute('opacity',(.82+r()*.18).toFixed(2));
+      frag.appendChild(e);
+    }
+    g.appendChild(frag);
+  })();
+
+  /* ----- Thumbnails ----- */
+  document.querySelectorAll('[data-thumb]').forEach(function(svg){
+    var t=TYPES[svg.getAttribute('data-thumb')];
+    var g=fin(t.sweep,46,46*0.79,1,6,58);
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d',g.d); path.setAttribute('fill','#F4F0E6');
+    svg.appendChild(path);
+  });
+  Object.keys(SIZES).forEach(function(k){
+    var el=document.querySelector('[data-size-dims="'+k+'"]');
+    if(el) el.textContent=SIZES[k].depth+' mm deep, '+SIZES[k].base+' mm base';
+  });
+
+  /* ----- State ----- */
+  var state={type:'carver',brk:'point',size:'M',weight:75,height:175};
+  var geo=null;
+
+  var svgEl=document.getElementById('finSvg');
+  var clipEl=document.getElementById('clipPathEl'), outEl=document.getElementById('finOutline'),
+      glowEl=document.getElementById('edgeGlow'), tabsEl=document.getElementById('tabsEl'),
+      textEl=document.getElementById('finText');
+  var dimsEl=document.getElementById('dims');
+
+  function drawDims(sz){
+    var x=X0-32, yt=geo.topY, yb2=YB+48, tl=X0+geo.B;
+    dimsEl.innerHTML=
+      '<g stroke="#2E2D2B" stroke-width="1" fill="none">'+
+        '<line x1="'+x+'" y1="'+yt+'" x2="'+x+'" y2="'+YB+'"/>'+
+        '<line x1="'+(x-5)+'" y1="'+yt+'" x2="'+(x+5)+'" y2="'+yt+'"/>'+
+        '<line x1="'+(x-5)+'" y1="'+YB+'" x2="'+(x+5)+'" y2="'+YB+'"/>'+
+        '<line x1="'+X0+'" y1="'+yb2+'" x2="'+tl+'" y2="'+yb2+'"/>'+
+        '<line x1="'+X0+'" y1="'+(yb2-5)+'" x2="'+X0+'" y2="'+(yb2+5)+'"/>'+
+        '<line x1="'+tl+'" y1="'+(yb2-5)+'" x2="'+tl+'" y2="'+(yb2+5)+'"/>'+
+      '</g>'+
+      '<text transform="translate('+(x-9)+' '+((yt+YB)/2)+') rotate(-90)" text-anchor="middle">'+sz.depth+' mm</text>'+
+      '<text x="'+((X0+tl)/2)+'" y="'+(yb2+20)+'" text-anchor="middle">'+sz.base+' mm</text>';
+  }
+
+  // "SWEEP 37° | POINT BREAK | CARVER" printed in white near the base
+  function drawText(t){
+    var txt='SWEEP '+t.sweep+'° | '+BREAKS[state.brk].toUpperCase()+' | '+t.label.toUpperCase();
+    var y=YB-0.09*geo.H, l=xAtY(geo.lead,y), r=xAtY(geo.trail,y);
+    if(l===null||r===null){ textEl.textContent=''; return; }
+    var w=r-l, len=w*0.82, fs=Math.min(10.5,len/(txt.length*0.68));
+    textEl.textContent=txt;
+    textEl.setAttribute('x',f(l+w*0.09)); textEl.setAttribute('y',f(y));
+    textEl.setAttribute('font-size',fs.toFixed(2)); textEl.setAttribute('textLength',f(len));
+    textEl.setAttribute('fill-opacity','0.95');
+  }
+
+  function render(){
+    var t=TYPES[state.type], sz=SIZES[state.size];
+    geo=fin(t.sweep,sz.depth,sz.base,K,X0,YB);
+    clipEl.setAttribute('d',geo.d); outEl.setAttribute('d',geo.d); glowEl.setAttribute('d',geo.d);
+    tabsEl.setAttribute('d',tabsPath(X0,YB,geo.B));
+    drawDims(sz); drawText(t);
+    document.getElementById('rSize').textContent=state.size;
+    document.getElementById('rDepth').textContent=sz.depth;
+    document.getElementById('rBase').textContent=sz.base;
+    document.getElementById('rArea').textContent=geo.areaCm2.toFixed(1);
+    document.getElementById('weightOut').textContent=state.weight+' kg';
+    document.getElementById('heightOut').textContent=state.height+' cm';
+    document.getElementById('sizeNote').textContent='Suggested size for '+state.weight+' kg and '+state.height+' cm: '+suggestSize(state.weight,state.height);
+    renderSummary();
+  }
+
+  /* ----- Summary ----- */
+  function summaryRows(){
+    var t=TYPES[state.type], sz=SIZES[state.size];
+    return [
+      ['Fin type', t.label+' (sweep '+t.sweep+'°)'],
+      ['Break', BREAKS[state.brk]],
+      ['Surfer', state.weight+' kg, '+state.height+' cm'],
+      ['Size', state.size+', '+sz.depth+' mm deep, '+sz.base+' mm base, about '+geo.areaCm2.toFixed(1)+' cm²']
+    ];
+  }
+  function renderSummary(){
+    var dl=document.getElementById('summaryList'); dl.innerHTML='';
+    summaryRows().forEach(function(r){
+      var dt=document.createElement('dt'), dd=document.createElement('dd');
+      dt.textContent=r[0]; dd.textContent=r[1]; dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+
+  /* ----- Inputs ----- */
+  function setSizeRadio(){ document.querySelector('input[name=size][value="'+state.size+'"]').checked=true; }
+  document.querySelectorAll('input[name=type]').forEach(function(i){ i.addEventListener('change',function(){ state.type=i.value; render(); }); });
+  document.querySelectorAll('input[name=break]').forEach(function(i){ i.addEventListener('change',function(){ state.brk=i.value; render(); }); });
+  document.querySelectorAll('input[name=size]').forEach(function(i){ i.addEventListener('change',function(){ state.size=i.value; render(); }); });
+  function onBody(){ state.size=suggestSize(state.weight,state.height); setSizeRadio(); render(); }
+  document.getElementById('weight').addEventListener('input',function(e){ state.weight=+e.target.value; onBody(); });
+  document.getElementById('height').addEventListener('input',function(e){ state.height=+e.target.value; onBody(); });
+
+  /* ----- Meeting form ----- */
+  var dateEl=document.getElementById('mDate');
+  var tmr=new Date(); tmr.setDate(tmr.getDate()+1);
+  dateEl.min=tmr.getFullYear()+'-'+String(tmr.getMonth()+1).padStart(2,'0')+'-'+String(tmr.getDate()).padStart(2,'0');
+
+  document.getElementById('meetingForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('mName').value.trim(),
+        email=document.getElementById('mEmail').value.trim(),
+        date=dateEl.value, time=document.getElementById('mTime').value,
+        notes=document.getElementById('mNotes').value.trim();
+    var lines=['Hi Lusa,','',
+      'I\'d like to book a meeting about a custom fin.','',
+      'Name: '+name,'Email: '+email,
+      'Preferred day and time: '+date+' at '+time+' (Lisbon time)','',
+      'My design']
+      .concat(summaryRows().map(function(r){ return '- '+r[0]+': '+r[1]; }));
+    if(notes) lines.push('','Board and fin system / notes: '+notes);
+    var href='mailto:lusaindustries@gmail.com?subject='+encodeURIComponent('Custom fin meeting request — '+name)+'&body='+encodeURIComponent(lines.join('\n'));
+    document.getElementById('mailLink').setAttribute('href',href);
+    document.getElementById('meetingFormWrap').style.display='none';
+    document.getElementById('meetingSent').classList.add('on');
+    window.location.href=href;
+  });
+
+
+  /* =====================================================================
+     SHOP
+     ===================================================================== */
+  // Placeholder values: replace names, specs and fin systems with the real ones.
+  var FIN_SYSTEMS = ['FCS II','Futures'];
+  var SHIPPING_NOTE = 'Shipping included';
+  var PRODUCTS = [
+    {id:'twin-carver', group:'Twins', name:'Twin Carver', unit:'Set of 2 fins', noun:'set', price:84, sizes:true,
+     short:'Long, flowing arcs with a smooth, stable feel on open faces.',
+     desc:'A twin set for surfers who like to draw long lines. The 37° sweep gives smooth drive through the turn and a stable, glidey feel, which suits point breaks and open faces.',
+     specs:[['Sweep','37°']],
+     fins:[{sweep:37,depth:118,base:98},{sweep:37,depth:118,base:98}], media:[], video:'', paymentLink:''},
+    {id:'twin-pivot', group:'Twins', name:'Twin Pivot', unit:'Set of 2 fins', noun:'set', price:84, sizes:true,
+     short:'Loose and quick. Tight turns and fast release in small waves.',
+     desc:'A twin set with less sweep, so the board turns and releases quickly. It is the fun, lively choice for smaller, punchier waves and fast, skatey surfing.',
+     specs:[['Sweep','30°']],
+     fins:[{sweep:30,depth:112,base:92},{sweep:30,depth:112,base:92}], media:[], video:'', paymentLink:''},
+    {id:'thruster-allround', group:'Thrusters', name:'Thruster All-round', unit:'Set of 3 fins', noun:'set', price:84, sizes:true,
+     short:'Pivot and drive in equal measure. The easy thruster for most days.',
+     desc:'The classic three-fin setup with an even mix of pivot and drive. If you surf a bit of everything and want one set that works, start here.',
+     specs:[['Side fin sweep','34°']],
+     fins:[{sweep:34,depth:106,base:84},{sweep:30,depth:88,base:76},{sweep:34,depth:106,base:84}], media:[], video:'', paymentLink:''},
+    {id:'thruster-drive', group:'Thrusters', name:'Thruster Drive', unit:'Set of 3 fins', noun:'set', price:84, sizes:true,
+     short:'More sweep for hold and speed through committed turns.',
+     desc:'A thruster set with more sweep and a fuller foil. It holds a line with power and speed, so it suits bigger or more powerful surf and hard, committed turns.',
+     specs:[['Side fin sweep','41°']],
+     fins:[{sweep:41,depth:106,base:84},{sweep:34,depth:88,base:76},{sweep:41,depth:106,base:84}], media:[], video:'', paymentLink:''},
+    {id:'longboard-single', group:'Longboard', name:'Longboard Single', unit:'Single fin', noun:'fin', price:90, sizes:false,
+     short:'A tall, upright single for trimming and relaxed, drawn-out turns.',
+     desc:'A single fin made for longboards. Its tall, upright shape gives a steady, flowing feel for trimming, noseriding and long, relaxed turns.',
+     specs:[['Sweep','Upright']],
+     fins:[{sweep:20,depth:230,base:160}], media:[], video:'', paymentLink:''}
+  ];
+  var GROUPS = [
+    {name:'Twins', sub:'Two-fin sets for loose, fast, flowing boards.'},
+    {name:'Thrusters', sub:'Three-fin sets, the classic setup.'},
+    {name:'Longboard', sub:'A single fin for logs and noseriders.'}
+  ];
+
+  function eur(n){ return '€'+n; }
+
+  /* ----- shared carbon pattern for product visuals ----- */
+  (function carbonDefs(){
+    var svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('width','0'); svg.setAttribute('height','0'); svg.setAttribute('aria-hidden','true');
+    svg.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+    var r=rng(23), TS=220, patches=[], strands='';
+    for(var p=0;p<26;p++) patches.push({x:r()*TS, y:r()*TS, a:r()*Math.PI});
+    for(var i=0;i<420;i++){
+      var cx=r()*TS, cy=r()*TS, best=0, bd=1e9;
+      for(var q=0;q<patches.length;q++){ var dx=patches[q].x-cx, dy=patches[q].y-cy, d=dx*dx+dy*dy; if(d<bd){bd=d;best=q;} }
+      var ang=patches[best].a+(r()-.5)*1.5, len=9+Math.pow(r(),1.5)*50, w=2+r()*6.5, c=Math.cos(ang), sn=Math.sin(ang);
+      var b=[[-len/2,-w*.3],[-len/2+3,-w/2],[len/2-3,-w/2],[len/2,w*.2],[len/2-4,w/2],[-len/2+2,w/2]], pts=[];
+      for(var k=0;k<b.length;k++) pts.push(f(cx+b[k][0]*c-b[k][1]*sn)+','+f(cy+b[k][0]*sn+b[k][1]*c));
+      var glint=Math.pow(Math.abs(Math.cos(ang+0.9)),5);
+      var l=3+r()*9+glint*r()*46+(r()<0.07?22:0);
+      var fillS='hsl(190,'+(2+r()*6).toFixed(1)+'%,'+l.toFixed(1)+'%)', opS=(.82+r()*.18).toFixed(2);
+      // repeat strands that cross a tile edge on the opposite side so the pattern tiles without seams
+      [-TS,0,TS].forEach(function(ox){ [-TS,0,TS].forEach(function(oy){
+        if(cx+ox<-len||cx+ox>TS+len||cy+oy<-len||cy+oy>TS+len) return;
+        strands+='<polygon transform="translate('+ox+' '+oy+')" points="'+pts.join(' ')+'" fill="'+fillS+'" opacity="'+opS+'"/>';
+      }); });
+    }
+    svg.innerHTML='<defs>'+
+      '<pattern id="carbonTile" width="'+TS+'" height="'+TS+'" patternUnits="userSpaceOnUse"><rect width="'+TS+'" height="'+TS+'" fill="#080d0c"/>'+strands+'</pattern>'+
+      '<linearGradient id="glossB" x1="0" y1="0" x2="1" y2="0.9">'+
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.14" stop-color="#fff" stop-opacity="0.30"/>'+
+        '<stop offset="0.26" stop-color="#fff" stop-opacity="0.03"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/>'+
+        '<stop offset="0.62" stop-color="#fff" stop-opacity="0.12"/><stop offset="0.74" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+      '</defs>';
+    document.body.appendChild(svg);
+  })();
+
+  /* ----- fins on a plain background (cards and first gallery slide) ----- */
+  function finsSVG(fins,W,H){
+    var TABS=18, pad=Math.min(W,H)*0.07;
+    var g1=fins.map(function(F){ return fin(F.sweep,F.depth,F.base,1,0,0); });
+    var maxW=Math.max.apply(null,g1.map(function(g){return g.bbox.w;}));
+    var gap=maxW*0.10, totalW=g1.reduce(function(a,g){return a+g.bbox.w;},0)+gap*(fins.length-1);
+    var maxD=Math.max.apply(null,fins.map(function(F){return F.depth;}))*1.05;
+    var s=Math.min((W-2*pad)/totalW,(H-2*pad)/(maxD+TABS));
+    var top=(H-(maxD+TABS)*s)/2, yb=top+maxD*s, x=(W-totalW*s)/2, out='';
+    fins.forEach(function(F,i){
+      var g=fin(F.sweep,F.depth,F.base,s,x,yb);
+      out+='<path d="'+tabsPath(x,yb,g.B,TABS*s)+'" fill="#0e1514" stroke="rgba(0,0,0,.6)"/>'+
+           '<path d="'+g.d+'" fill="url(#carbonTile)"/><path d="'+g.d+'" fill="url(#glossB)"/>'+
+           '<path d="'+g.d+'" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1"/>';
+      x+=(g1[i].bbox.w+gap)*s;
+    });
+    return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Render of the fins">'+out+'</svg>';
+  }
+  function detailSVG(){
+    return '<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+      '<rect width="250" height="185" fill="url(#carbonTile)" transform="scale(2.6)"/>'+
+      '<rect width="640" height="480" fill="url(#glossB)"/></svg>';
+  }
+  var PLAY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+
+  function slidesFor(p){
+    var out=[{label:'The set', html:finsSVG(p.fins,640,480), thumb:finsSVG(p.fins,160,120)}];
+    p.media.forEach(function(m){
+      if(m.type==='video') out.push({label:'Video', video:true, html:'<video controls playsinline preload="metadata" '+(m.poster?'poster="'+m.poster+'" ':'')+'src="'+m.src+'"></video>', thumb:'<div class="vph" style="gap:0">'+PLAY+'</div>'});
+      else out.push({label:m.alt||'Photo', html:'<img src="'+m.src+'" alt="'+(m.alt||p.name)+'">', thumb:'<img src="'+m.src+'" alt="">'});
+    });
+    out.push({label:'Forged carbon, close up', html:detailSVG(), thumb:detailSVG()});
+    if(!p.media.some(function(m){return m.type==='video';})){
+      if(p.video) out.push({label:'Video', video:true, html:'<video controls playsinline preload="metadata" src="'+p.video+'"></video>', thumb:'<div class="vph" style="gap:0">'+PLAY+'</div>'});
+      else out.push({label:'Video', html:'<div class="vph"><div class="play">'+PLAY+'</div><span>Video coming soon</span></div>', thumb:'<div class="vph" style="gap:0">'+PLAY+'</div>'});
+    }
+    return out;
+  }
+
+  /* ----- product cards ----- */
+  var shopEl=document.getElementById('shopGroups');
+  GROUPS.forEach(function(g){
+    var items=PRODUCTS.filter(function(p){return p.group===g.name;});
+    var sec=document.createElement('div'); sec.className='pgroup';
+    sec.innerHTML='<h3>'+g.name+'</h3><p class="gsub">'+g.sub+'</p><div class="pgrid"></div>';
+    var grid=sec.querySelector('.pgrid');
+    items.forEach(function(p){
+      var b=document.createElement('button'); b.type='button'; b.className='pcard'; b.setAttribute('data-id',p.id);
+      b.setAttribute('aria-label','View '+p.name+', '+eur(p.price));
+      b.innerHTML='<div class="pv">'+finsSVG(p.fins,320,240)+'</div><div class="pt"><div class="pn">'+p.name+'</div><div class="pdsc">'+p.short+'</div>'+
+        '<div class="pp"><span>'+p.unit+' · made to order</span><b>'+eur(p.price)+'</b></div></div>';
+      grid.appendChild(b);
+    });
+    shopEl.appendChild(sec);
+  });
+  shopEl.addEventListener('click',function(e){ var b=e.target.closest('.pcard'); if(b) openProduct(b.getAttribute('data-id')); });
+
+  /* ----- product dialog ----- */
+  var dlg=document.getElementById('pdlg'), stage=document.getElementById('pdStage'),
+      thumbs=document.getElementById('pdThumbs'), info=document.getElementById('pdInfo');
+  var cur=null, slides=[], si=0, ord={};
+
+  function setSlide(i){
+    si=(i+slides.length)%slides.length;
+    stage.querySelectorAll('.pd-slide').forEach(function(el,k){
+      el.classList.toggle('on',k===si);
+      if(k!==si){ var v=el.querySelector('video'); if(v) v.pause(); }
+    });
+    thumbs.querySelectorAll('.pd-thumb').forEach(function(el,k){ el.classList.toggle('on',k===si); });
+  }
+  function buildGallery(){
+    slides=slidesFor(cur); si=0;
+    stage.innerHTML=slides.map(function(s,i){
+      return '<div class="pd-slide'+(i===0?' on':'')+'">'+s.html+(s.label?'<span class="pd-cap">'+s.label+'</span>':'')+'</div>';
+    }).join('')+'<button class="pd-nav prev" type="button" aria-label="Previous">&#8249;</button><button class="pd-nav next" type="button" aria-label="Next">&#8250;</button>';
+    thumbs.innerHTML=slides.map(function(s,i){
+      return '<button type="button" class="pd-thumb'+(i===0?' on':'')+'" data-i="'+i+'" aria-label="Show '+(s.label||'slide')+'">'+s.thumb+'</button>';
+    }).join('');
+  }
+  stage.addEventListener('click',function(e){
+    if(e.target.closest('.prev')) setSlide(si-1);
+    else if(e.target.closest('.next')) setSlide(si+1);
+  });
+  thumbs.addEventListener('click',function(e){ var t=e.target.closest('.pd-thumb'); if(t) setSlide(+t.getAttribute('data-i')); });
+  var sx0=null;
+  stage.addEventListener('pointerdown',function(e){ if(!e.target.closest('video')&&!e.target.closest('.pd-nav')) sx0=e.clientX; });
+  stage.addEventListener('pointerup',function(e){ if(sx0===null) return; var dx=e.clientX-sx0; sx0=null; if(Math.abs(dx)>45) setSlide(si+(dx<0?1:-1)); });
+
+  function unitWord(){ return cur.noun; }
+  function renderInfo(){
+    var p=cur, sizeHTML='';
+    if(p.sizes){
+      sizeHTML='<div class="lab">Size</div><div class="choices two">'+
+        ['M','L'].map(function(k,i){
+          return '<label class="choice"><input type="radio" name="psize" value="'+k+'"'+(i===0?' checked':'')+'><span class="card"><span class="t">'+k+'</span><span class="m">'+SIZES[k].depth+' mm deep, '+SIZES[k].base+' mm base</span></span></label>';
+        }).join('')+'</div><p class="ord-note" style="margin-top:-8px">Not sure which size? <a href="#custom" data-close>Enter your weight and height</a> and we suggest one.</p>';
+    }
+    info.innerHTML=
+      '<div class="pd-kind">'+p.group+' · '+p.unit+'</div>'+
+      '<h3 id="pdTitle">'+p.name+'</h3>'+
+      '<div class="pd-price">'+eur(p.price)+'<span>'+p.unit+' · '+SHIPPING_NOTE.toLowerCase()+'</span></div>'+
+      '<p class="pd-desc">'+p.desc+'</p>'+
+      '<ul class="pd-specs">'+p.specs.concat([['Material','60% recycled carbon fiber, 40% bio-resin'],['Made','To order, in Portugal']]).map(function(r){return '<li><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></li>';}).join('')+'</ul>'+
+      '<div class="pd-order">'+
+        '<div id="ordStep1">'+sizeHTML+
+          '<div class="field"><label for="pSys">Fin system</label><select id="pSys">'+FIN_SYSTEMS.map(function(x){return '<option>'+x+'</option>';}).join('')+'</select></div>'+
+          '<div class="lab">Quantity</div><div class="qty"><button type="button" data-q="-1" aria-label="One less">&minus;</button><output id="pQty" aria-live="polite">1</output><button type="button" data-q="1" aria-label="One more">+</button></div>'+
+          '<div class="ord-total"><span>Total</span><b id="pTotal">'+eur(p.price)+'</b></div>'+
+          '<p class="ord-note">'+SHIPPING_NOTE+'. Made to order: production starts when you order, and we confirm your delivery date by email.</p>'+
+          '<button class="btn" type="button" id="pGo">Order this '+unitWord()+'</button>'+
+        '</div>'+
+        '<form id="ordStep2" class="hidden">'+
+          '<p class="ord-sum" id="pSum"></p>'+
+          '<div class="field"><label for="oName">Name</label><input id="oName" type="text" autocomplete="name" required></div>'+
+          '<div class="field"><label for="oEmail">Email</label><input id="oEmail" type="email" autocomplete="email" required></div>'+
+          '<div class="field"><label for="oAddr">Address</label><input id="oAddr" type="text" autocomplete="street-address" required></div>'+
+          '<div class="two"><div class="field"><label for="oZip">Postcode</label><input id="oZip" type="text" autocomplete="postal-code" required></div>'+
+          '<div class="field"><label for="oCity">City</label><input id="oCity" type="text" autocomplete="address-level2" required></div></div>'+
+          '<div class="field"><label for="oCountry">Country</label><input id="oCountry" type="text" autocomplete="country-name" value="Portugal" required></div>'+
+          '<button class="btn" type="submit">Confirm order</button>'+
+          '<button class="linkbtn" type="button" id="pBack">Back</button>'+
+        '</form>'+
+        '<div id="ordDone" class="hidden"><h3 style="font-size:22px;margin-bottom:10px">Order ready to send</h3>'+
+          '<p class="ord-note" id="doneTxt"></p><a class="btn" id="oMail" href="#">Open email</a></div>'+
+      '</div>';
+    ord={size:'M',qty:1};
+  }
+  function updateTotal(){
+    document.getElementById('pQty').textContent=ord.qty;
+    document.getElementById('pTotal').textContent=eur(cur.price*ord.qty);
+  }
+  function orderLines(extra){
+    var p=cur, L=['Hi Lusa,','','I\'d like to order:','- '+p.name+' ('+p.unit+')'];
+    if(p.sizes) L.push('- Size: '+ord.size);
+    L.push('- Fin system: '+document.getElementById('pSys').value,'- Quantity: '+ord.qty,'- Total: '+eur(p.price*ord.qty)+' ('+SHIPPING_NOTE.toLowerCase()+')');
+    return L.concat(extra||[]);
+  }
+  info.addEventListener('click',function(e){
+    var q=e.target.closest('[data-q]');
+    if(q){ ord.qty=Math.max(1,Math.min(5,ord.qty+(+q.getAttribute('data-q')))); updateTotal(); return; }
+    if(e.target.closest('[data-close]')){ dlg.close(); return; }
+    if(e.target.id==='pGo'){
+      var sys=document.getElementById('pSys').value;
+      document.getElementById('pSum').textContent=cur.name+(cur.sizes?', size '+ord.size:'')+', '+sys+' × '+ord.qty+'. Total '+eur(cur.price*ord.qty)+', '+SHIPPING_NOTE.toLowerCase()+'.';
+      document.getElementById('ordStep1').classList.add('hidden'); document.getElementById('ordStep2').classList.remove('hidden');
+      document.getElementById('oName').focus();
+    }
+    if(e.target.id==='pBack'){
+      document.getElementById('ordStep2').classList.add('hidden'); document.getElementById('ordStep1').classList.remove('hidden');
+    }
+  });
+  info.addEventListener('change',function(e){ if(e.target.name==='psize'){ ord.size=e.target.value; } });
+  info.addEventListener('submit',function(e){
+    if(e.target.id!=='ordStep2') return;
+    e.preventDefault();
+    var name=document.getElementById('oName').value.trim(), email=document.getElementById('oEmail').value.trim();
+    var ship=[document.getElementById('oAddr').value.trim(), document.getElementById('oZip').value.trim()+' '+document.getElementById('oCity').value.trim(), document.getElementById('oCountry').value.trim()].join(', ');
+    if(cur.paymentLink){ window.location.href=cur.paymentLink; return; }
+    var href='mailto:lusaindustries@gmail.com?subject='+encodeURIComponent('Order — '+cur.name+' — '+name)+'&body='+encodeURIComponent(orderLines(['','Name: '+name,'Email: '+email,'Ship to: '+ship]).join('\n'));
+    document.getElementById('oMail').setAttribute('href',href);
+    document.getElementById('doneTxt').textContent='Your email app should open with the order filled in. If it doesn\'t, use the button below. We\'ll reply with payment details and your delivery date.';
+    document.getElementById('ordStep2').classList.add('hidden'); document.getElementById('ordDone').classList.remove('hidden');
+    window.location.href=href;
+  });
+
+  function openProduct(id){
+    cur=PRODUCTS.filter(function(p){return p.id===id;})[0];
+    buildGallery(); renderInfo();
+    document.documentElement.classList.add('lock');
+    dlg.showModal(); dlg.scrollTop=0;
+  }
+  document.getElementById('pdClose').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close',function(){ document.documentElement.classList.remove('lock'); stage.querySelectorAll('video').forEach(function(v){v.pause();}); });
+  dlg.addEventListener('keydown',function(e){
+    if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight') setSlide(si+1); if(e.key==='ArrowLeft') setSlide(si-1);
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

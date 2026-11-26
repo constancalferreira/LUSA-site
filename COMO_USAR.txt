@@ -1,0 +1,64 @@
+LUSA - COMO USAR E ALTERAR O SITE
+=================================
+
+O QUE TENS NESTA PASTA
+  index.html        o site para computador (no telemovel abre sozinho o mobile.html)
+  mobile.html       a versao para telemovel
+  (altera os DOIS ficheiros se mudares textos ou cores)
+  images/           pasta para videos e fotos
+  COMO_USAR.txt     este guia
+
+1. ABRIR O SITE
+  Duplo clique no index.html. Abre no browser (Chrome, Edge, Safari...).
+
+2. PÔR O VIDEO E AS FOTOS
+  Copia os ficheiros para a pasta images/ com estes nomes:
+    waves.mp4   video da introducao (ondas)
+    waves-mobile.mp4  (opcional) video vertical para telemovel; se nao
+                      existir, usa o waves.mp4
+  Guarda e atualiza o browser (F5). Aparecem sozinhos.
+  Dica: o video deve ter 10-15 s e menos de 10 MB. Sem som e sem logos.
+  Enquanto nao existir waves.mp4, a introducao usa o video do YouTube
+  (ver ponto 5).
+
+3. COMO EDITAR O CODIGO
+  - Abre o index.html com o Bloco de Notas (botao direito > Abrir com),
+    ou melhor, com o VS Code (gratis: code.visualstudio.com).
+  - Usa Ctrl+F para procurar o texto que queres mudar.
+  - Altera, grava (Ctrl+S) e atualiza o browser (F5) para ver o resultado.
+  - Antes de mexer, faz uma copia do index.html (ex.: index_backup.html).
+  - Muda apenas o texto entre as marcas < >. Nao apagues < > nem " ".
+
+4. O QUE MUDAR E ONDE (procura com Ctrl+F)
+  Cores .............. procura  --ink-c   (bloco :root, no topo)
+                       Ink #111111, Charcoal #2E2D2B, Smoke #6F6C66,
+                       Fog #B9B5AC, Bone #E4DED2, Paper #F4F0E6
+  Titulo grande ...... procura  Made only when you order it
+  Textos ............. procura uma frase do site e edita-a
+  Fundadores ......... procura  Three surfers who got tired
+  Titulo da pagina no browser: procura  <title>  (esta LUSA)
+  Introducao ......... procura  id="intro"  (o logo aparece ao 1 s, com fade)
+  Botoes / links ..... procura  href=  (o endereco para onde vai)
+  Fotos do hero/journal vem do Unsplash: procura  unsplash.com  e troca
+  o endereco por  images/nome-da-tua-foto.jpg
+
+5. VIDEO DA INTRODUCAO
+  Opcao A (recomendada): ficheiro  images/waves.mp4
+  Opcao B: YouTube. Procura  youtube-nocookie.com/embed/  e troca o codigo
+  a seguir a /embed/ (ex.: fG_X-cx5Szg) pelo do teu video. Aparece duas
+  vezes: tambem em  playlist=  . Precisa de internet e o video tem de
+  permitir incorporacao. Para apagar o YouTube, apaga a linha que comeca
+  por  <iframe class="yt"
+  So uses videos teus ou de bancos gratuitos (Pexels, Pixabay), sem marcas.
+
+6. PUBLICAR
+  Envia a pasta toda (index.html + images/) para o alojamento.
+  Se enviares so o index.html, o video e as fotos nao aparecem.
+  Ou pede-me para embeber tudo num unico ficheiro.
+
+7. SE ALGO CORRER MAL
+  - Foto/video nao aparece: confere nome, extensao e que images/ esta
+    ao lado do index.html.
+  - Ver o site de computador num telemovel: adiciona ?desktop ao endereco.
+  - Estragaste o codigo: volta ao backup.
+  - Pagina branca: falta fechar uma marca < > ou uma aspa " .

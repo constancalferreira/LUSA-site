@@ -1,0 +1,8 @@
+PÕE AQUI OS VIDEOS E AS FOTOS
+
+Nomes exatos (minusculas, sem espacos):
+
+  waves.mp4         video de fundo da introducao (ondas, sem texto nem marcas)
+  waves-mobile.mp4  (opcional) versao vertical para telemovel
+
+Se nao aparecerem: confirma o nome e a extensao (.mp4).
