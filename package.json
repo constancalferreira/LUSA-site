@@ -1,0 +1,12 @@
+{
+  "name": "lusa-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LUSA website",
+  "scripts": {
+    "dev": "serve . -l 5173"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

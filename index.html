@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(Math.min(screen.width,window.innerWidth)<=720&&location.search.indexOf('desktop')<0&&location.protocol!=='about:'){location.replace('mobile.html');}}catch(e){}</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -402,52 +401,180 @@
   @keyframes pulse{50%{opacity:.35;}}
   @media (prefers-reduced-motion:reduce){.intro .fallback,.intro-hint{animation:none;}}
 
-  .intro .yt{position:absolute; top:50%; left:50%; width:max(100vw,177.78vh); height:max(100vh,56.25vw); transform:translate(-50%,-50%); border:0; pointer-events:none;}
-  .intro.has-video .yt{display:none;}
-
   /* smooth hand-over from intro to site */
-  body > header.nav, body > main{transition:opacity 1.8s ease .25s, transform 1.8s cubic-bezier(.2,.7,.2,1) .25s;}
+  body > header.nav, body > main{transition:opacity 1.2s ease .15s, transform 1.2s cubic-bezier(.2,.7,.2,1) .15s;}
   body.intro-on > header.nav, body.intro-on > main{opacity:0; transform:translateY(14px);}
-  .intro-center{transition:opacity 2.4s ease, transform 2s cubic-bezier(.4,0,.2,1);}
+
+  /* navbar hides while scrolling down, comes back when scrolling up (desktop) */
+  header.nav.nav-ready{transition:transform .6s cubic-bezier(.4,0,.2,1), opacity .45s ease;}
+  header.nav.nav-hidden{transform:translateY(-100%); opacity:0;}
+
+  .intro-center{transition:opacity .9s ease, transform 1.2s cubic-bezier(.4,0,.2,1);}
   .intro.gone .intro-center{opacity:0; transform:scale(1.06);}
+  .intro.skip{display:none;}
+
+  /* small screens (replaces the old mobile.html) */
+  @media (max-width:720px){
+    html{-webkit-text-size-adjust:100%;}
+    .intro{height:100vh; height:100dvh;}
+    .intro-logo{font-size:clamp(56px,17vw,110px);}
+    .btn{min-height:44px;}
+    .hero h1{font-size:clamp(40px,12vw,56px); line-height:1.02;}
+    .wrap{padding-left:20px; padding-right:20px;}
+    input,select,textarea,button{font-size:16px;}
+  }
+
+  /* ---------- Floating brand mark + current section (desktop, while the navbar is hidden) ---------- */
+  .brand-float{
+    position:fixed; top:16px; left:18px; z-index:39; display:flex; align-items:center; height:44px;
+    color:var(--paper); background:rgba(17,17,17,.72); backdrop-filter:blur(10px);
+    border:1px solid var(--line); border-radius:22px;
+    opacity:0; transform:translateY(-10px); pointer-events:none; visibility:hidden;
+    transition:opacity .3s ease, transform .4s cubic-bezier(.4,0,.2,1), visibility 0s linear .4s;
+  }
+  /* arrives just after the navbar has left, leaves before it returns */
+  body.nav-is-hidden .brand-float{opacity:1; transform:none; pointer-events:auto; visibility:visible;
+    transition:opacity .45s ease .25s, transform .55s cubic-bezier(.2,.7,.2,1) .25s, visibility 0s;}
+  .bf-logo{display:grid; place-items:center; width:44px; height:42px; color:inherit; border-radius:22px 0 0 22px;}
+  .bf-logo svg{width:18px; height:22px; fill:currentColor;}
+  .bf-sec{
+    display:flex; align-items:center; gap:10px; height:42px; padding:0 16px 0 14px; border:0; border-left:1px solid var(--line);
+    background:transparent; color:var(--paper); font:500 13px var(--body); cursor:pointer; border-radius:0 22px 22px 0;
+  }
+  .bf-sec .chev{width:10px; height:10px; transition:transform .25s ease;}
+  .bf-sec[aria-expanded="true"] .chev{transform:rotate(180deg);}
+  .bf-logo:hover, .bf-sec:hover{background:rgba(255,255,255,.06);}
+  .bf-label{display:inline-block; min-width:9ch;}
+  .bf-label.swap{animation:fadeUp .3s ease;}
+  .bf-dd{
+    position:absolute; top:calc(100% + 8px); left:0; min-width:230px; padding:6px;
+    background:rgba(17,17,17,.96); backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:14px;
+    opacity:0; transform:translateY(-6px); visibility:hidden; transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .bf-dd.open{opacity:1; transform:none; visibility:visible; transition:opacity .2s ease, transform .2s ease;}
+  .bf-dd a{display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:9px; font-size:14px; color:var(--muted); text-decoration:none;}
+  .bf-dd a:hover, .bf-dd a:focus-visible{background:rgba(255,255,255,.06); color:var(--ink);}
+  .bf-dd a.active{color:var(--paper);}
+  .bf-dd a.active::after{content:""; width:6px; height:6px; border-radius:50%; background:var(--teal);}
+  @media (max-width:860px){.brand-float{display:none;}}
+
+  /* ---------- Active section in the nav ---------- */
+  nav.links a{position:relative;}
+  nav.links a.active{color:var(--ink);}
+  nav.links a.active::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:currentColor;}
+
+  /* ---------- Mobile: compact fixed navbar + menu ---------- */
+  .menu-btn{display:none;}
+  @media (max-width:860px){
+    .nav-inner{padding-top:12px; padding-bottom:12px;}
+    .nav-inner .logo{font-size:19px;}
+    .nav-cta{display:none;}
+    .menu-btn{
+      display:inline-flex; align-items:center; gap:10px; background:transparent; border:1px solid var(--line);
+      color:var(--paper); border-radius:10px; padding:0 14px; height:44px; font:600 13px var(--body); cursor:pointer;
+    }
+    .menu-btn .bars{position:relative; width:18px; height:12px;}
+    .menu-btn .bars::before,.menu-btn .bars::after{content:""; position:absolute; left:0; right:0; height:2px; background:currentColor; border-radius:2px; transition:transform .3s ease, top .3s ease;}
+    .menu-btn .bars::before{top:1px;} .menu-btn .bars::after{top:9px;}
+    .menu-btn[aria-expanded="true"] .bars::before{top:5px; transform:rotate(45deg);}
+    .menu-btn[aria-expanded="true"] .bars::after{top:5px; transform:rotate(-45deg);}
+  }
+  .mmenu{
+    position:fixed; inset:0; z-index:38; background:rgba(17,17,17,.97); backdrop-filter:blur(12px);
+    display:flex; flex-direction:column; justify-content:space-between; padding:96px 24px calc(28px + env(safe-area-inset-bottom));
+    opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s;
+  }
+  .mmenu.open{opacity:1; visibility:visible; transition:opacity .3s ease;}
+  .mmenu nav{display:flex; flex-direction:column;}
+  .mmenu nav a{
+    font-family:var(--display); font-stretch:125%; font-weight:800; font-size:clamp(26px,8vw,38px); line-height:1.1;
+    text-decoration:none; color:var(--muted); padding:12px 0; border-bottom:1px solid var(--line);
+    transform:translateY(10px); opacity:0; transition:opacity .4s ease, transform .4s ease, color .2s ease;
+  }
+  .mmenu.open nav a{transform:none; opacity:1;}
+  .mmenu.open nav a:nth-child(2){transition-delay:.04s;} .mmenu.open nav a:nth-child(3){transition-delay:.08s;}
+  .mmenu.open nav a:nth-child(4){transition-delay:.12s;} .mmenu.open nav a:nth-child(5){transition-delay:.16s;}
+  .mmenu nav a{color:var(--smoke);}
+  .mmenu nav a.active{color:var(--paper);}
+  .mmenu nav a.active::after{content:" •"; color:var(--teal);}
+  .mmenu .btn{text-align:center;}
+  .mmenu .mm-foot{display:flex; flex-direction:column; gap:18px;}
+  .mmenu .mm-meta{display:flex; justify-content:space-between; font-size:13px; color:var(--muted);}
+  .mmenu .mm-meta a{text-decoration:none;}
+  @media (min-width:861px){.mmenu{display:none;}}
+
+  /* ---------- Waitlist bar at the bottom (desktop, only while the navbar is hidden) ---------- */
+  .wl-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:37;
+    width:min(520px, calc(100% - 24px));
+    background:rgba(28,28,27,.92); backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:14px;
+    padding:10px 10px 10px 18px; font-size:13.5px; color:var(--muted); box-shadow:0 10px 30px rgba(0,0,0,.35);
+    opacity:0; transform:translate(-50%, 16px); visibility:hidden;
+    transition:opacity .4s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s linear .5s;
+  }
+  .wl-bar.show{opacity:1; transform:translate(-50%,0); visibility:visible; transition:opacity .4s ease, transform .5s cubic-bezier(.2,.7,.2,1);}
+  .wl-bar .btn{padding:10px 16px; min-height:40px; font-size:13px; border-radius:10px; white-space:nowrap;}
+  .wl-close{background:none; border:0; color:var(--muted); width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:18px; line-height:1; margin-left:-6px;}
+  .wl-close:hover{color:var(--ink); background:rgba(255,255,255,.06);}
+  .wl-bar .wl-actions{display:flex; align-items:center; gap:4px;}
+  @media (max-width:860px){ .wl-bar{display:none;} }
+
+  /* ---------- Form feedback ---------- */
+  .field input:user-invalid, .field select:user-invalid, .field textarea:user-invalid,
+  .waitlist-form input:user-invalid, .waitlist-form input[aria-invalid="true"]{border-color:#E0786B;}
+  .form-error{font-size:13px; color:#E0786B; margin-top:10px; min-height:1em;}
+  .btn.loading{position:relative; color:transparent !important; pointer-events:none;}
+  .btn.loading::after{
+    content:""; position:absolute; inset:0; margin:auto; width:16px; height:16px; border-radius:50%;
+    border:2px solid var(--ink-c); border-right-color:transparent; animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .confirm.on{display:block; animation:fadeUp .4s ease;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(6px);}}
 </style>
 </head>
 <body>
 <button class="intro" id="intro" aria-label="Enter the Lusa website">
-  <video id="introVideo" autoplay muted loop playsinline preload="auto">
+  <video id="introVideo" muted loop playsinline preload="none">
+    <source src="images/waves-mobile.mp4" type="video/mp4" media="(max-width:720px)">
     <source src="images/waves.mp4" type="video/mp4">
   </video>
   <div class="fallback"></div>
-  <iframe class="yt" src="https://www.youtube-nocookie.com/embed/fG_X-cx5Szg?autoplay=1&start=0&enablejsapi=1&mute=1&loop=1&playlist=fG_X-cx5Szg&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1" title="" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>
   <div class="intro-center">
     <span class="intro-logo"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg><span>LUSA</span></span>
   </div>
 </button>
 <script>
 (function(){
-  var el=document.getElementById('intro'), v=document.getElementById('introVideo'), c=document.querySelector('.intro-center'), yt=document.querySelector('.intro .yt');
+  /* Non-blocking intro: shows once per visit, fades out by itself after
+     INTRO_MS, and any click, scroll, swipe or key skips it straight away.
+     Skipped entirely on repeat visits, deep links (#section) and for
+     visitors who prefer reduced motion. */
+  var INTRO_MS=2600;
+  /* SHOWCASE: true = intro plays on every page load (for demos).
+     Set to false before launch so it only shows once per visit. */
+  var INTRO_EVERY_TIME=true;
+  var el=document.getElementById('intro'), v=document.getElementById('introVideo'), c=document.querySelector('.intro-center');
+  var seen=false; try{ seen=!INTRO_EVERY_TIME&&sessionStorage.getItem('lusaIntro')==='1'; }catch(e){}
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(seen||reduce||location.hash.length>1){ el.classList.add('skip'); el.setAttribute('aria-hidden','true'); el.tabIndex=-1; return; }
+  try{ sessionStorage.setItem('lusaIntro','1'); }catch(e){}
   document.body.classList.add('intro-on');
-  var started=false;
-  function start(){ if(started) return; started=true; setTimeout(function(){c.classList.add('show');},1000); }
-  try{ v.currentTime=0; }catch(e){}
-  v.addEventListener('playing',function(){el.classList.add('has-video'); start();});
-  v.addEventListener('error',function(){});
-  var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){});
-  if(yt){
-    window.addEventListener('message',function(e){
-      if(!yt.contentWindow||e.source!==yt.contentWindow) return;
-      var d=e.data; if(typeof d==='string'){try{d=JSON.parse(d);}catch(x){return;}}
-      if(d&&d.event==='onStateChange'&&d.info===1) start();
-      if(d&&d.event==='infoDelivery'&&d.info&&d.info.playerState===1) start();
-    });
-    yt.addEventListener('load',function(){
-      try{ yt.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');
-           yt.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),'*'); }catch(x){}
-    });
+  v.addEventListener('playing',function(){el.classList.add('has-video');});
+  v.preload='auto'; var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){});
+  requestAnimationFrame(function(){ c.classList.add('show'); });
+  var done=false, timer=setTimeout(enter,INTRO_MS);
+  var evs=['wheel','touchmove','keydown'];
+  function enter(){
+    if(done) return; done=true; clearTimeout(timer);
+    evs.forEach(function(t){ window.removeEventListener(t,enter); });
+    el.classList.add('gone'); document.body.classList.remove('intro-on');
+    el.setAttribute('aria-hidden','true'); el.tabIndex=-1;
+    setTimeout(function(){ try{v.pause();}catch(e){} el.classList.add('skip'); },1400);
   }
-  setTimeout(start,5000);
-  function enter(){el.classList.add('gone'); document.body.classList.remove('intro-on'); window.scrollTo(0,0); setTimeout(function(){try{v.pause();}catch(e){}},2200);}
   el.addEventListener('click',enter);
+  evs.forEach(function(t){ window.addEventListener(t,enter,{passive:true}); });
 })();
 </script>
 
@@ -463,8 +590,41 @@
       <a href="#community">Community</a>
     </nav>
     <a class="nav-cta" href="#waitlist">Join the waitlist</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu <span class="bars" aria-hidden="true"></span></button>
   </div>
 </header>
+
+<div class="brand-float" id="brandFloat">
+  <a class="bf-logo" href="#top" aria-label="LUSA, back to top"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg></a>
+  <button class="bf-sec" id="bfSec" type="button" aria-expanded="false" aria-controls="bfDd" aria-label="Current section, open section list">
+    <span class="bf-label" id="bfLabel">Home</span>
+    <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <nav class="bf-dd" id="bfDd" aria-label="Sections">
+    <a href="#top">Home</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#made-to-order">Made to order</a>
+    <a href="#founders">Founders</a>
+    <a href="#shop">Fins</a>
+    <a href="#custom">Custom fin</a>
+    <a href="#community">Community</a>
+    <a href="#waitlist">Join the waitlist</a>
+  </nav>
+</div>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Main">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#made-to-order">Made to order</a>
+    <a href="#shop">Fins</a>
+    <a href="#custom">Custom fin</a>
+    <a href="#community">Community</a>
+  </nav>
+  <div class="mm-foot">
+    <a class="btn" href="#waitlist">Join the waitlist</a>
+    <div class="mm-meta"><a href="https://instagram.com/lusaindustries" target="_blank" rel="noopener">Instagram</a><a href="mailto:lusaindustries@gmail.com">Email us</a></div>
+  </div>
+</div>
 
 <main id="top">
 
@@ -784,7 +944,8 @@
       <input type="email" id="email" placeholder="you@example.com" aria-label="Email address" required>
       <button class="btn" type="submit">Join the waitlist</button>
     </form>
-    <p class="confirm" id="confirm-msg">You're on the list — check your inbox to confirm.</p>
+    <p class="form-error" id="wl-error" role="alert"></p>
+    <p class="confirm" id="confirm-msg" role="status">You're on the list — check your inbox to confirm.</p>
     </div>
   </div>
 </section>
@@ -814,11 +975,37 @@
   </div>
 </footer>
 
+<div class="wl-bar" id="wlBar" aria-hidden="true">
+  <span>Made to order. Be first.</span>
+  <span class="wl-actions">
+    <a class="btn" href="#waitlist" tabindex="-1">Join the waitlist</a>
+    <button class="wl-close" id="wlClose" type="button" aria-label="Dismiss" tabindex="-1">&times;</button>
+  </span>
+</div>
+
 <script>
 (function(){
   /* ---------- Waitlist ---------- */
-  var form = document.getElementById('waitlist-form'), msg = document.getElementById('confirm-msg');
-  form.addEventListener('submit', function(e){ e.preventDefault(); form.style.display='none'; msg.style.display='block'; });
+  var form = document.getElementById('waitlist-form'), msg = document.getElementById('confirm-msg'),
+      err = document.getElementById('wl-error'), input = document.getElementById('email'), btn = form.querySelector('button');
+  form.noValidate = true;
+  /* Replace this with the Firebase call later; it must return a Promise. */
+  window.saveWaitlist = window.saveWaitlist || function(email){ return new Promise(function(r){ setTimeout(r,500); }); };
+  input.addEventListener('input', function(){ if(input.getAttribute('aria-invalid')){ input.removeAttribute('aria-invalid'); err.textContent=''; } });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      input.setAttribute('aria-invalid','true'); err.textContent = v ? 'That email doesn’t look right — check for typos.' : 'Add your email to join the list.';
+      input.focus(); return;
+    }
+    err.textContent=''; btn.classList.add('loading'); btn.disabled = true;
+    window.saveWaitlist(v).then(function(){
+      form.style.display='none'; msg.classList.add('on');
+    }, function(){
+      err.textContent='Something went wrong. Please try again in a moment.';
+    }).then(function(){ btn.classList.remove('loading'); btn.disabled = false; });
+  });
 
   /* =====================================================================
      FIN CONFIGURATOR
@@ -1293,6 +1480,85 @@
   });
 
   render();
+})();
+</script>
+<script>
+/* ---------- Navigation UX ----------
+   Desktop: the navbar hides while scrolling down and returns on scroll up;
+   while it is hidden, a "Join the waitlist" bar shows at the bottom
+   (so the button is always one place or the other, never both).
+   Mobile: fixed navbar + full-screen menu. Current section is underlined. */
+(function(){
+  var nav=document.querySelector('header.nav'); if(!nav) return;
+  var body=document.body, desk=window.matchMedia('(min-width:861px)');
+  setTimeout(function(){ nav.classList.add('nav-ready'); },1500);
+
+  /* hysteresis: hide after ~90px of continuous downward scroll, show after ~50px up */
+  var lastY=window.scrollY, TOP=160, HIDE_AFTER=90, SHOW_AFTER=50, run=0, hidden=false;
+  function setHidden(h){ hidden=h; nav.classList.toggle('nav-hidden',h); body.classList.toggle('nav-is-hidden',h);  if(!h) closeDd(); }
+
+  /* floating logo + section dropdown */
+  var bfBtn=document.getElementById('bfSec'), bfDd=document.getElementById('bfDd'), bfLabel=document.getElementById('bfLabel');
+  function openDd(){ bfDd.classList.add('open'); bfBtn.setAttribute('aria-expanded','true'); }
+  function closeDd(){ if(!bfDd) return; bfDd.classList.remove('open'); bfBtn.setAttribute('aria-expanded','false'); }
+  bfBtn.addEventListener('click',function(e){ e.stopPropagation(); bfDd.classList.contains('open')?closeDd():openDd(); });
+  bfDd.addEventListener('click',function(e){ if(e.target.closest('a')) closeDd(); });
+  document.addEventListener('click',function(e){ if(!e.target.closest('#brandFloat')) closeDd(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && bfDd.classList.contains('open')){ closeDd(); bfBtn.focus(); } });
+  nav.addEventListener('focusin',function(){ setHidden(false); updateBar(); });
+  function onScroll(){
+    var y=window.scrollY, d=y-lastY; lastY=y;
+    if(d!==0) run = (d>0)===(run>0) ? run+d : d;
+    if(!desk.matches || y<TOP || nav.contains(document.activeElement)) setHidden(false);
+    else if(run>HIDE_AFTER) setHidden(true);
+    else if(run<-SHOW_AFTER) setHidden(false);
+    setActive(); updateBar();
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  desk.addEventListener && desk.addEventListener('change',function(){ closeMenu(); });
+
+  /* mobile menu */
+  var btn=document.getElementById('menuBtn'), menu=document.getElementById('mmenu');
+  function openMenu(){ menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); btn.setAttribute('aria-expanded','true'); document.documentElement.classList.add('lock'); updateBar(); var f=menu.querySelector('a'); f&&f.focus({preventScroll:true}); }
+  function closeMenu(){ if(!menu.classList.contains('open')) return; menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false'); document.documentElement.classList.remove('lock'); updateBar(); }
+  btn.addEventListener('click',function(){ menu.classList.contains('open')?closeMenu():openMenu(); });
+  menu.addEventListener('click',function(e){ if(e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && menu.classList.contains('open')){ closeMenu(); btn.focus(); } });
+
+  /* active section */
+  var links=[].slice.call(document.querySelectorAll('nav.links a, .mmenu nav a, .bf-dd a'));
+  var ids=links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v,i,s){ return v!=='top' && s.indexOf(v)===i; });
+  var secs=ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var lastCur=null;
+  function setActive(){
+    var mark=window.innerHeight*0.35, cur='top';
+    secs.forEach(function(s){ var r=s.getBoundingClientRect(); if(r.top<=mark && r.bottom>mark) cur=s.id; });
+    links.forEach(function(a){ var on=a.getAttribute('href')==='#'+cur; a.classList.toggle('active',on); on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'); });
+    if(cur!==lastCur){
+      lastCur=cur;
+      var src=bfDd.querySelector('a[href="#'+cur+'"]');
+      bfLabel.textContent=src?src.textContent:'Home';
+      bfLabel.classList.remove('swap'); void bfLabel.offsetWidth; bfLabel.classList.add('swap');
+    }
+  }
+
+  /* waitlist bar: only while the navbar (and its button) is hidden;
+     not near the waitlist section; gone for the visit once dismissed */
+  var bar=document.getElementById('wlBar'), wl=document.getElementById('waitlist');
+  var dismissed=false; try{ dismissed=sessionStorage.getItem('lusaWlBar')==='0'; }catch(e){}
+  document.getElementById('wlClose').addEventListener('click',function(){
+    dismissed=true; try{ sessionStorage.setItem('lusaWlBar','0'); }catch(e){} updateBar();
+  });
+  function updateBar(){
+    if(!bar) return;
+    var nearWl=wl && wl.getBoundingClientRect().top<window.innerHeight;
+    var joined=document.getElementById('confirm-msg').classList.contains('on');
+    var show=hidden && !dismissed && !joined && !nearWl && !document.querySelector('dialog[open]') && !menu.classList.contains('open');
+    bar.classList.toggle('show',show); bar.setAttribute('aria-hidden',show?'false':'true');
+    [].forEach.call(bar.querySelectorAll('a,button'),function(el){ el.tabIndex=show?0:-1; });
+  }
+  onScroll();
 })();
 </script>
 

@@ -2,14 +2,19 @@ LUSA - COMO USAR E ALTERAR O SITE
 =================================
 
 O QUE TENS NESTA PASTA
-  index.html        o site para computador (no telemovel abre sozinho o mobile.html)
-  mobile.html       a versao para telemovel
-  (altera os DOIS ficheiros se mudares textos ou cores)
+  index.html        o site (um so ficheiro; adapta-se sozinho a computador,
+                    tablet e telemovel)
   images/           pasta para videos e fotos
   COMO_USAR.txt     este guia
 
-1. ABRIR O SITE
-  Duplo clique no index.html. Abre no browser (Chrome, Edge, Safari...).
+1. ABRIR O SITE (no teu computador)
+  Opcao A (recomendada, precisa do Node.js: nodejs.org, versao LTS):
+    na pasta do site, na primeira vez:   npm install
+    depois, sempre que quiseres ver:     npm run dev
+    e abre  http://localhost:5173  no browser. Ctrl+C para parar.
+  Opcao B (com Python instalado):        python -m http.server 5173
+  Opcao C: duplo clique no index.html (funciona, mas os videos/dados
+    vindos da internet podem falhar; prefere A ou B).
 
 2. PÔR O VIDEO E AS FOTOS
   Copia os ficheiros para a pasta images/ com estes nomes:
@@ -18,8 +23,7 @@ O QUE TENS NESTA PASTA
                       existir, usa o waves.mp4
   Guarda e atualiza o browser (F5). Aparecem sozinhos.
   Dica: o video deve ter 10-15 s e menos de 10 MB. Sem som e sem logos.
-  Enquanto nao existir waves.mp4, a introducao usa o video do YouTube
-  (ver ponto 5).
+  Enquanto nao existir waves.mp4, a introducao mostra um fundo animado.
 
 3. COMO EDITAR O CODIGO
   - Abre o index.html com o Bloco de Notas (botao direito > Abrir com),
@@ -37,18 +41,18 @@ O QUE TENS NESTA PASTA
   Textos ............. procura uma frase do site e edita-a
   Fundadores ......... procura  Three surfers who got tired
   Titulo da pagina no browser: procura  <title>  (esta LUSA)
-  Introducao ......... procura  id="intro"  (o logo aparece ao 1 s, com fade)
+  Introducao ......... procura  id="intro"  (INTRO_EVERY_TIME=true: aparece sempre,
+                       para demonstracoes; poe false antes de lancar
+                       para aparecer so na 1a visita; sai sozinha
+                       ao fim de 2,6 s ou ao clicar/rodar/tocar; o tempo
+                       muda-se em  INTRO_MS )
   Botoes / links ..... procura  href=  (o endereco para onde vai)
   Fotos do hero/journal vem do Unsplash: procura  unsplash.com  e troca
   o endereco por  images/nome-da-tua-foto.jpg
 
 5. VIDEO DA INTRODUCAO
-  Opcao A (recomendada): ficheiro  images/waves.mp4
-  Opcao B: YouTube. Procura  youtube-nocookie.com/embed/  e troca o codigo
-  a seguir a /embed/ (ex.: fG_X-cx5Szg) pelo do teu video. Aparece duas
-  vezes: tambem em  playlist=  . Precisa de internet e o video tem de
-  permitir incorporacao. Para apagar o YouTube, apaga a linha que comeca
-  por  <iframe class="yt"
+  Ficheiro  images/waves.mp4  (e  images/waves-mobile.mp4  para ecras
+  pequenos). Ideal: menos de 3 MB cada.
   So uses videos teus ou de bancos gratuitos (Pexels, Pixabay), sem marcas.
 
 6. PUBLICAR
@@ -59,6 +63,7 @@ O QUE TENS NESTA PASTA
 7. SE ALGO CORRER MAL
   - Foto/video nao aparece: confere nome, extensao e que images/ esta
     ao lado do index.html.
-  - Ver o site de computador num telemovel: adiciona ?desktop ao endereco.
+  - Ver a versao de telemovel no computador: estreita a janela do browser.
+  - Rever a introducao: fecha o separador e abre o site de novo.
   - Estragaste o codigo: volta ao backup.
   - Pagina branca: falta fechar uma marca < > ou uma aspa " .
