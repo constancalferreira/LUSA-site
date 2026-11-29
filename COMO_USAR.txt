@@ -4,6 +4,7 @@ LUSA - COMO USAR E ALTERAR O SITE
 O QUE TENS NESTA PASTA
   index.html        o site (um so ficheiro; adapta-se sozinho a computador,
                     tablet e telemovel)
+  journal.html      o Journal (historias com graficos e fontes)
   images/           pasta para videos e fotos
   COMO_USAR.txt     este guia
 

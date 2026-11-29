@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal · LUSA</title>
+<meta name="description" content="The LUSA Journal: the numbers behind surf fins, carbon fibre and surfing in Portugal, with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath fill='%23111111' d='M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#111111; --panel:#1b1a19; --panel2:#2E2D2B; --ink:#F4F0E6; --muted:#B9B5AC; --smoke:#6F6C66;
+    --bone:#E4DED2; --line:rgba(244,240,230,0.14); --accent:#7FB7B2; --warm:#D9A066;
+    --display:'Archivo','Arial Black',sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--display); font-stretch:125%; font-weight:800; letter-spacing:.01em; margin:0; line-height:1.08;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 40px;}
+  .narrow{max-width:720px;}
+  @media (max-width:720px){.wrap{padding:0 22px;}}
+  .mono{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+
+  /* nav */
+  header.nav{position:sticky; top:0; z-index:20; background:rgba(17,17,17,.82); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{display:inline-flex; align-items:center; gap:.35em; font-family:var(--display); font-stretch:125%; font-weight:800; font-size:20px; text-decoration:none;}
+  .logo svg{width:16px; height:19px; fill:var(--ink);}
+  .back{font-size:14px; text-decoration:none; color:var(--muted);}
+  .back:hover{color:var(--ink);}
+  .progress{position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--accent);}
+
+  /* hero */
+  .hero{padding:110px 0 70px; position:relative; overflow:hidden;}
+  .hero h1{font-size:clamp(40px,7vw,92px); margin:18px 0 22px;}
+  .hero p{max-width:600px; color:var(--muted); font-size:17px;}
+  .waves{position:absolute; inset:auto 0 0 0; height:120px; opacity:.35; pointer-events:none;}
+  .waves path{fill:none; stroke:var(--accent); stroke-width:1.2;}
+
+  .summary{margin:36px 0 10px; max-width:760px; border-left:3px solid var(--accent); padding:6px 0 6px 22px;}
+  .summary ol{margin:12px 0 0; padding-left:20px; display:grid; gap:10px; font-size:16px; color:var(--bone);}
+  .summary b{color:var(--ink); font-weight:600;}
+  /* takeaway titles (chart headline = the conclusion) */
+  .takeaway{font-family:var(--display); font-stretch:125%; font-weight:800; font-size:clamp(20px,2.4vw,28px); line-height:1.15; margin:0 0 6px;}
+  /* icon comparison */
+  .versus{display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:end;}
+  @media (max-width:720px){.versus{grid-template-columns:1fr;}}
+  .icons{display:grid; grid-template-columns:repeat(10,1fr); gap:5px; max-width:300px; margin-top:12px;}
+  .icons i{aspect-ratio:1; border-radius:3px; background:var(--smoke); transform:scale(0); transition:transform .35s cubic-bezier(.3,1.6,.5,1);}
+  .icons.good i{background:var(--accent);}
+  .icons i.on{transform:scale(1);}
+  .versus .big{font-family:var(--display); font-stretch:125%; font-size:30px;}
+  /* road trip */
+  .road{position:relative; height:90px; margin:26px 0 8px;}
+  .road .line{position:absolute; left:0; right:0; top:52px; height:2px; background:repeating-linear-gradient(90deg,var(--smoke) 0 14px,transparent 14px 26px);}
+  .road .city{position:absolute; top:62px; font-family:var(--mono); font-size:11px; color:var(--muted); transform:translateX(-50%); white-space:nowrap;}
+  .road .car{position:absolute; top:30px; left:0; font-size:26px; transition:left 2.2s cubic-bezier(.4,0,.2,1);}
+  .road .pin{position:absolute; top:46px; width:12px; height:12px; border-radius:50%; background:var(--ink); transform:translateX(-50%);}
+  .road-opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .road-opts button{background:none; border:1px solid var(--line); color:var(--muted); font:500 13px var(--body); padding:8px 14px; border-radius:999px; cursor:pointer;}
+  .road-opts button.on{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  details.tech{margin-top:14px; font-size:13px; color:var(--muted);}
+  details.tech summary{cursor:pointer; font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;}
+
+  /* table of contents */
+  .toc{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:30px 0 40px;}
+  @media (max-width:860px){.toc{grid-template-columns:1fr;}}
+  .toc a{display:block; text-decoration:none; border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--panel); transition:border-color .3s, transform .3s;}
+  .toc a:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .toc .n{font-family:var(--mono); color:var(--accent); font-size:12px;}
+  .toc h3{font-size:17px; margin:10px 0 6px; line-height:1.3;}
+  .toc p{font-size:13.5px; color:var(--muted); margin:0;}
+
+  /* story */
+  .story{padding:100px 0 60px; border-top:1px solid var(--line);}
+  .story h2{font-size:clamp(28px,4vw,48px); margin:14px 0 26px;}
+  .story p{font-size:17px; color:var(--bone);}
+  .story p.lead{font-size:20px; color:var(--ink);}
+  sup a{font-family:var(--mono); font-size:11px; color:var(--accent); text-decoration:none; padding:0 2px;}
+
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:40px 0;}
+  @media (max-width:720px){.stats{grid-template-columns:1fr;}}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px;}
+  .stat .v{font-family:var(--display); font-stretch:125%; font-size:clamp(30px,4vw,44px); line-height:1;}
+  .stat .l{font-size:13.5px; color:var(--muted); margin-top:10px;}
+
+  figure{margin:46px 0; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px;}
+  @media (max-width:720px){figure{padding:18px;}}
+  figcaption{font-size:13px; color:var(--muted); margin-top:16px;}
+  figure h4{margin:0 0 4px; font-size:15px; font-weight:600;}
+  figure .sub{font-size:13px; color:var(--muted); margin:0 0 22px;}
+
+  /* bar charts */
+  .bars{display:grid; gap:16px;}
+  .bar-row{display:grid; grid-template-columns:200px 1fr; gap:16px; align-items:center;}
+  @media (max-width:720px){.bar-row{grid-template-columns:1fr; gap:6px;}}
+  .bar-row .name{font-size:14px;}
+  .track{position:relative; height:34px; background:rgba(244,240,230,.05); border-radius:6px; overflow:hidden;}
+  .fill{position:absolute; left:0; top:0; bottom:0; width:0; border-radius:6px; background:var(--smoke); transition:width 1.4s cubic-bezier(.2,.7,.2,1);}
+  .fill.range{background:linear-gradient(90deg, var(--smoke) 0 var(--lo), rgba(111,108,102,.45) var(--lo) 100%);}
+  .fill.good{background:var(--accent);}
+  .track .val{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-family:var(--mono); font-size:12px; color:var(--ink); opacity:0; transition:opacity .6s .9s;}
+  .in .track .val{opacity:1;}
+
+  /* dots */
+  .dots{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+  @media (max-width:720px){.dots{grid-template-columns:1fr;}}
+  .dotgrid{display:grid; grid-template-columns:repeat(10,1fr); gap:6px; max-width:280px; margin-top:12px;}
+  .dotgrid i{aspect-ratio:1; border-radius:50%; background:rgba(244,240,230,.08); transform:scale(.3); transition:transform .4s, background .4s;}
+  .dotgrid i.on{background:var(--accent); transform:scale(1);}
+  .dotgrid i.maybe{background:rgba(127,183,178,.35); transform:scale(1);}
+  .dots .big{font-family:var(--display); font-stretch:125%; font-size:34px;}
+
+  /* donut */
+  .donut-wrap{display:grid; grid-template-columns:220px 1fr; gap:30px; align-items:center;}
+  @media (max-width:720px){.donut-wrap{grid-template-columns:1fr; justify-items:center;}}
+  .donut circle{fill:none; stroke-width:22;}
+  .donut .seg{transition:stroke-dasharray 1.6s cubic-bezier(.2,.7,.2,1);}
+  .legend{display:grid; gap:10px; font-size:14px;}
+  .legend span{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:10px; vertical-align:-1px;}
+
+  /* interactive */
+  .calc{display:grid; gap:22px;}
+  .calc label{display:flex; justify-content:space-between; font-size:14px; margin-bottom:8px;}
+  .calc output{font-family:var(--mono); color:var(--accent);}
+  input[type=range]{width:100%; accent-color:var(--accent);}
+  .calc-out{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:720px){.calc-out{grid-template-columns:1fr;}}
+  .calc-out div{background:rgba(244,240,230,.04); border-radius:10px; padding:16px;}
+  .calc-out b{display:block; font-family:var(--display); font-stretch:125%; font-size:26px; font-weight:800;}
+  .calc-out small{color:var(--muted); font-size:12.5px;}
+  .note{font-size:12.5px; color:var(--muted); border-left:2px solid var(--warm); padding-left:12px; margin-top:18px;}
+
+  .toggle{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:4px; gap:4px; margin-bottom:22px;}
+  .toggle button{background:none; border:0; color:var(--muted); font:500 13px var(--body); padding:8px 16px; border-radius:999px; cursor:pointer;}
+  .toggle button.on{background:var(--ink); color:var(--bg);}
+
+  /* improvement cycle */
+  .cycle{position:relative; width:min(440px,100%); aspect-ratio:1; margin:10px auto 0;}
+  .cycle-svg{position:absolute; inset:0; width:100%; height:100%;}
+  .cycle .ring{fill:none; stroke:rgba(244,240,230,.12); stroke-width:2; stroke-dasharray:4 8;}
+  .cycle .ring-progress{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:round; transform:rotate(-90deg); transform-origin:200px 200px; stroke-dasharray:0 943; transition:stroke-dasharray .9s ease;}
+  .cycle .runner{fill:var(--accent); filter:drop-shadow(0 0 8px rgba(127,183,178,.8));}
+  .cycle-center{position:absolute; inset:30%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+  .loop-ico{font-size:44px; line-height:1; color:var(--accent); margin-bottom:8px; animation:spin 8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.loop-ico{animation:none;}}
+  .cycle-center .ver{font-family:var(--display); font-stretch:125%; font-weight:800; font-size:clamp(34px,6vw,52px); line-height:1; margin:6px 0 12px; transition:transform .4s;}
+  .cycle-center .ver.bump{transform:scale(1.18);}
+  .score{font-size:11.5px; color:var(--muted); width:100%;}
+  .meter{height:6px; background:rgba(244,240,230,.1); border-radius:3px; margin-top:6px; overflow:hidden;}
+  .meter i{display:block; height:100%; width:20%; background:var(--accent); transition:width .9s ease;}
+  .node{position:absolute; transform:translate(-50%,-50%); width:84px; height:84px; border-radius:50%; background:var(--panel2); border:1px solid var(--line); color:var(--muted); font:600 13px var(--body); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transition:background .4s, color .4s, transform .4s, border-color .4s;}
+  .node small{font-family:var(--mono); font-size:10px; font-weight:400;}
+  .node.done{border-color:var(--accent); color:var(--ink);}
+  .node.active{background:var(--ink); color:var(--bg); transform:translate(-50%,-50%) scale(1.12); border-color:var(--ink);}
+  @media (max-width:520px){.node{width:64px; height:64px; font-size:11px;}}
+  .cycle-detail{text-align:center; max-width:520px; margin:26px auto 0; min-height:110px;}
+  .cycle-detail h4{font-size:20px; margin:8px 0 6px; font-weight:600;}
+  .cycle-detail p{font-size:15.5px; color:var(--bone); margin:0;}
+  .cycle-ctrl{text-align:center; margin-top:10px;}
+  .cycle-ctrl button{background:none; border:1px solid var(--line); color:var(--muted); font:500 13px var(--body); padding:8px 18px; border-radius:999px; cursor:pointer;}
+  .cycle-ctrl button:hover{color:var(--ink); border-color:var(--ink);}
+
+  /* steps */
+  .steps{display:grid; gap:0; margin:40px 0; counter-reset:s;}
+  .step{display:grid; grid-template-columns:56px 1fr; gap:18px; padding:22px 0; border-bottom:1px solid var(--line); cursor:pointer;}
+  .step::before{counter-increment:s; content:"0" counter(s); font-family:var(--mono); color:var(--accent); font-size:13px; padding-top:3px;}
+  .step h4{margin:0; font-size:17px; font-weight:600;}
+  .step .body{max-height:0; overflow:hidden; transition:max-height .5s ease, opacity .4s; opacity:0; color:var(--muted); font-size:15px;}
+  .step.open .body{max-height:240px; opacity:1; margin-top:8px;}
+
+  .flag{display:inline-block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; padding:3px 8px; border-radius:4px; background:rgba(217,160,102,.15); color:var(--warm); vertical-align:middle;}
+
+  .sub-h{font-size:clamp(20px,2.4vw,26px); margin:70px 0 16px; color:var(--accent);}
+  .tri{position:relative; width:min(340px,80%); margin:30px auto 10px; aspect-ratio:300/270;}
+  .tri-svg{width:100%; height:100%; overflow:visible;}
+  .tri-bg{fill:rgba(244,240,230,.04); stroke:rgba(244,240,230,.18); stroke-width:1.5;}
+  .tri-fill{fill:rgba(127,183,178,.25); stroke:var(--accent); stroke-width:2; transition:all .8s cubic-bezier(.2,.7,.2,1);}
+  .tri-dot{fill:var(--panel2); stroke:rgba(244,240,230,.3); stroke-width:2; transition:fill .4s, stroke .4s;}
+  .tri-dot.on{fill:var(--accent); stroke:var(--accent);}
+  .tri-lab{position:absolute; transform:translate(-50%,-50%); font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); white-space:nowrap; margin-top:-14px;}
+  .tri-lab:nth-of-type(2), .tri-lab:nth-of-type(3){margin-top:18px;}
+  .tri-opts{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:34px;}
+  .tri-opts button{background:none; border:1px solid var(--line); color:var(--muted); font:500 13px var(--body); padding:9px 16px; border-radius:999px; cursor:pointer;}
+  .tri-opts button.on{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .tri-opts button.lusa{border-color:var(--accent); color:var(--accent);}
+  .tri-opts button.lusa.on{background:var(--accent); color:var(--bg);}
+  .tri-note{text-align:center; color:var(--bone); font-size:15px; min-height:48px; max-width:520px; margin:18px auto 0;}
+  .specks{position:relative; height:110px; max-width:280px; margin-top:12px; border-radius:50% 50% 46% 46% / 60% 60% 40% 40%; background:rgba(244,240,230,.05); border:1px solid var(--line); overflow:hidden;}
+  .specks i{position:absolute; width:4px; height:4px; border-radius:50%; background:var(--warm); opacity:0; transition:opacity .5s;}
+  .specks i.on{opacity:.9;}
+  .process{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px; position:relative;}
+  @media (max-width:720px){.process{grid-template-columns:1fr 1fr;}}
+  .pstep{background:rgba(244,240,230,.04); border-radius:12px; padding:18px; display:grid; gap:6px; opacity:.25; transform:translateY(10px); transition:opacity .6s, transform .6s;}
+  .pstep.on{opacity:1; transform:none;}
+  .pstep .pico{font-size:24px; color:var(--accent);}
+  .pstep b{font-size:15px;}
+  .pstep span{font-size:13.5px; color:var(--muted);}
+
+  .pick{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:760px){.pick{grid-template-columns:1fr;}}
+  .pcard{background:rgba(244,240,230,.04); border:1px solid var(--line); border-radius:12px; padding:20px;}
+  .pprice{font-family:var(--display); font-stretch:125%; font-weight:800; font-size:24px; margin:8px 0 14px;}
+  .pcard ul{list-style:none; margin:0; padding:0; display:grid; gap:10px; font-size:14px;}
+  .pcard li{display:flex; gap:10px; align-items:flex-start; opacity:0; transform:translateX(-8px); transition:opacity .5s, transform .5s;}
+  .pcard li::before{flex:none; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700;}
+  .pcard li.y::before{content:"✓"; background:rgba(127,183,178,.2); color:var(--accent);}
+  .pcard li.n::before{content:"✕"; background:rgba(217,160,102,.15); color:var(--warm);}
+  .pcard li.n{color:var(--muted);}
+  .in .pcard li{opacity:1; transform:none;}
+  .icons.scrap{max-width:420px; grid-template-columns:repeat(20,1fr); gap:4px; margin-top:14px;}
+  .icons.scrap i.cut{background:var(--warm); transition:transform .35s cubic-bezier(.3,1.6,.5,1), opacity 1s ease 1.6s, translate 1s ease 1.6s;}
+  .icons.scrap.drop i.cut{opacity:.35; translate:0 6px;}
+  .gap{font-size:19px !important; color:var(--ink) !important; border-left:3px solid var(--accent); padding-left:18px; margin-top:40px;}
+  .gap b{font-weight:600;}
+  .next-link{color:var(--accent); text-decoration:none; white-space:nowrap;}
+  .tri-center{position:absolute; left:50%; top:62%; transform:translate(-50%,-50%) scale(.6); opacity:0; transition:all .8s cubic-bezier(.2,.7,.2,1) .6s;}
+  .in .tri-center{transform:translate(-50%,-50%) scale(1); opacity:1;}
+  .logo-mini{display:inline-flex; align-items:center; gap:6px; font-family:var(--display); font-stretch:125%; font-weight:800; font-size:20px; background:var(--bg); padding:8px 14px; border-radius:999px; border:1px solid var(--accent);}
+  .logo-mini svg{width:13px; height:16px; fill:var(--ink);}
+  .tri-dot.on{fill:var(--accent); stroke:var(--accent);}
+
+  .growth{width:100%; height:auto; display:block; overflow:visible;}
+  .growth .axis{stroke:rgba(244,240,230,.18);}
+  .growth .tick{fill:var(--muted); font:11px var(--mono);}
+  .growth .band{fill:rgba(127,183,178,.12); opacity:0; transition:opacity 1s ease 1.6s;}
+  .growth .line{fill:none; stroke-width:3; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1);}
+  .growth .surf{stroke:var(--accent);}
+  .growth .local{stroke:var(--warm); stroke-dasharray:100; transition-delay:.3s;}
+  .growth .pt{fill:var(--accent); opacity:0; transition:opacity .4s;}
+  .growth .surf-pt{transition-delay:0s;}
+  .growth .surf-pt.end{transition-delay:1.9s;}
+  .growth .lab{font:600 13px var(--body); opacity:0; transition:opacity .6s ease 2s;}
+  .growth .surf-lab{fill:var(--accent);}
+  .growth .local-lab{fill:var(--warm);}
+  .growth .small{fill:var(--muted); font-weight:400; font-size:12px; transition-delay:.2s;}
+  .in .growth .line{stroke-dashoffset:0;}
+  .in .growth .band, .in .growth .pt, .in .growth .lab{opacity:1;}
+  @media (max-width:600px){.growth .lab{font-size:15px;} .growth .small{display:none;}}
+
+  /* sources (compact) */
+  .sources{padding:30px 0 50px; border-top:1px solid var(--line);}
+  .sources summary{cursor:pointer; list-style:none; color:var(--muted);}
+  .sources summary::-webkit-details-marker{display:none;}
+  .sources summary::before{content:"+ "; color:var(--accent);}
+  .sources details[open] summary::before{content:"− ";}
+  .sources ol{padding-left:22px; margin:16px 0 0; font-size:13px; color:var(--muted); display:grid; gap:6px;}
+  .sources a{color:var(--bone); text-decoration:none; border-bottom:1px solid var(--line);}
+  .sources a:hover{color:var(--accent); border-color:var(--accent);}
+  sup a{border-bottom:none;}
+  sup a:hover{color:var(--ink); background:rgba(127,183,178,.2); border-radius:3px;}
+  .arc{width:100%; max-width:260px; display:block; margin-top:8px;}
+  .arc path{fill:none; stroke-width:14; stroke-linecap:round;}
+  .arc .arc-bg{stroke:rgba(244,240,230,.08);}
+  .arc .arc-fg{stroke:var(--smoke); stroke-dasharray:0 180; transition:stroke-dasharray 1.6s cubic-bezier(.2,.7,.2,1);}
+  .arc .arc-fg.good{stroke:var(--accent);}
+  .icons.waste i{background:rgba(244,240,230,.12);}
+  .icons.waste i.lf{background:var(--smoke);}
+  .icons.waste i.rc{background:var(--accent);}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .fill,.donut .seg,.dotgrid i{transition:none;}
+  }
+  footer{border-top:1px solid var(--line); padding:30px 0; font-size:13px; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html" aria-label="LUSA home"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg><span>LUSA</span></a>
+    <a class="back" href="index.html#waitlist">Join the waitlist →</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="mono">LUSA Journal</div>
+    <h1>The numbers<br>behind the fin.</h1>
+    <p>Three questions we kept asking while building LUSA, answered in plain words. Every number links to where it came from.</p>
+    <div class="summary">
+      <div class="mono">In 30 seconds</div>
+      <ol>
+        <li><b>Surfers are forced to choose</b> between performance, sustainability and a fair price.</li>
+        <li><b>Surfing in Portugal grew 50× in a generation,</b> but almost every fin is still made abroad.</li>
+        <li><b>Forged carbon gives offcuts of carbon fibre a second life</b>: stiffer than fibreglass for its weight, and about 99% less energy than new fibre.</li>
+        <li><b>The usual fin materials hurt the ocean surfers depend on.</b> Fibreglass particles are already turning up in shellfish.</li>
+      </ol>
+    </div>
+    <nav class="toc" aria-label="Stories">
+      <a href="#imports"><span class="n">01 · The problem</span><h3>Surfers are forced to compromise</h3><p>Performance, the planet or your wallet.</p></a>
+      <a href="#forged-carbon"><span class="n">02 · The material</span><h3>Forged carbon: a second life for carbon fibre</h3><p>Industry's environmental impact.</p></a>
+      <a href="#riders"><span class="n">03 · The team</span><h3>Riders who tell us the truth</h3><p>How a design becomes a product.</p></a>
+    </nav>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path id="w1"/><path id="w2"/><path id="w3"/></svg>
+</section>
+
+<!-- 01 -->
+<article class="story" id="imports">
+  <div class="wrap narrow">
+    <div class="mono reveal">01 · The problem</div>
+    <h2 class="reveal">Surfers are forced to compromise</h2>
+    <p class="lead reveal">No community lives closer to the ocean. Yet the fin under almost every board makes you choose between performance, the planet and your wallet.</p>
+  </div>
+  <div class="wrap">
+  </div>
+  <div class="wrap narrow">
+    <p class="reveal">Meanwhile, the composites industry throws away carbon fibre that is still perfectly usable. In typical composite manufacturing, up to about 30% of the material is cut off and discarded before a part is finished.<sup><a href="#s13">13</a></sup></p>
+  </div>
+  <div class="wrap">
+    <figure class="reveal" id="scrapFig">
+      <p class="takeaway">Up to a third of the material never makes it into a product</p>
+      <p class="sub">Out of every 100 sheets of composite material, up to 30 can end up as offcuts.</p>
+      <div class="icons scrap" data-n="100"></div>
+      <div class="legend" style="grid-auto-flow:column; justify-content:start; gap:22px; margin-top:18px">
+        <div><span style="background:var(--smoke)"></span>Used in the part</div>
+        <div><span style="background:var(--warm)"></span>Offcuts thrown away</div>
+      </div>
+      <figcaption>Industry estimate; waste varies with the process.<sup><a href="#s13">13</a></sup> <span class="flag">Verify</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap narrow">
+    <p class="reveal">And it matters here more than almost anywhere. In one generation, Portugal became one of Europe's great surf nations: from about a thousand surfers in 1990<sup><a href="#s1">1</a></sup> to an estimated 50,000–70,000 today,<sup><a href="#s2">2</a></sup> in a sector worth around €400 million a year.<sup><a href="#s3">3</a></sup> The industry that makes their gear didn't grow with them. Almost every fin ridden here is still made abroad.</p>
+  </div>
+  <div class="wrap">
+    <figure class="reveal" id="growthFig">
+      <p class="takeaway">Surfing grew 50×. Making fins here didn't.</p>
+      <p class="sub">Surfers in Portugal compared with fins made in Portugal, 1990 to today.</p>
+      <svg viewBox="0 0 620 280" class="growth" aria-label="Surfers grew from about 1,000 to 50,000–70,000 while local fin production stayed close to zero">
+        <line x1="50" y1="240" x2="590" y2="240" class="axis"/>
+        <text x="50" y="266" class="tick">1990</text>
+        <text x="590" y="266" class="tick" text-anchor="end">Today</text>
+        <path d="M50 236 C 260 232, 420 150, 590 52 L590 22 C 420 125, 260 228, 50 236 Z" class="band"/>
+        <path d="M50 236 C 260 230, 420 140, 590 37" class="line surf" pathLength="100"/>
+        <path d="M50 238 L590 236" class="line local" pathLength="100"/>
+        <circle cx="50" cy="236" r="5" class="pt surf-pt"/>
+        <circle cx="590" cy="37" r="6" class="pt surf-pt end"/>
+        <text x="575" y="30" class="lab surf-lab" text-anchor="end">50,000–70,000 surfers</text>
+        <text x="62" y="222" class="lab small">~1,000 surfers</text>
+        <text x="575" y="226" class="lab local-lab" text-anchor="end">Fins made in Portugal: close to none</text>
+      </svg>
+      <div class="stats" style="margin:26px 0 0">
+        <div class="stat"><div class="v" data-count="1000" data-prefix="~">0</div><div class="l">surfers in Portugal, 1990<sup><a href="#s1">1</a></sup></div></div>
+        <div class="stat"><div class="v" data-count="70000" data-prefix="50–">0</div><div class="l">regular surfers today (estimate)<sup><a href="#s2">2</a></sup></div></div>
+        <div class="stat"><div class="v" data-count="400" data-prefix="€" data-suffix="M">0</div><div class="l">yearly contribution to the economy<sup><a href="#s3">3</a></sup></div></div>
+      </div>
+      <figcaption>The shaded band is the range of today's estimate. The local-production line is our reading of the market, not yet backed by import data. <span class="flag">Source pending</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap narrow">
+    <p class="gap reveal">There is no fin that is high-performance, sustainable and fairly priced at the same time. <b>That's the gap LUSA exists to close.</b> <a class="next-link" href="#forged-carbon">See how →</a></p>
+  </div>
+</article>
+
+<!-- 02 -->
+<article class="story" id="forged-carbon">
+  <div class="wrap narrow">
+    <div class="mono reveal">02 · The material</div>
+    <h2 class="reveal">Forged carbon: a second life for carbon fibre</h2>
+    <p class="lead reveal">Forged carbon is how we get performance, sustainability and a fair price in the same fin.</p>
+  </div>
+  <div class="wrap">
+    <figure class="reveal" id="triFig">
+      <p class="takeaway">LUSA: all three, no compromise</p>
+      <p class="sub">Recycled carbon and bio-resin, designed with simulation and tested in the sea, at a fair price.</p>
+      <div class="tri">
+        <svg viewBox="0 0 300 270" class="tri-svg" aria-hidden="true">
+          <polygon class="tri-bg" points="150,20 280,245 20,245"/>
+          <polygon class="tri-fill" id="triFill" points="150,170 150,170 150,170"/>
+          <circle class="tri-dot" cx="150" cy="20" r="9"/>
+          <circle class="tri-dot" cx="280" cy="245" r="9"/>
+          <circle class="tri-dot" cx="20" cy="245" r="9"/>
+        </svg>
+        <span class="tri-lab" style="left:50%;top:-4%">Performance</span>
+        <span class="tri-lab" style="left:96%;top:99%">Sustainability</span>
+        <span class="tri-lab" style="left:4%;top:99%">Fair price</span>
+        <span class="tri-center"><span class="logo-mini"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg>LUSA</span></span>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap narrow">
+    <h3 class="sub-h reveal">1 · Performance</h3>
+    <p class="reveal">Fins need to be stiff and light: stiff so they drive through a turn, light so the board stays lively. Carbon fibre is the stiffest of the common fin materials for its weight.<sup><a href="#s11">11</a></sup> That's why it's used in race bikes, F1 cars and top-end fins.</p>
+  </div>
+  <div class="wrap">
+    <figure class="reveal" id="stiffFig">
+      <p class="takeaway">Carbon is about 4–5× stiffer than glass fibre for the same weight</p>
+      <p class="sub">Stiffness per kilogram of the raw fibre or plastic. Longer bar = stiffer for the same weight.</p>
+      <div class="bars">
+        <div class="bar-row"><div class="name">Carbon fibre</div><div class="track"><div class="fill good" data-w="100"></div><span class="val">~4.5×</span></div></div>
+        <div class="bar-row"><div class="name">Glass fibre (fibreglass)</div><div class="track"><div class="fill" data-w="22"></div><span class="val">1×</span></div></div>
+        <div class="bar-row"><div class="name">Plastic (nylon)</div><div class="track"><div class="fill" data-w="2"></div><span class="val">~0.1×</span></div></div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap narrow">
+    <h3 class="sub-h reveal">2 · The ocean</h3>
+    <p class="reveal">No community lives closer to the ocean than surfers, yet most fins are made from materials that harm it. Fibreglass breaks down into tiny glass and plastic particles.</p>
+  </div>
+  <div class="wrap">
+    <figure class="reveal" id="shellFig">
+      <p class="takeaway">Fibreglass is already in the food chain</p>
+      <p class="sub">Fibreglass particles found per kilogram of shellfish in a busy English sailing harbour.</p>
+      <div class="versus">
+        <div><div class="mono">Oysters</div><div class="big" data-count="11220">0</div><div class="specks" data-n="56"></div><div class="l mono">particles per kg</div></div>
+        <div><div class="mono">Mussels</div><div class="big" data-count="2740">0</div><div class="specks" data-n="14"></div><div class="l mono">particles per kg</div></div>
+      </div>
+      <figcaption>Each speck is about 200 particles. Universities of Brighton and Portsmouth, Chichester Harbour (2024).<sup><a href="#s9">9</a></sup> The particles came mainly from boats; fins are made of the same material.</figcaption>
+    </figure>
+    <figure class="reveal" id="wasteFig">
+      <p class="takeaway">And most of it ends up in landfill</p>
+      <p class="sub">What happens to 100 kg of composite waste in the UK.</p>
+      <div class="versus">
+        <div><div class="mono">Glass fibre (most fins)</div><div class="icons waste" data-split="67,13"></div></div>
+        <div><div class="mono">Carbon fibre</div><div class="icons waste" data-split="35,20"></div></div>
+      </div>
+      <div class="legend" style="grid-auto-flow:column; justify-content:start; gap:22px; margin-top:20px">
+        <div><span style="background:var(--smoke)"></span>Landfill</div>
+        <div><span style="background:var(--accent)"></span>Recycled</div>
+        <div><span style="background:rgba(244,240,230,.12)"></span>Burned or other</div>
+      </div>
+      <figcaption>Source: review of composite recycling (2020).<sup><a href="#s8">8</a></sup></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap narrow">
+    <h3 class="sub-h reveal">3 · The footprint</h3>
+    <p class="reveal">Meanwhile, the composites industry throws away offcuts of carbon fibre that are still perfectly usable. We collect them and press them into fins with bio-resin instead of oil-based resin. Recovering fibre this way needs only a tiny fraction of the energy of making it new,<sup><a href="#s4">4</a></sup> and keeps about 90–95% of its strength.<sup><a href="#s5">5</a></sup> Bio-based epoxy also has a lower impact than standard epoxy.<sup><a href="#s12">12</a></sup></p>
+  </div>
+  <div class="wrap">
+    <figure class="reveal">
+      <p class="takeaway">What that means for a batch of fins</p>
+      <p class="sub">Drag to choose how many fins. We show the energy saved as days of electricity for a typical home.</p>
+      <div class="calc">
+        <div><label for="fins">Fins made <output id="finsOut">300</output></label><input type="range" id="fins" min="10" max="5000" step="10" value="300"></div>
+        <input type="hidden" id="grams" value="40"><output id="gramsOut" hidden></output>
+        <div class="calc-out">
+          <div><b id="days">0</b><small>days of a home's electricity saved</small></div>
+          <div><b id="kwh">0</b><small>kWh saved</small></div>
+          <div><b id="mj">0</b><small>MJ saved</small></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap narrow">
+    <h3 class="sub-h reveal">4 · How we make it</h3>
+  </div>
+  <div class="wrap">
+    <figure class="reveal" id="processFig">
+      <p class="takeaway">From simulation to the sea, made locally</p>
+      <div class="process">
+        <div class="pstep"><div class="pico">≋</div><b>Simulate</b><span>The shape is optimised with flow simulation (CFD).</span></div>
+        <div class="pstep"><div class="pico">▣</div><b>Print the mould</b><span>3D-printed moulds are quick and cheap to make.</span></div>
+        <div class="pstep"><div class="pico">⬇</div><b>Press</b><span>Recycled carbon and bio-resin are compression-moulded.</span></div>
+        <div class="pstep"><div class="pico">〰</div><b>Test in the sea</b><span>Our ambassador surfers ride it and report back.</span></div>
+      </div>
+      <figcaption>New shapes move quickly from screen to water, and production stays in Portugal.</figcaption>
+    </figure>
+  </div>
+</article>
+
+<!-- 03 -->
+<article class="story" id="riders">
+  <div class="wrap narrow">
+    <div class="mono reveal">03 · The team</div>
+    <h2 class="reveal">Riders who tell us the truth</h2>
+    <p class="lead reveal">Every LUSA design is surfed by our test team before it becomes a product. Each lap of the loop makes the fin a little better.</p>
+    </div>
+  <div class="wrap">
+    <figure class="reveal cycle-fig" id="cycleFig">
+      <p class="takeaway">A fin is never finished, only improved</p>
+      <p class="sub">Tap any step to see what happens there.</p>
+      <div class="cycle">
+        <svg viewBox="0 0 400 400" class="cycle-svg" aria-hidden="true">
+          <circle cx="200" cy="200" r="150" class="ring"/>
+          <circle cx="200" cy="200" r="150" class="ring-progress" id="ringProg"/>
+          <circle r="7" class="runner" id="runner" cx="200" cy="50"/>
+        </svg>
+        <div class="cycle-center"><div class="loop-ico">↻</div><div class="mono">Repeat until<br>riders love it</div></div>
+        <div id="nodes"></div>
+      </div>
+      <div class="cycle-detail" aria-live="polite">
+                <h4 id="cdTitle"></h4>
+        <p id="cdBody"></p>
+      </div>
+      <div class="cycle-ctrl"><button type="button" id="cyclePlay">Pause</button></div>
+    </figure>
+  </div>
+</article>
+
+<section class="sources" id="sources">
+  <div class="wrap narrow">
+    <details>
+      <summary class="mono">Sources (13) · tap any small number in the text to open its source</summary>
+      <ol>
+        <li id="s1"><a href="https://www.surftotal.com/noticias/nacionais/item/15248-surf-afirma-se-como-trunfo-da-economia-em-matosinhos" target="_blank" rel="noopener">Surftotal (2019), Matosinhos surf economy study</a></li>
+        <li id="s2"><a href="https://repositorio.ulisboa.pt/bitstream/10451/49584/1/Neves_Pedro_TM_2021.pdf" target="_blank" rel="noopener">Neves, Universidade de Lisboa (2021), the surf economy of Peniche</a></li>
+        <li id="s3"><a href="https://expresso.pt/economia/2015-11-08-Surf-vale-400-milhoes" target="_blank" rel="noopener">Expresso (2015), "Surf vale 400 milhões"</a></li>
+        <li id="s4"><a href="https://www.sciencedirect.com/science/article/pii/S0959652614006118" target="_blank" rel="noopener">Howarth et al., Journal of Cleaner Production (2014), energy of recycling carbon fibre</a></li>
+        <li id="s5"><a href="https://www.addcomposites.com/post/recycled-carbon-fiber-rcf-in-semi-structural-applications" target="_blank" rel="noopener">Addcomposites, strength of recycled carbon fibre</a></li>
+        <li id="s6">Average EU home electricity, about 3,600 kWh a year <span class="flag">Verify</span></li>
+        <li id="s7"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11021506/" target="_blank" rel="noopener">Forsyth et al., Scientific Reports (2024), surfing performance and fin design</a></li>
+        <li id="s8"><a href="https://link.springer.com/article/10.1007/s42452-020-2195-4" target="_blank" rel="noopener">Karuppannan Gopalraj &amp; Kärki, SN Applied Sciences (2020), recycling of carbon and glass fibre composites</a></li>
+        <li id="s9"><a href="https://www.maritimejournal.com/news/environment/study-spotlights-fibreglass-contamination-in-marine-life/" target="_blank" rel="noopener">Maritime Journal (2024), fibreglass found in oysters and mussels, Universities of Brighton and Portsmouth</a></li>
+        <li id="s10"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0025326X21011280" target="_blank" rel="noopener">Hopkinson et al., Marine Pollution Bulletin (2021), degraded fibreglass in the marine environment</a></li>
+        <li id="s11"><a href="https://4spepublications.onlinelibrary.wiley.com/doi/10.1002/pc.26294" target="_blank" rel="noopener">Polymer Composites (2021), carbon fibre versus glass fibre reinforcements</a></li>
+        <li id="s12"><a href="https://entropyresins.com/sustainability/life-cycle-assessment/data-collection/" target="_blank" rel="noopener">Entropy Resins life-cycle assessment: bio-based epoxy 15–20% lower impact (manufacturer study)</a></li>
+        <li id="s13"><a href="https://www.biontec.ch/en/blog/tfp-material-waste-under-2-percent" target="_blank" rel="noopener">Biontec, material waste in composite manufacturing (typically around 30%)</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<footer><div class="wrap">© LUSA Studios · <a href="index.html">Back to the site</a></div></footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function LOC(){ return 'en'; }
+
+  /* reading progress */
+  var bar = document.getElementById('progress');
+  addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  }, {passive:true});
+
+  /* animated hero waves */
+  var paths = ['w1','w2','w3'].map(function(id){ return document.getElementById(id); });
+  function wave(t){
+    paths.forEach(function(p, i){
+      var d = 'M0 ' + (60 + i*14);
+      for (var x = 0; x <= 1200; x += 30){
+        d += ' L' + x + ' ' + (60 + i*14 + Math.sin(x/120 + t/900 + i) * (10 + i*4)).toFixed(1);
+      }
+      p.setAttribute('d', d);
+    });
+    if (!reduce) requestAnimationFrame(wave);
+  }
+  wave(0);
+
+  /* dot grids */
+  document.querySelectorAll('.dotgrid').forEach(function(g){
+    for (var i = 0; i < 70; i++) g.appendChild(document.createElement('i'));
+  });
+  function fillDots(g){
+    var on = +g.dataset.on, maybe = +g.dataset.maybe;
+    [].forEach.call(g.children, function(d, i){
+      setTimeout(function(){
+        if (i < on) d.classList.add('on'); else if (i < on + maybe) d.classList.add('maybe');
+      }, reduce ? 0 : i * 18);
+    });
+  }
+
+  /* icon squares */
+  document.querySelectorAll('.icons').forEach(function(g){
+    var split = g.dataset.split ? g.dataset.split.split(',').map(Number) : null, n = split ? 100 : +g.dataset.n;
+    var CUT = g.classList.contains('scrap') ? [2,5,9,13,17,21,24,28,33,36,40,44,47,51,55,58,62,66,69,73,77,80,84,87,91,93,95,97,98,99] : [];
+    for (var i = 0; i < n; i++){
+      var d = document.createElement('i');
+      if (CUT.indexOf(i) > -1) d.className = 'cut';
+      if (split){ if (i < split[0]) d.className = 'lf'; else if (i < split[0] + split[1]) d.className = 'rc'; }
+      g.appendChild(d);
+    }
+  });
+  function fillIcons(g){
+    [].forEach.call(g.children, function(d, i){ setTimeout(function(){ d.classList.add('on'); }, reduce ? 0 : 300 + i * (g.dataset.split ? 12 : 22)); });
+  }
+
+  /* counters */
+  function count(el){
+    var end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    var t0 = performance.now(), dur = reduce ? 0 : 1400;
+    (function step(now){
+      var k = dur ? Math.min(1, (now - t0) / dur) : 1;
+      var v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = pre + v.toLocaleString(LOC()) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function growBars(root){
+    root.querySelectorAll('.fill').forEach(function(f){ f.style.width = f.dataset.w + '%'; });
+  }
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add('in');
+      growBars(el);
+      el.querySelectorAll('[data-count]').forEach(count);
+      el.querySelectorAll('.dotgrid').forEach(fillDots);
+      el.querySelectorAll('.icons').forEach(fillIcons);
+      drawArcs(el);
+      el.querySelectorAll('.specks').forEach(fillSpecks);
+      fillProcess(el);
+      if (el.id === 'triFig') setTimeout(triFill, reduce ? 0 : 300);
+      if (el.id === 'pickFig') el.querySelectorAll('.pcard li').forEach(function(li, i){ li.style.transitionDelay = (reduce ? 0 : 200 + i * 120) + 'ms'; });
+      el.querySelectorAll('.icons.scrap').forEach(function(g){ setTimeout(function(){ g.classList.add('drop'); }, reduce ? 0 : 400); });
+      io.unobserve(el);
+    });
+  }, {threshold:.25});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* calculator */
+  var fins = document.getElementById('fins'), grams = document.getElementById('grams');
+  function calc(){
+    var kg = fins.value * grams.value / 1000;
+    var mj = kg * (183 - 2.03);
+    var kwh = mj / 3.6;
+    document.getElementById('finsOut').textContent = (+fins.value).toLocaleString(LOC());
+    document.getElementById('gramsOut').textContent = grams.value + ' g';
+    document.getElementById('mj').textContent = Math.round(mj).toLocaleString(LOC());
+    document.getElementById('kwh').textContent = Math.round(kwh).toLocaleString(LOC());
+    document.getElementById('days').textContent = (kwh / (3600/365)).toFixed(1);
+  }
+  fins.addEventListener('input', calc); grams.addEventListener('input', calc); calc();
+
+  /* LUSA triangle: fills out to all three corners when it comes into view */
+  function triFill(){
+    document.getElementById('triFill').setAttribute('points', '150,20 280,245 20,245');
+    document.querySelectorAll('.tri-dot').forEach(function(d, i){ setTimeout(function(){ d.classList.add('on'); }, reduce ? 0 : 500 + i * 150); });
+  }
+
+  /* shellfish specks */
+  document.querySelectorAll('.specks').forEach(function(g){
+    for (var i = 0; i < +g.dataset.n; i++){
+      var d = document.createElement('i');
+      d.style.left = (8 + Math.random() * 84) + '%'; d.style.top = (10 + Math.random() * 80) + '%';
+      g.appendChild(d);
+    }
+  });
+  function fillSpecks(g){
+    [].forEach.call(g.children, function(d, i){ setTimeout(function(){ d.classList.add('on'); }, reduce ? 0 : i * 25); });
+  }
+  function fillProcess(root){
+    root.querySelectorAll('.pstep').forEach(function(p, i){ setTimeout(function(){ p.classList.add('on'); }, reduce ? 0 : 250 + i * 450); });
+  }
+
+  /* turn arcs: 180 units = a half circle */
+  function drawArcs(root){
+    root.querySelectorAll('.arc-fg').forEach(function(a){ a.style.strokeDasharray = a.dataset.deg + ' 180'; });
+  }
+
+  /* superscripts open the source directly in a new tab */
+  document.querySelectorAll('sup a[href^="#s"]').forEach(function(a){
+    var li = document.querySelector(a.getAttribute('href')), ext = li && li.querySelector('a');
+    if (li) a.title = li.textContent.trim();
+    if (ext){ a.href = ext.href; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
+  /* improvement cycle */
+  var STEPS = [
+    {t:'Shape', b:'We draw the outline and foil, then 3D-print a prototype to check it in the hand before making a mould.'},
+    {t:'Press', b:'A short run is pressed in forged carbon. Every test fin is numbered, so feedback is tied to one exact build.'},
+    {t:'Ride', b:'Riders surf the new set and a reference set without knowing which is which, in their usual waves.'},
+    {t:'Report', b:'After each session they score drive, hold, release and flex. Their comments go straight into the design file.'},
+    {t:'Refine', b:'We change what the riders flagged and start the loop again. A fin only reaches the shop once riders prefer it.'}
+  ];
+  var nodesEl = document.getElementById('nodes'), runner = document.getElementById('runner'),
+      prog = document.getElementById('ringProg'),
+      playBtn = document.getElementById('cyclePlay');
+  var R = 150, C = 2 * Math.PI * R, cur = 0, lap = 1, timer = null, playing = !reduce;
+  var nodes = STEPS.map(function(st, i){
+    var a = -Math.PI/2 + i * 2*Math.PI/STEPS.length;
+    var n = document.createElement('button');
+    n.type = 'button'; n.className = 'node';
+    n.style.left = (50 + Math.cos(a) * 37.5) + '%';
+    n.style.top = (50 + Math.sin(a) * 37.5) + '%';
+    n.innerHTML = '<small>0' + (i+1) + '</small>' + st.t;
+    n.addEventListener('click', function(){ stop(); go(i); });
+    nodesEl.appendChild(n);
+    return n;
+  });
+  function moveRunner(i){
+    var a = -Math.PI/2 + i * 2*Math.PI/STEPS.length;
+    runner.setAttribute('cx', 200 + Math.cos(a) * R);
+    runner.setAttribute('cy', 200 + Math.sin(a) * R);
+  }
+  function go(i){
+    cur = i;
+    nodes.forEach(function(n, k){ n.classList.toggle('active', k === i); n.classList.toggle('done', k < i); });
+    prog.style.strokeDasharray = (C * i / STEPS.length) + ' ' + C;
+    moveRunner(i);
+    document.getElementById('cdTitle').textContent = STEPS[i].t;
+    document.getElementById('cdBody').textContent = STEPS[i].b;
+  }
+  function tick(){ go((cur + 1) % STEPS.length); }
+  function start(){ playing = true; playBtn.textContent = 'Pause'; clearInterval(timer); timer = setInterval(tick, 2600); }
+  function stop(){ playing = false; playBtn.textContent = 'Play'; clearInterval(timer); }
+  playBtn.addEventListener('click', function(){ playing ? stop() : start(); });
+  go(0);
+  if (!playing) playBtn.textContent = 'Play';
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ if (playing) start(); } else clearInterval(timer); });
+  }, {threshold:.4}).observe(document.getElementById('cycleFig'));
+})();
+</script>
+</body>
+</html>
