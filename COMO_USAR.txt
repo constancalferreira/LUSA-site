@@ -38,7 +38,7 @@ O QUE TENS NESTA PASTA
   Cores .............. procura  --ink-c   (bloco :root, no topo)
                        Ink #111111, Charcoal #2E2D2B, Smoke #6F6C66,
                        Fog #B9B5AC, Bone #E4DED2, Paper #F4F0E6
-  Titulo grande ...... procura  Made only when you order it
+  Titulo grande ...... procura  Reused materials. Optimised. Produced in Portugal
   Textos ............. procura uma frase do site e edita-a
   Fundadores ......... procura  Three surfers who got tired
   Titulo da pagina no browser: procura  <title>  (esta LUSA)
