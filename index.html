@@ -296,10 +296,9 @@
   /* ---------- Final CTA / waitlist ---------- */
   .final{padding:110px 0; border-top:1px solid var(--line);}
   .final h2{font-size:clamp(30px,4.4vw,46px); max-width:16ch; line-height:1.1;}
-  .cta-emphasis{position:relative; display:inline-block; padding:.015em 0 .04em; color:#B06020; font-size:1.14em; letter-spacing:.035em; text-transform:uppercase;}
-  .cta-emphasis::after{content:""; position:absolute; left:0; right:0; bottom:-.025em; height:2px; background:#B06020; opacity:0; transform:scaleX(0); transform-origin:left; transition:opacity .2s ease, transform .3s ease;}
-  .cta-copy h2:hover .cta-emphasis::after,.cta-copy h2:focus-within .cta-emphasis::after{opacity:1; transform:scaleX(1);}
-  @media(prefers-reduced-motion:reduce){.cta-emphasis::after{transition:none}}
+  .cta-emphasis{position:relative; display:inline-block; padding:.015em 0 .04em; color:#B06020; font-size:1.14em; letter-spacing:.035em; text-transform:uppercase; transform-origin:center; transition:color .25s ease, transform .3s cubic-bezier(.2,.8,.2,1);}
+  .cta-copy h2:hover .cta-emphasis{color:#C97836; transform:translateY(-2px) scale(1.025);}
+  @media(prefers-reduced-motion:reduce){.cta-emphasis{transition:none}}
   .final p.lede{margin-top:18px; font-size:15.5px; color:var(--muted); max-width:44ch;}
   .waitlist-form{display:flex; gap:10px; max-width:440px; margin-top:32px}
   .cta-layout{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(32px,6vw,78px); align-items:center;}
@@ -486,7 +485,7 @@
   .fs-grid{position:relative; z-index:2; height:100%; max-width:1180px; margin:0 auto; padding:0 40px;
     display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:40px;}
   .fs-stage{position:relative; height:min(78vh,640px); perspective:1400px; display:grid; place-items:center;}
-  .fs-fin{position:relative; width:min(100%,470px); aspect-ratio:1;}
+  .fs-fin{position:relative; width:min(100%,600px); aspect-ratio:1;}
   .fs-fin picture,.fs-fin img{position:absolute; inset:0; display:block; width:100%; height:100%;}
   .fs-fin img{object-fit:contain;}
   .fs-canvas{position:absolute; inset:0; display:none; width:100%; height:100%;}
@@ -519,7 +518,7 @@
     .finstory{height:200vh;}
     .fs-grid{grid-template-columns:1fr; grid-template-rows:40vh minmax(0,1fr); gap:0; padding:48px 22px 64px; align-items:start;}
     .fs-stage{height:38vh;}
-    .fs-fin{width:min(84%,320px);}
+    .fs-fin{width:min(100%,390px);}
     .fs-text{min-height:0; padding-right:20px;}
     .fs-step h2{font-size:clamp(24px,7vw,30px); line-height:1.08; margin-bottom:14px;}
     .fs-step:first-child h2,.fs-step:nth-child(2) h2,.fs-step:nth-child(3) h2{font-size:clamp(24px,7vw,30px);}
@@ -530,7 +529,7 @@
 </style>
 </head>
 <body>
-<button class="intro" id="intro" aria-label="Enter the Lusa website">
+<button class="intro" id="intro" aria-label="Enter the LUSA website">
   <video id="introVideo" muted loop playsinline preload="none">
     <source src="images/waves-mobile.mp4" type="video/mp4" media="(max-width:720px)">
     <source src="images/waves.mp4" type="video/mp4">
@@ -644,17 +643,17 @@
   </div>
 </section>
 
-<section class="principles-marquee" aria-label="Sustainability. Performance. Lusa.">
+<section class="principles-marquee" aria-label="Sustainability. Performance. LUSA.">
   <div class="principles-track">
     <div class="principles-set">
-      <span class="principles-item">Sustainability. Performance. Lusa.</span><i aria-hidden="true">·</i>
-      <span class="principles-item">Sustainability. Performance. Lusa.</span><i aria-hidden="true">·</i>
-      <span class="principles-item">Sustainability. Performance. Lusa.</span><i aria-hidden="true">·</i>
+      <span class="principles-item">Sustainability. Performance. LUSA.</span><i aria-hidden="true">·</i>
+      <span class="principles-item">Sustainability. Performance. LUSA.</span><i aria-hidden="true">·</i>
+      <span class="principles-item">Sustainability. Performance. LUSA.</span><i aria-hidden="true">·</i>
     </div>
     <div class="principles-set" aria-hidden="true">
-      <span class="principles-item">Sustainability. Performance. Lusa.</span><i aria-hidden="true">·</i>
-      <span class="principles-item">Sustainability. Performance. Lusa.</span><i aria-hidden="true">·</i>
-      <span class="principles-item">Sustainability. Performance. Lusa.</span><i aria-hidden="true">·</i>
+      <span class="principles-item">Sustainability. Performance. LUSA.</span><i aria-hidden="true">·</i>
+      <span class="principles-item">Sustainability. Performance. LUSA.</span><i aria-hidden="true">·</i>
+      <span class="principles-item">Sustainability. Performance. LUSA.</span><i aria-hidden="true">·</i>
     </div>
   </div>
 </section>
@@ -784,7 +783,7 @@
     <div class="footer-grid">
       <div>
         <a class="logo" href="#top" aria-label="LUSA"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg><span>LUSA</span></a>
-        <div>Sustainability. Performance. Lusa.</div>
+        <div>Sustainability. Performance. LUSA.</div>
       </div>
       <div><div class="h">Contact</div><a href="mailto:info@lusastudios.com">info@lusastudios.com</a></div>
       <div><div class="h">Follow</div><div class="footer-icons">
@@ -794,7 +793,7 @@
       </div></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Lusa Studios</span>
+      <span>© 2026 LUSA Studios</span>
       <span>Designed and produced in Portugal</span>
     </div>
   </div>
