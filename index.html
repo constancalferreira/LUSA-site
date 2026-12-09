@@ -741,7 +741,7 @@
             </form>
             <div class="waitlist-consent"><label for="wl-consent"><input type="checkbox" id="wl-consent" name="consent" form="waitlist-form" required><span>I agree to receive launch news and product updates from LUSA Studios. I can unsubscribe at any time.</span></label></div>
             <p class="form-error" id="wl-error" role="alert"></p>
-            <p class="confirm" id="confirm-msg" role="status">Your email app should open with a prefilled request. Send it to join the waitlist. If it doesn’t open, <a id="wl-fallback" href="mailto:info@lusastudios.com" style="color:inherit;text-decoration:underline">email info@lusastudios.com</a>.</p>
+            <p class="confirm" id="confirm-msg" role="status">You’re on the list. We’ll email you when the first fins drop.</p>
           </div>
         </div>
     </div>
@@ -805,7 +805,10 @@
   var form = document.getElementById('waitlist-form'), msg = document.getElementById('confirm-msg'),
       err = document.getElementById('wl-error'), input = document.getElementById('email'),
       consent = document.getElementById('wl-consent'), honeypot = document.getElementById('wl-website'),
-      fallback = document.getElementById('wl-fallback');
+      btn = form.querySelector('button[type=submit]');
+  /* Google Apps Script web app that saves sign-ups to a Google Sheet (setup: waitlist-apps-script.gs).
+     Paste its /exec URL here. Left empty, the form falls back to opening the visitor's email app. */
+  var WAITLIST_URL = 'https://script.google.com/a/macros/lusastudios.com/s/AKfycbyDgWUprRxV37MxuCuoqYeNFhSWExuZPjXgokjDzbb_oXZtWPxxZjnnhejBzHp-RuSuzw/exec';
   form.noValidate = true;
   input.addEventListener('input', function(){ if(input.getAttribute('aria-invalid')){ input.removeAttribute('aria-invalid'); err.textContent=''; } });
   consent.addEventListener('change', function(){ if(err.textContent.indexOf('agree to receive') !== -1) err.textContent=''; });
@@ -819,12 +822,16 @@
     }
     if(!consent.checked){ err.textContent='Please agree to receive LUSA launch and product emails to join the waitlist.'; consent.focus(); return; }
     err.textContent='';
-    var subject='Join the LUSA waitlist';
-    var body='Hello LUSA Studios,\n\nPlease add this email address to the LUSA waitlist: '+v+'\n\nI agree to receive launch news and product updates.\n\nThank you.';
-    var mailto='mailto:info@lusastudios.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    fallback.href=mailto;
-    msg.classList.add('on');
-    window.location.href=mailto;
+    if(!WAITLIST_URL){
+      window.location.href='mailto:info@lusastudios.com?subject='+encodeURIComponent('Join the LUSA waitlist')+'&body='+encodeURIComponent('Please add this email address to the LUSA waitlist: '+v);
+      return;
+    }
+    var label=btn.textContent; btn.disabled=true; btn.textContent='Joining…';
+    var data=new URLSearchParams({email:v, consent:'yes', page:location.pathname});
+    /* no-cors: Apps Script sends no CORS headers, so the reply is opaque; a network failure still rejects */
+    fetch(WAITLIST_URL,{method:'POST', mode:'no-cors', body:data})
+      .then(function(){ form.reset(); consent.checked=false; msg.classList.add('on'); btn.textContent='You’re in'; })
+      .catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent='Something went wrong. Please try again in a moment.'; });
   });
 
   /* =====================================================================
