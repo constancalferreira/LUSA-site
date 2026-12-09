@@ -405,7 +405,7 @@
   .intro{position:fixed; inset:0; z-index:1000; background:#111; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 2s cubic-bezier(.4,0,.2,1), visibility 2s; border:0; padding:0; width:100%; color:var(--paper); font:inherit;}
   .intro.gone{opacity:0; visibility:hidden; pointer-events:none;}
   .intro.skip{display:none;}
-  .intro video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .intro-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; pointer-events:none; filter:grayscale(1) contrast(1.2) brightness(.9);}
   .intro .fallback{position:absolute; inset:-20%; background:
     repeating-linear-gradient(100deg, rgba(228,222,210,0) 0 60px, rgba(228,222,210,.07) 90px, rgba(228,222,210,0) 140px),
     linear-gradient(180deg,#111 0%,#2E2D2B 100%); animation:sweep 14s linear infinite;}
@@ -529,34 +529,31 @@
 </style>
 </head>
 <body>
-<button class="intro" id="intro" aria-label="Enter the LUSA website">
-  <video id="introVideo" muted loop playsinline preload="none">
-    <source src="images/waves-mobile.mp4" type="video/mp4" media="(max-width:720px)">
-    <source src="images/waves.mp4" type="video/mp4">
-  </video>
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Enter the LUSA website">
+  <!-- "Aerial view of long running wave crashing onto shore", free Mixkit stock (mixkit.co, Mixkit licence). Shown in black and white. -->
+  <video class="intro-video" src="https://assets.mixkit.co/videos/48525/48525-720.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="fallback"></div>
   <div class="intro-center">
     <span class="intro-logo"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z"/></svg><span>LUSA</span></span>
   </div>
-</button>
+</div>
 <script>
 (function(){
   /* Non-blocking intro: shows once per visit, fades out by itself after
      INTRO_MS, and any click, scroll, swipe or key skips it straight away.
      Skipped entirely on repeat visits, deep links (#section) and for
      visitors who prefer reduced motion. */
-  var INTRO_MS=2600;
+  var INTRO_MS=12000;   /* how long the wave intro stays up before fading by itself */
   /* SHOWCASE: true = intro plays on every page load (for demos).
      Set to false before launch so it only shows once per visit. */
   var INTRO_EVERY_TIME=true;
-  var el=document.getElementById('intro'), v=document.getElementById('introVideo'), c=document.querySelector('.intro-center');
+  var el=document.getElementById('intro'), frame=el.querySelector('video'), c=document.querySelector('.intro-center');
   var seen=false; try{ seen=!INTRO_EVERY_TIME&&sessionStorage.getItem('lusaIntro')==='1'; }catch(e){}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(seen||reduce||location.hash.length>1){ el.classList.add('skip'); el.setAttribute('aria-hidden','true'); el.tabIndex=-1; return; }
   try{ sessionStorage.setItem('lusaIntro','1'); }catch(e){}
   document.body.classList.add('intro-on');
-  v.addEventListener('playing',function(){el.classList.add('has-video');});
-  v.preload='auto'; var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){});
+  frame.playbackRate=.8; frame.addEventListener('playing',function(){el.classList.add('has-video');},{once:true});
   requestAnimationFrame(function(){ c.classList.add('show'); });
   var done=false, timer=setTimeout(enter,INTRO_MS);
   var evs=['wheel','touchmove','keydown'];
@@ -565,7 +562,7 @@
     evs.forEach(function(t){ window.removeEventListener(t,enter); });
     el.classList.add('gone'); document.body.classList.remove('intro-on');
     el.setAttribute('aria-hidden','true'); el.tabIndex=-1;
-    setTimeout(function(){ try{v.pause();}catch(e){} el.classList.add('skip'); },1400);
+    setTimeout(function(){ el.classList.add('skip'); },1400);
   }
   el.addEventListener('click',enter);
   evs.forEach(function(t){ window.addEventListener(t,enter,{passive:true}); });
@@ -634,7 +631,7 @@
           <div class="fs-kicker">LUSA</div>
           <h2>Recycled carbon fibre gives every fin its own look, composition and, above all, price.</h2>
           <p>No two sets are alike, just like no two waves are. Designed and made in Portugal.</p>
-          <a class="btn" href="#shop">Buy now</a>
+          <a class="btn" href="#shop">Explore fins</a>
         </div>
       </div>
     </div>
