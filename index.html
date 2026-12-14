@@ -166,23 +166,43 @@
 
   dialog.pdlg{border:0; padding:0; border-radius:16px; background:var(--bg); color:var(--ink); width:min(1060px,calc(100% - 40px)); max-height:calc(100dvh - 40px); overflow:auto;}
   dialog.pdlg::backdrop{background:rgba(17,17,17,0.72);}
+  dialog.kickstarter-popup{position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(920px,calc(100% - 32px)); height:min(560px,calc(100dvh - 40px)); padding:0; border:1px solid rgba(244,240,230,.16); border-radius:18px; overflow:hidden; background:#141615; color:var(--paper); box-shadow:0 28px 100px rgba(0,0,0,.55);}
+  dialog.kickstarter-popup::backdrop{background:rgba(8,10,9,.78); backdrop-filter:blur(5px);}
+  .ks-layout{display:grid; grid-template-columns:1fr 1fr; height:100%; min-height:0;}
+  .ks-photo{min-height:0; height:100%; background:#202321;}
+  .ks-photo img{width:100%; height:100%; display:block; object-fit:cover;}
+  .ks-copy{position:relative; display:flex; flex-direction:column; justify-content:center; padding:42px clamp(28px,5vw,58px);}
+  .ks-eyebrow{margin-bottom:14px; color:var(--teal); font:11px var(--mono); letter-spacing:.13em; text-transform:uppercase;}
+  .ks-copy h2{margin:0; font-size:clamp(34px,5vw,54px); line-height:.98; letter-spacing:-.04em;}
+  .ks-copy p{margin:18px 0 0; color:#c6c9c4; font-size:14px; line-height:1.65;}
+  .ks-limited{margin-top:20px; padding:14px 0; border-top:1px solid rgba(244,240,230,.15); border-bottom:1px solid rgba(244,240,230,.15); color:var(--paper); font-size:13px; line-height:1.55;}
+  .ks-limited strong{color:var(--gold); font-weight:600;}
+  .ks-cta{display:flex; align-items:center; justify-content:center; gap:9px; min-height:50px; margin-top:22px; padding:0 18px; border-radius:9px; background:var(--teal); color:#101311; font-size:13px; font-weight:700; text-decoration:none; transition:filter .2s,transform .2s;}
+  .ks-cta:hover{filter:brightness(1.08); transform:translateY(-1px);}
+  .ks-close{position:absolute; z-index:2; top:14px; right:14px; display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(244,240,230,.25); border-radius:50%; background:rgba(17,17,17,.75); color:var(--paper); font-size:22px; cursor:pointer;}
+  @media(max-width:680px){dialog.kickstarter-popup{height:min(620px,calc(100dvh - 24px));width:calc(100% - 24px);}.ks-layout{grid-template-columns:1fr;grid-template-rows:minmax(110px,26dvh) 1fr;}.ks-photo{height:100%;}.ks-copy{padding:22px 24px 20px}.ks-eyebrow{margin-bottom:9px}.ks-copy h2{font-size:clamp(30px,8vw,38px)}.ks-copy p{margin-top:10px;font-size:13px;line-height:1.5}.ks-limited{margin-top:11px;padding:9px 0;font-size:12px}.ks-cta{min-height:44px;margin-top:13px}.ks-close{top:10px;right:10px}}
+  @media(max-width:680px) and (max-height:620px){.ks-layout{grid-template-rows:minmax(82px,18dvh) 1fr}.ks-copy{padding-top:14px;padding-bottom:13px}.ks-eyebrow{margin-bottom:6px;font-size:10px}.ks-copy h2{font-size:29px}.ks-copy p{margin-top:7px;font-size:12px;line-height:1.4}.ks-limited{margin-top:8px;padding:7px 0;font-size:11px;line-height:1.4}.ks-cta{min-height:40px;margin-top:9px;font-size:12px}}
+  @media(prefers-reduced-motion:reduce){.ks-cta{transition:none}}
   html.lock{overflow:hidden;}
   .pd-close{position:absolute; top:12px; right:12px; z-index:6; width:42px; height:42px; border-radius:50%; border:0; background:rgba(17,17,17,0.88); font-size:22px; line-height:1; cursor:pointer; color:var(--ink);}
   .pd-grid{display:grid; grid-template-columns:1.05fr 0.95fr; position:relative;}
   @media (max-width:820px){.pd-grid{grid-template-columns:1fr;}}
   .pd-gallery{padding:20px; background:var(--panel);}
   .pd-stage{position:relative; aspect-ratio:4/3; background:var(--bg); border-radius:12px; overflow:hidden; touch-action:pan-y;}
-  .pd-slide{position:absolute; inset:0; display:none;}
-  .pd-slide.on{display:block;}
+  .pd-slide{position:absolute; inset:0; opacity:0; visibility:hidden; transform:translateX(12px) scale(.985); transition:opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1),visibility .28s; pointer-events:none;}
+  .pd-slide.on{opacity:1; visibility:visible; transform:none; pointer-events:auto;}
   .pd-slide svg, .pd-slide img, .pd-slide video{width:100%; height:100%; object-fit:cover; display:block;}
+  .pd-slide img.pd-system-fin{object-fit:contain; background:#fff;}
   .pd-cap{position:absolute; left:12px; bottom:12px; font-size:12px; background:rgba(17,17,17,0.9); padding:5px 10px; border-radius:10px; pointer-events:none;}
   .pd-nav{color:var(--paper); position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:0; background:rgba(17,17,17,0.88); font-size:20px; line-height:1; cursor:pointer; color:var(--ink); z-index:3;}
   .pd-nav.prev{left:10px;} .pd-nav.next{right:10px;}
   .pd-thumbs{display:flex; gap:8px; margin-top:12px; overflow-x:auto; scrollbar-width:none;}
   .pd-thumbs::-webkit-scrollbar{display:none;}
-  .pd-thumb{flex:0 0 74px; aspect-ratio:4/3; border:2px solid transparent; border-radius:12px; overflow:hidden; padding:0; background:var(--bg); cursor:pointer;}
+  .pd-thumb{position:relative; flex:0 0 clamp(88px,12vw,124px); aspect-ratio:4/3; border:2px solid transparent; border-radius:12px; overflow:hidden; padding:0; background:var(--bg); cursor:pointer; opacity:.62; transform:scale(.97); transition:opacity .22s ease,transform .3s cubic-bezier(.2,.7,.2,1),border-color .22s ease;}
+  .pd-thumb:hover{opacity:.9; transform:translateY(-2px);}
   .pd-thumb svg, .pd-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
-  .pd-thumb.on{border-color:var(--teal);}
+  .pd-thumb.on{border-color:var(--teal); opacity:1; transform:translateY(-2px) scale(1);}
+  @media(prefers-reduced-motion:reduce){.pd-slide,.pd-thumb{transition:none;transform:none}}
   .vph{width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#111a19; color:#e8efed; font-size:13px;}
   .vph .play{width:58px; height:58px; border-radius:50%; border:1.5px solid rgba(255,255,255,.7); display:flex; align-items:center; justify-content:center;}
   .pd-info{padding:38px 36px 34px;}
@@ -199,8 +219,11 @@
   .pd-specs li{display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-top:1px solid var(--line);}
   .pd-specs li:last-child{border-bottom:1px solid var(--line);}
   .pd-specs .k{color:var(--muted);} .pd-specs .v{font-weight:600; text-align:right;}
-  .pd-dimensions{min-width:0; margin:-4px 0 18px; overflow-x:hidden;}
-  .pd-dimensions-title{margin-bottom:7px; color:var(--muted); font:10px var(--mono); letter-spacing:.08em; text-transform:uppercase;}
+  .pd-dimensions{min-width:0; margin:-4px 0 14px; overflow-x:hidden;}
+  .pd-dimensions summary{display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); color:var(--muted); font:10px var(--mono); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; list-style:none;}
+  .pd-dimensions summary::-webkit-details-marker{display:none;}
+  .pd-dimensions summary::after{content:'+'; color:var(--paper); font:16px var(--body);}
+  .pd-dimensions[open] summary::after{content:'−';}
   .pd-dimensions table{width:100%; min-width:0; border-collapse:collapse; table-layout:fixed; font-size:11px;}
   .pd-dimensions th,.pd-dimensions td{padding:7px 3px; border-top:1px solid var(--line); text-align:center; overflow-wrap:anywhere;}
   .pd-dimensions th{color:var(--muted); font:9px var(--mono);}
@@ -221,6 +244,22 @@
   .pd-order .btn{width:100%;}
   .pd-order .linkbtn{display:inline-block; margin-top:14px;}
   .ord-sum{font-size:13.5px; color:var(--muted); margin-bottom:18px; line-height:1.55;}
+  .pd-presale{margin-top:14px; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--panel);}
+  .pd-presale-intro,.pd-presale-status{font-size:13px; color:var(--muted); line-height:1.5;}
+  .pd-presale-form{display:grid; gap:10px; margin-top:12px;}
+  .pd-presale-form label{font-size:12px; font-weight:600;}
+  .pd-presale-form input[type=email]{width:100%; min-width:0; min-height:44px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font:14px var(--body);}
+  .pd-presale-form .pd-consent{display:flex; align-items:flex-start; gap:8px; color:var(--muted); font-size:11.5px; font-weight:400; line-height:1.45;}
+  .pd-presale-form .pd-consent input{flex:none; margin:2px 0 0; accent-color:var(--teal);}
+  .pd-presale .btn{width:100%;}
+  .pd-presale-status{margin-top:10px;}
+  .pd-delivery{margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+  .pd-delivery summary{position:relative; padding-right:24px; color:var(--ink); font-size:12px; font-weight:600; cursor:pointer; list-style:none;}
+  .pd-delivery summary::-webkit-details-marker{display:none;}
+  .pd-delivery summary::after{content:'+'; position:absolute; right:2px; top:-2px; color:var(--muted); font-size:17px; font-weight:400;}
+  .pd-delivery[open] summary::after{content:'−';}
+  .pd-delivery-content{padding-top:12px;}
+  @media(max-width:520px){.pd-presale{padding:13px}}
   .hidden{display:none !important;}
 
   /* ---------- Choice cards (used by shop) ---------- */
@@ -316,7 +355,6 @@
   .waitlist-consent{display:flex; align-items:flex-start; gap:9px; max-width:440px; margin-top:14px; color:var(--muted); font-size:12.5px; line-height:1.5;}
   .waitlist-consent input{flex:0 0 auto; margin:2px 0 0; accent-color:var(--teal);}
   .waitlist-consent label{display:flex; align-items:flex-start; gap:9px; cursor:pointer;}
-  .waitlist-honeypot{position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important;}
   .confirm{font-size:14px; color:var(--teal); margin-top:14px; display:none;}
 
   /* ---------- Contact ---------- */
@@ -562,6 +600,7 @@
     evs.forEach(function(t){ window.removeEventListener(t,enter); });
     el.classList.add('gone'); document.body.classList.remove('intro-on');
     el.setAttribute('aria-hidden','true'); el.tabIndex=-1;
+    window.dispatchEvent(new Event('lusa:intro-finished'));
     setTimeout(function(){ el.classList.add('skip'); },1400);
   }
   el.addEventListener('click',enter);
@@ -660,7 +699,6 @@
     <div class="foundation-head">
       <div class="foundation-title-row">
         <h2 id="foundation-title">Our vision</h2>
-        <a class="foundation-more" href="journal.html">Learn more<span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="foundation-grid">
@@ -729,6 +767,19 @@
   </div>
 </dialog>
 
+<dialog class="kickstarter-popup" id="kickstarterPopup" aria-labelledby="ksTitle">
+  <div class="ks-layout">
+    <div class="ks-photo"><img src="images/DSC_4795.png" alt="LUSA surf fin, made in Portugal" width="935" height="1400"></div>
+    <div class="ks-copy">
+      <button class="ks-close" type="button" aria-label="Close announcement">&times;</button>
+      <span class="ks-eyebrow">LUSA is live on Kickstarter</span>
+      <h2 id="ksTitle">Help bring our first fins to life.</h2>
+      <p>The campaign funds materials, moulds and packaging for our first production batch. Reaching beyond the goal means producing more sets sooner and developing new fin designs.</p>
+      <a class="ks-cta" href="https://www.kickstarter.com/projects/lusastudios/lusa-studios" target="_blank" rel="noopener noreferrer">View the Kickstarter campaign <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</dialog>
+
 <section class="final" id="waitlist">
   <div class="wrap">
       <div class="cta-box">
@@ -738,7 +789,6 @@
             <form class="waitlist-form" id="waitlist-form">
               <input type="email" id="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" maxlength="254" required>
               <button class="btn" type="submit">Join the waitlist</button>
-              <div class="waitlist-honeypot" aria-hidden="true"><label for="wl-website">Leave this field empty</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             </form>
             <div class="waitlist-consent"><label for="wl-consent"><input type="checkbox" id="wl-consent" name="consent" form="waitlist-form" required><span>I agree to receive launch news and product updates from LUSA Studios. I can unsubscribe at any time.</span></label></div>
             <p class="form-error" id="wl-error" role="alert"></p>
@@ -802,21 +852,41 @@
 
 <script>
 (function(){
+  var popup=document.getElementById('kickstarterPopup');
+  if(!popup) return;
+  var close=popup.querySelector('.ks-close');
+  close.addEventListener('click',function(){popup.close();});
+  popup.addEventListener('click',function(e){if(e.target===popup) popup.close();});
+  function show(){
+    if(popup.open) return;
+    try{
+      popup.showModal();
+    }catch(e){
+      popup.setAttribute('open','');
+    }
+  }
+  var intro=document.getElementById('intro');
+  if(!intro||intro.classList.contains('skip')||!document.body.classList.contains('intro-on')) setTimeout(show,900);
+  else window.addEventListener('lusa:intro-finished',function(){setTimeout(show,700);},{once:true});
+})();
+</script>
+
+<script>
+(function(){
   /* ---------- Waitlist ---------- */
   var form = document.getElementById('waitlist-form'), msg = document.getElementById('confirm-msg'),
       err = document.getElementById('wl-error'), input = document.getElementById('email'),
-      consent = document.getElementById('wl-consent'), honeypot = document.getElementById('wl-website'),
+      consent = document.getElementById('wl-consent'),
       btn = form.querySelector('button[type=submit]');
   /* Google Apps Script web app that saves sign-ups to a Google Sheet (setup: waitlist-apps-script.gs).
      Paste its /exec URL here. Left empty, the form falls back to opening the visitor's email app. */
-  var WAITLIST_URL = 'https://script.google.com/a/macros/lusastudios.com/s/AKfycbyDgWUprRxV37MxuCuoqYeNFhSWExuZPjXgokjDzbb_oXZtWPxxZjnnhejBzHp-RuSuzw/exec';
+  var WAITLIST_URL = window.LUSA_WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbyadhf0wY0fAwKrqifeJ85ieMVKwQc5wHCcGduiTMHY7vwSBv8OB24u1XVjVKFKYBbWDg/exec';
   form.noValidate = true;
   input.addEventListener('input', function(){ if(input.getAttribute('aria-invalid')){ input.removeAttribute('aria-invalid'); err.textContent=''; } });
   consent.addEventListener('change', function(){ if(err.textContent.indexOf('agree to receive') !== -1) err.textContent=''; });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var v = input.value.trim();
-    if(honeypot.value.trim()) return;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
       input.setAttribute('aria-invalid','true'); err.textContent = v ? 'That email doesn’t look right — check for typos.' : 'Add your email to join the list.';
       input.focus(); return;
@@ -828,7 +898,7 @@
       return;
     }
     var label=btn.textContent; btn.disabled=true; btn.textContent='Joining…';
-    var data=new URLSearchParams({email:v, consent:'yes', page:location.pathname});
+    var data=new URLSearchParams({list:'waitlist',email:v,consent:'yes',page:location.pathname});
     /* no-cors: Apps Script sends no CORS headers, so the reply is opaque; a network failure still rejects */
     fetch(WAITLIST_URL,{method:'POST', mode:'no-cors', body:data})
       .then(function(){ form.reset(); consent.checked=false; msg.classList.add('on'); btn.textContent='You’re in'; })
@@ -986,7 +1056,11 @@
   var PLAY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
   function slidesFor(p){
-    return [{label:'Gilreu fins on surfboards', html:'<img src="images/DSC_4759.webp" alt="Gilreu forged-carbon fins mounted on surfboards">'}];
+    return [
+      {label:'FCS I',system:'FCS I',src:'images/fin-fcs1-clean.webp',alt:'Gilreu fin with FCS I plugs',contain:true},
+      {label:'Default view',system:'FCS II',src:'images/DSC_4759.webp',alt:'Gilreu forged-carbon fins mounted on surfboards'},
+      {label:'Futures',system:'Futures',src:'images/fin-futures-clean.webp',alt:'Gilreu fin with Futures-compatible base',contain:true}
+    ];
   }
 
   /* ----- product cards ----- */
@@ -1020,25 +1094,36 @@
 
   function setSlide(i){
     si=(i+slides.length)%slides.length;
+    var system=document.getElementById('pSys');
+    if(system&&slides[si]&&system.value!==slides[si].system) system.value=slides[si].system;
     stage.querySelectorAll('.pd-slide').forEach(function(el,k){
       el.classList.toggle('on',k===si);
       if(k!==si){ var v=el.querySelector('video'); if(v) v.pause(); }
     });
-    thumbs.querySelectorAll('.pd-thumb').forEach(function(el,k){ el.classList.toggle('on',k===si); });
+    thumbs.querySelectorAll('.pd-thumb').forEach(function(el,k){ el.classList.toggle('on',k===si); el.setAttribute('aria-pressed',String(k===si)); });
   }
   function buildGallery(){
     slides=slidesFor(cur); si=0;
     stage.innerHTML=slides.map(function(s,i){
-      return '<div class="pd-slide'+(i===0?' on':'')+'">'+s.html+'</div>';
+      return '<div class="pd-slide" data-system="'+s.system+'"><img'+(s.contain?' class="pd-system-fin"':'')+' src="'+s.src+'" alt="'+s.alt+'"></div>';
     }).join('');
-    thumbs.innerHTML='';
-    thumbs.hidden=true; thumbs.style.display='none';
+    thumbs.innerHTML=slides.map(function(s,i){
+      return '<button class="pd-thumb" type="button" data-i="'+i+'" aria-label="Show '+s.label+' fin photo"><img src="'+s.src+'" alt=""></button>';
+    }).join('');
+    thumbs.hidden=false;
+    var system=document.getElementById('pSys'), selected=slides.findIndex(function(s){return system&&s.system===system.value;});
+    setSlide(selected<0?0:selected);
   }
   stage.addEventListener('click',function(e){
     if(e.target.closest('.prev')) setSlide(si-1);
     else if(e.target.closest('.next')) setSlide(si+1);
   });
-  thumbs.addEventListener('click',function(e){ var t=e.target.closest('.pd-thumb'); if(t) setSlide(+t.getAttribute('data-i')); });
+  thumbs.addEventListener('click',function(e){
+    var t=e.target.closest('.pd-thumb'); if(!t) return;
+    var i=+t.getAttribute('data-i'), system=document.getElementById('pSys');
+    if(system&&slides[i]) system.value=slides[i].system;
+    setSlide(i);
+  });
   var sx0=null;
   stage.addEventListener('pointerdown',function(e){ if(!e.target.closest('video')&&!e.target.closest('.pd-nav')) sx0=e.clientX; });
   stage.addEventListener('pointerup',function(e){ if(sx0===null) return; var dx=e.clientX-sx0; sx0=null; if(Math.abs(dx)>45) setSlide(si+(dx<0?1:-1)); });
@@ -1050,7 +1135,7 @@
         ['M','L'].map(function(k,i){
           return '<label class="choice"><input type="radio" name="psize" value="'+k+'"'+(i===0?' checked':'')+'><span class="card"><span class="t">'+k+'</span><span class="m">'+(k==='M'?'Medium':'Large')+' size</span></span></label>';
         }).join('')+'</div>';
-      dimensionsHTML='<div class="pd-dimensions" id="finDimensions" aria-live="polite"></div>';
+      dimensionsHTML='<details class="pd-dimensions" id="finDimensions"><summary id="finDimensionsSummary">Fin dimensions · M</summary><div id="finDimensionsTable" aria-live="polite"></div></details>';
     }
     info.innerHTML=
       '<div class="pd-kind">'+p.group+'</div>'+
@@ -1059,18 +1144,48 @@
       '<div class="pd-order">'+
         '<div id="ordStep1">'+sizeHTML+dimensionsHTML+
           '<div class="field"><label for="pSys">Compatible with</label><select id="pSys">'+FIN_SYSTEMS.map(function(x){return '<option>'+x+'</option>';}).join('')+'</select></div>'+
-          '<button class="btn" type="button" disabled aria-disabled="true">Coming soon</button>'+
+          '<button class="btn" type="button" id="preSaleToggle" aria-expanded="false" aria-controls="preSalePanel">Pre-sale</button>'+
+          '<section class="pd-presale hidden" id="preSalePanel" aria-label="Pre-sale options">'+
+            '<form class="pd-presale-form" id="pdPreSaleForm">'+
+              '<label for="pdPreSaleEmail">Email address</label><input id="pdPreSaleEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>'+
+              '<label class="pd-consent" for="pdPreSaleConsent"><input id="pdPreSaleConsent" type="checkbox" required><span>I agree to receive updates about this pre-sale.</span></label>'+
+              '<button class="btn" type="submit">Join pre-sale list</button>'+
+            '</form>'+
+            '<p class="pd-presale-status" id="pdPreSaleStatus" role="status" aria-live="polite"></p>'+
+            '<details class="pd-delivery"><summary>Need it before Christmas?</summary><div class="pd-delivery-content"><button class="btn" type="button" id="christmasRequest">Request delivery before Christmas</button></div></details>'+
+          '</section>'+
         '</div>'+
-        '<p class="ord-note" id="checkoutStatus" role="status" hidden>We could not open checkout. Please try again or <a href="mailto:info@lusastudios.com">email João</a>.</p>'+
       '</div>';
     ord={size:'M',qty:1};
     updateFinDimensions();
   }
   function updateFinDimensions(){
-    var el=document.getElementById('finDimensions');
-    if(!el) return;
+    var details=document.getElementById('finDimensions'), table=document.getElementById('finDimensionsTable');
+    if(!details||!table) return;
     var rows=FIN_SPECS.filter(function(r){return r.size===ord.size;});
-    el.innerHTML='<div class="pd-dimensions-title">Fin dimensions · '+ord.size+'</div><table><thead><tr><th>Position</th><th>Base (mm)</th><th>Depth (mm)</th><th>Area (mm²)</th><th>Shape</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r.position+'</td><td>'+r.base+'</td><td>'+r.depth+'</td><td>'+r.area.toLocaleString('en-GB')+'</td><td>'+r.shape+'</td></tr>';}).join('')+'</tbody></table>';
+    document.getElementById('finDimensionsSummary').textContent='Fin dimensions · '+ord.size;
+    table.innerHTML='<table><thead><tr><th>Position</th><th>Base (mm)</th><th>Depth (mm)</th><th>Area (mm²)</th><th>Shape</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r.position+'</td><td>'+r.base+'</td><td>'+r.depth+'</td><td>'+r.area.toLocaleString('en-GB')+'</td><td>'+r.shape+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  function nextChristmas(){
+    var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), day=new Date(now.getFullYear(),11,24);
+    if(today>day) day=new Date(now.getFullYear()+1,11,24);
+    return day;
+  }
+  function finSelectionSummary(){
+    var system=document.getElementById('pSys');
+    return [
+      'Fin: '+cur.name,
+      'Set: '+cur.group,
+      'Size: '+ord.size+(ord.size==='M'?' (Medium)':' (Large)'),
+      'Compatible fin system: '+(system?system.value:'not selected'),
+      'Quantity: '+(ord.qty||1)
+    ].join('\n');
+  }
+  function requestDeliveryBy(date){
+    var pretty=date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    var subject='Gilreu pre-sale delivery request';
+    var body='Hello LUSA,\n\nI’m interested in the Gilreu pre-sale and would like to request delivery before Christmas.\n\n'+finSelectionSummary()+'\n\nPlease let me know whether that date is possible and the next steps.\n\nThank you.';
+    window.location.href='mailto:info@lusastudios.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   }
   function updateTotal(){
     document.getElementById('pQty').textContent=ord.qty;
@@ -1095,6 +1210,13 @@
     var q=e.target.closest('[data-q]');
     if(q){ ord.qty=Math.max(1,Math.min(5,ord.qty+(+q.getAttribute('data-q')))); updateTotal(); return; }
     if(e.target.closest('[data-close]')){ dlg.close(); return; }
+    if(e.target.id==='preSaleToggle'){
+      var panel=document.getElementById('preSalePanel'), open=panel.classList.contains('hidden');
+      panel.classList.toggle('hidden',!open); e.target.setAttribute('aria-expanded',String(open));
+      if(open){ document.getElementById('pdPreSaleEmail').focus(); }
+      return;
+    }
+    if(e.target.id==='christmasRequest'){ requestDeliveryBy(nextChristmas()); return; }
     if(e.target.id==='pGo'){
       var button=e.target, status=document.getElementById('checkoutStatus');
       button.disabled=true; button.textContent='Opening secure checkout…'; status.hidden=true;
@@ -1103,11 +1225,30 @@
       finally{ if(button.isConnected){ button.disabled=false; button.textContent='Continue to checkout'; } }
     }
   });
-  info.addEventListener('change',function(e){ if(e.target.name==='psize'){ ord.size=e.target.value; updateFinDimensions(); } });
+  info.addEventListener('submit',function(e){
+    if(e.target.id!=='pdPreSaleForm') return;
+    e.preventDefault();
+    var form=e.target, email=document.getElementById('pdPreSaleEmail'), consent=document.getElementById('pdPreSaleConsent'), status=document.getElementById('pdPreSaleStatus'), button=form.querySelector('button[type="submit"]');
+    if(!email.reportValidity()||!consent.checked){ if(!consent.checked) consent.focus(); return; }
+    if(!window.LUSA_WAITLIST_URL){ status.textContent='The pre-sale list is temporarily unavailable. Please try again later.'; return; }
+    button.disabled=true; button.textContent='Joining…'; status.textContent='';
+    var data=new URLSearchParams({list:'pre-sale',email:email.value.trim(),consent:'yes',page:location.pathname+'#shop',product:cur.name,productType:cur.group,size:ord.size,finSystem:document.getElementById('pSys').value,quantity:String(ord.qty||1),price:eur(cur.price)});
+    fetch(window.LUSA_WAITLIST_URL,{method:'POST',mode:'no-cors',body:data})
+      .then(function(){ form.reset(); status.textContent='Request sent. Check the Pre-sale tab to confirm it was saved.'; button.disabled=false; button.textContent='Join pre-sale list'; })
+      .catch(function(){ button.disabled=false; button.textContent='Join pre-sale list'; status.textContent='Something went wrong. Please try again in a moment.'; });
+  });
+  info.addEventListener('change',function(e){
+    if(e.target.id==='pSys'){
+      var selected=slides.findIndex(function(s){return s.system===e.target.value;});
+      if(selected>=0) setSlide(selected);
+      return;
+    }
+    if(e.target.name==='psize'){ ord.size=e.target.value; updateFinDimensions(); }
+  });
 
   function openProduct(id){
     cur=PRODUCTS.filter(function(p){return p.id===id;})[0];
-    buildGallery(); renderInfo();
+    renderInfo(); buildGallery();
     document.documentElement.classList.add('lock');
     dlg.showModal(); dlg.scrollTop=0;
   }
