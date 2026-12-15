@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<script>
+  // Replace with the public site key from your Cloudflare Turnstile widget.
+  window.LUSA_TURNSTILE_SITE_KEY = '0x4AAAAAAGwwekLoVkFDVHa1';
+  window.lusaTurnstileOnload = function(){ window.dispatchEvent(new Event('lusa-turnstile-ready')); };
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=lusaTurnstileOnload&amp;render=explicit" async defer></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath fill='%23111111' d='M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#111111">
 <style>
@@ -339,13 +345,14 @@
   .cta-copy h2:hover .cta-emphasis{color:#C97836; transform:translateY(-2px) scale(1.025);}
   @media(prefers-reduced-motion:reduce){.cta-emphasis{transition:none}}
   .final p.lede{margin-top:18px; font-size:15.5px; color:var(--muted); max-width:44ch;}
-  .waitlist-form{display:flex; gap:10px; max-width:440px; margin-top:32px}
+  .waitlist-form{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; max-width:440px; margin-top:32px}
+  .waitlist-fields{display:flex; gap:10px; min-width:0;}
   .cta-layout{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(32px,6vw,78px); align-items:center;}
   .cta-form-area{min-width:0;}
   .cta-form-area .waitlist-form{max-width:none; margin-top:0;}
   .cta-form-area .waitlist-consent{max-width:none;}
   @media(max-width:760px){.cta-layout{grid-template-columns:1fr; gap:28px}.cta-form-area .waitlist-form{margin-top:0}}
-  @media (max-width:520px){.waitlist-form{flex-direction:column;}}
+  @media (max-width:520px){.waitlist-fields{flex-direction:column;}}
   .waitlist-form input{
     flex:1; background:transparent; border:1px solid var(--line); color:var(--ink);
     padding:14px 16px; font-family:var(--body); font-size:14px; border-radius:10px;
@@ -355,6 +362,10 @@
   .waitlist-consent{display:flex; align-items:flex-start; gap:9px; max-width:440px; margin-top:14px; color:var(--muted); font-size:12.5px; line-height:1.5;}
   .waitlist-consent input{flex:0 0 auto; margin:2px 0 0; accent-color:var(--teal);}
   .waitlist-consent label{display:flex; align-items:flex-start; gap:9px; cursor:pointer;}
+  .waitlist-honeypot{position:fixed!important; left:-10000px!important; top:auto!important; width:1px!important; height:1px!important; padding:0!important; margin:0!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important;}
+  .waitlist-honeypot input{position:absolute!important; left:0!important; width:1px!important; height:1px!important; min-width:0!important; padding:0!important; margin:0!important; border:0!important;}
+  .turnstile-slot{width:300px; max-width:100%; min-height:65px; margin:4px 0; overflow:hidden;}
+  .turnstile-slot:empty{display:none;}
   .confirm{font-size:14px; color:var(--teal); margin-top:14px; display:none;}
 
   /* ---------- Contact ---------- */
@@ -787,8 +798,12 @@
           <div class="cta-copy"><h2>Join the <span class="cta-emphasis">waitlist</span></h2></div>
           <div class="cta-form-area">
             <form class="waitlist-form" id="waitlist-form">
-              <input type="email" id="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" maxlength="254" required>
-              <button class="btn" type="submit">Join the waitlist</button>
+              <div class="waitlist-fields">
+                <input type="email" id="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" maxlength="254" required>
+                <button class="btn" type="submit">Join the waitlist</button>
+              </div>
+              <div id="waitlistTurnstile" class="turnstile-slot"></div>
+              <div class="waitlist-honeypot" aria-hidden="true"><label for="wl-website">Leave this field empty</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             </form>
             <div class="waitlist-consent"><label for="wl-consent"><input type="checkbox" id="wl-consent" name="consent" form="waitlist-form" required><span>I agree to receive launch news and product updates from LUSA Studios. I can unsubscribe at any time.</span></label></div>
             <p class="form-error" id="wl-error" role="alert"></p>
@@ -876,33 +891,47 @@
   /* ---------- Waitlist ---------- */
   var form = document.getElementById('waitlist-form'), msg = document.getElementById('confirm-msg'),
       err = document.getElementById('wl-error'), input = document.getElementById('email'),
-      consent = document.getElementById('wl-consent'),
+      consent = document.getElementById('wl-consent'), honeypot=document.getElementById('wl-website'),
       btn = form.querySelector('button[type=submit]');
   /* Google Apps Script web app that saves sign-ups to a Google Sheet (setup: waitlist-apps-script.gs).
      Paste its /exec URL here. Left empty, the form falls back to opening the visitor's email app. */
   var WAITLIST_URL = window.LUSA_WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbyadhf0wY0fAwKrqifeJ85ieMVKwQc5wHCcGduiTMHY7vwSBv8OB24u1XVjVKFKYBbWDg/exec';
+  var waitlistTurnstile=null;
+  function turnstileKey(){var key=String(window.LUSA_TURNSTILE_SITE_KEY||'').trim();return key&&key!=='PASTE_CLOUDFLARE_SITE_KEY_HERE'?key:'';}
+  function mountWaitlistTurnstile(){
+    var target=document.getElementById('waitlistTurnstile'),key=turnstileKey();
+    if(!target||!key||!window.turnstile||waitlistTurnstile!==null) return;
+    waitlistTurnstile=window.turnstile.render(target,{sitekey:key,action:'waitlist',theme:'dark',size:'normal'});
+  }
+  function resetWaitlistTurnstile(){if(waitlistTurnstile!==null&&window.turnstile){try{window.turnstile.reset(waitlistTurnstile);}catch(e){}}}
+  window.addEventListener('lusa-turnstile-ready',mountWaitlistTurnstile);
+  if(window.turnstile) mountWaitlistTurnstile();
   form.noValidate = true;
   input.addEventListener('input', function(){ if(input.getAttribute('aria-invalid')){ input.removeAttribute('aria-invalid'); err.textContent=''; } });
   consent.addEventListener('change', function(){ if(err.textContent.indexOf('agree to receive') !== -1) err.textContent=''; });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var v = input.value.trim();
+    if(honeypot.value.trim()) return;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
       input.setAttribute('aria-invalid','true'); err.textContent = v ? 'That email doesn’t look right — check for typos.' : 'Add your email to join the list.';
       input.focus(); return;
     }
     if(!consent.checked){ err.textContent='Please agree to receive LUSA launch and product emails to join the waitlist.'; consent.focus(); return; }
+    if(!turnstileKey()){err.textContent='Signup security is not configured yet. Please try again later.';return;}
+    var token=waitlistTurnstile!==null&&window.turnstile?window.turnstile.getResponse(waitlistTurnstile):'';
+    if(!token){err.textContent='Please complete the security check before joining.';return;}
     err.textContent='';
     if(!WAITLIST_URL){
       window.location.href='mailto:info@lusastudios.com?subject='+encodeURIComponent('Join the LUSA waitlist')+'&body='+encodeURIComponent('Please add this email address to the LUSA waitlist: '+v);
       return;
     }
     var label=btn.textContent; btn.disabled=true; btn.textContent='Joining…';
-    var data=new URLSearchParams({list:'waitlist',email:v,consent:'yes',page:location.pathname});
+    var data=new URLSearchParams({list:'waitlist',email:v,consent:'yes',page:location.pathname,website:honeypot.value,turnstileToken:token});
     /* no-cors: Apps Script sends no CORS headers, so the reply is opaque; a network failure still rejects */
     fetch(WAITLIST_URL,{method:'POST', mode:'no-cors', body:data})
-      .then(function(){ form.reset(); consent.checked=false; msg.classList.add('on'); btn.textContent='You’re in'; })
-      .catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent='Something went wrong. Please try again in a moment.'; });
+      .then(function(){ form.reset(); consent.checked=false; msg.classList.add('on'); btn.textContent='You’re in'; resetWaitlistTurnstile(); })
+      .catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent='Something went wrong. Please try again in a moment.'; resetWaitlistTurnstile(); });
   });
 
   /* =====================================================================
@@ -1058,8 +1087,7 @@
   function slidesFor(p){
     return [
       {label:'FCS I',system:'FCS I',src:'images/fin-fcs1-clean.webp',alt:'Gilreu fin with FCS I plugs',contain:true},
-      {label:'Default view',system:'FCS II',src:'images/DSC_4759.webp',alt:'Gilreu forged-carbon fins mounted on surfboards'},
-      {label:'Futures',system:'Futures',src:'images/fin-futures-clean.webp',alt:'Gilreu fin with Futures-compatible base',contain:true}
+      {label:'Default view',system:'FCS II',src:'images/DSC_4759.webp',alt:'Gilreu forged-carbon fins mounted on surfboards'}
     ];
   }
 
@@ -1091,11 +1119,21 @@
   var dlg=document.getElementById('pdlg'), stage=document.getElementById('pdStage'),
       thumbs=document.getElementById('pdThumbs'), info=document.getElementById('pdInfo');
   var cur=null, slides=[], si=0, ord={};
+  var preSaleTurnstile=null;
+  function preSaleTurnstileKey(){var key=String(window.LUSA_TURNSTILE_SITE_KEY||'').trim();return key&&key!=='PASTE_CLOUDFLARE_SITE_KEY_HERE'?key:'';}
+  function mountPreSaleTurnstile(){
+    var target=document.getElementById('pdPreSaleTurnstile'),key=preSaleTurnstileKey();
+    if(!target||!key||!window.turnstile||preSaleTurnstile!==null) return;
+    preSaleTurnstile=window.turnstile.render(target,{sitekey:key,action:'pre-sale',theme:'dark',size:'normal'});
+  }
+  function resetPreSaleTurnstile(){if(preSaleTurnstile!==null&&window.turnstile){try{window.turnstile.reset(preSaleTurnstile);}catch(e){}}}
+  function removePreSaleTurnstile(){if(preSaleTurnstile!==null&&window.turnstile){try{window.turnstile.remove(preSaleTurnstile);}catch(e){}}preSaleTurnstile=null;}
+  window.addEventListener('lusa-turnstile-ready',mountPreSaleTurnstile);
 
-  function setSlide(i){
+  function setSlide(i,syncSystem){
     si=(i+slides.length)%slides.length;
     var system=document.getElementById('pSys');
-    if(system&&slides[si]&&system.value!==slides[si].system) system.value=slides[si].system;
+    if(syncSystem!==false&&system&&slides[si]&&slides[si].system) system.value=slides[si].system;
     stage.querySelectorAll('.pd-slide').forEach(function(el,k){
       el.classList.toggle('on',k===si);
       if(k!==si){ var v=el.querySelector('video'); if(v) v.pause(); }
@@ -1130,6 +1168,7 @@
 
   function renderInfo(){
     var p=cur, sizeHTML='', dimensionsHTML='';
+    removePreSaleTurnstile();
     if(p.sizes){
       sizeHTML='<div class="lab">Size</div><div class="choices two">'+
         ['M','L'].map(function(k,i){
@@ -1149,6 +1188,8 @@
             '<form class="pd-presale-form" id="pdPreSaleForm">'+
               '<label for="pdPreSaleEmail">Email address</label><input id="pdPreSaleEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>'+
               '<label class="pd-consent" for="pdPreSaleConsent"><input id="pdPreSaleConsent" type="checkbox" required><span>I agree to receive updates about this pre-sale.</span></label>'+
+              '<div class="turnstile-slot" id="pdPreSaleTurnstile"></div>'+
+              '<div class="waitlist-honeypot" aria-hidden="true"><label for="pdPreSaleWebsite">Leave this field empty</label><input id="pdPreSaleWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>'+
               '<button class="btn" type="submit">Join pre-sale list</button>'+
             '</form>'+
             '<p class="pd-presale-status" id="pdPreSaleStatus" role="status" aria-live="polite"></p>'+
@@ -1213,7 +1254,7 @@
     if(e.target.id==='preSaleToggle'){
       var panel=document.getElementById('preSalePanel'), open=panel.classList.contains('hidden');
       panel.classList.toggle('hidden',!open); e.target.setAttribute('aria-expanded',String(open));
-      if(open){ document.getElementById('pdPreSaleEmail').focus(); }
+      if(open){ document.getElementById('pdPreSaleEmail').focus(); requestAnimationFrame(mountPreSaleTurnstile); }
       return;
     }
     if(e.target.id==='christmasRequest'){ requestDeliveryBy(nextChristmas()); return; }
@@ -1230,17 +1271,23 @@
     e.preventDefault();
     var form=e.target, email=document.getElementById('pdPreSaleEmail'), consent=document.getElementById('pdPreSaleConsent'), status=document.getElementById('pdPreSaleStatus'), button=form.querySelector('button[type="submit"]');
     if(!email.reportValidity()||!consent.checked){ if(!consent.checked) consent.focus(); return; }
+    var trap=document.getElementById('pdPreSaleWebsite');
+    if(trap&&trap.value.trim()) return;
     if(!window.LUSA_WAITLIST_URL){ status.textContent='The pre-sale list is temporarily unavailable. Please try again later.'; return; }
+    if(!preSaleTurnstileKey()){status.textContent='Signup security is not configured yet. Please try again later.';return;}
+    var token=preSaleTurnstile!==null&&window.turnstile?window.turnstile.getResponse(preSaleTurnstile):'';
+    if(!token){status.textContent='Please complete the security check before joining.';return;}
     button.disabled=true; button.textContent='Joining…'; status.textContent='';
-    var data=new URLSearchParams({list:'pre-sale',email:email.value.trim(),consent:'yes',page:location.pathname+'#shop',product:cur.name,productType:cur.group,size:ord.size,finSystem:document.getElementById('pSys').value,quantity:String(ord.qty||1),price:eur(cur.price)});
+    var data=new URLSearchParams({list:'pre-sale',email:email.value.trim(),consent:'yes',page:location.pathname+'#shop',product:cur.name,productType:cur.group,size:ord.size,finSystem:document.getElementById('pSys').value,quantity:String(ord.qty||1),price:eur(cur.price),website:trap?trap.value:'',turnstileToken:token});
     fetch(window.LUSA_WAITLIST_URL,{method:'POST',mode:'no-cors',body:data})
-      .then(function(){ form.reset(); status.textContent='Request sent. Check the Pre-sale tab to confirm it was saved.'; button.disabled=false; button.textContent='Join pre-sale list'; })
-      .catch(function(){ button.disabled=false; button.textContent='Join pre-sale list'; status.textContent='Something went wrong. Please try again in a moment.'; });
+      .then(function(){ form.reset(); status.textContent='Request sent. Check the Pre-sale tab to confirm it was saved.'; button.disabled=false; button.textContent='Join pre-sale list'; resetPreSaleTurnstile(); })
+      .catch(function(){ button.disabled=false; button.textContent='Join pre-sale list'; status.textContent='Something went wrong. Please try again in a moment.'; resetPreSaleTurnstile(); });
   });
   info.addEventListener('change',function(e){
     if(e.target.id==='pSys'){
       var selected=slides.findIndex(function(s){return s.system===e.target.value;});
-      if(selected>=0) setSlide(selected);
+      if(selected<0&&e.target.value==='Futures') selected=slides.findIndex(function(s){return s.system==='FCS II';});
+      if(selected>=0) setSlide(selected,false);
       return;
     }
     if(e.target.name==='psize'){ ord.size=e.target.value; updateFinDimensions(); }
@@ -1312,7 +1359,29 @@
     return;
   }
 
-  /* ImageDecoder lets the scroll position select a real frame from the animated WebP. */
+  /* Sprite fallback for mobile browsers without ImageDecoder (notably some Safari versions). */
+  function useSpriteFallback(){
+    if(!finCanvas||!finCtx) return;
+    var sprite=new Image();
+    sprite.onload=function(){
+      finFrameCount=60;
+      finLastDrawn=-1;
+      sec.classList.add('is-frame-controlled');
+      scrubFin=function(progress){
+        var index=Math.max(0,Math.min(59,Math.round(progress*59)));
+        if(index===finLastDrawn) return;
+        var cell=360, cols=6;
+        finCtx.clearRect(0,0,finCanvas.width,finCanvas.height);
+        finCtx.drawImage(sprite,(index%cols)*cell,Math.floor(index/cols)*cell,cell,cell,0,0,finCanvas.width,finCanvas.height);
+        finLastDrawn=index;
+      };
+      scrubFin(0);
+      update();
+    };
+    sprite.src='images/lusa-fin-360-mobile.webp';
+  }
+
+  /* ImageDecoder gives desktop browsers all 240 frames; mobile fallback uses a light 60-frame atlas. */
   if (finCanvas && finCtx && 'ImageDecoder' in window){
     fetch('images/lusa-fin-360-720.webp').then(function(response){
       if (!response.ok) throw new Error('Could not load the rotating fin.');
@@ -1347,6 +1416,7 @@
             }catch(error){
               sec.classList.remove('is-frame-controlled');
               finWanted = null;
+              useSpriteFallback();
               break;
             }
           }
@@ -1358,9 +1428,9 @@
     }).catch(function(){
       if (finDecoder) finDecoder.close();
       finDecoder = null;
-      sec.classList.remove('is-frame-controlled');
+      useSpriteFallback();
     });
-  }
+  } else useSpriteFallback();
 
   var cur = -1, pending = false, total = 0;
   function measure(){ total = sec.offsetHeight - innerHeight; }
