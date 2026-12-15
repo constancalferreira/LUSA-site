@@ -1362,26 +1362,42 @@
   /* Sprite fallback for mobile browsers without ImageDecoder (notably some Safari versions). */
   function useSpriteFallback(){
     if(!finCanvas||!finCtx) return;
-    var sprite=new Image();
-    sprite.onload=function(){
-      finFrameCount=60;
-      finLastDrawn=-1;
+    var spriteCache={}, spriteLoading={}, spriteCell=540, spritePerSheet=10;
+    function trimSpriteCache(sheet){
+      Object.keys(spriteCache).forEach(function(key){if(Math.abs(Number(key)-sheet)>1) delete spriteCache[key];});
+    }
+    function loadSpriteSheet(sheet){
+      if(sheet<0||sheet>=12||spriteCache[sheet]||spriteLoading[sheet]) return;
+      var sprite=new Image();
+      spriteLoading[sheet]=sprite;
+      sprite.onload=function(){delete spriteLoading[sheet];spriteCache[sheet]=sprite;drawSpriteFrame();};
+      sprite.onerror=function(){delete spriteLoading[sheet];};
+      sprite.src='images/lusa-fin-mobile-'+String(sheet).padStart(2,'0')+'.webp';
+    }
+    function drawSpriteFrame(){
+      if(finWanted===null) return;
+      var index=finWanted, sheet=Math.floor(index/spritePerSheet), sprite=spriteCache[sheet];
+      if(!sprite){loadSpriteSheet(sheet);return;}
+      var local=index%spritePerSheet;
+      finCtx.clearRect(0,0,finCanvas.width,finCanvas.height);
+      finCtx.drawImage(sprite,(local%3)*spriteCell,Math.floor(local/3)*spriteCell,spriteCell,spriteCell,0,0,finCanvas.width,finCanvas.height);
+      finLastDrawn=index;
       sec.classList.add('is-frame-controlled');
-      scrubFin=function(progress){
-        var index=Math.max(0,Math.min(59,Math.round(progress*59)));
-        if(index===finLastDrawn) return;
-        var cell=360, cols=6;
-        finCtx.clearRect(0,0,finCanvas.width,finCanvas.height);
-        finCtx.drawImage(sprite,(index%cols)*cell,Math.floor(index/cols)*cell,cell,cell,0,0,finCanvas.width,finCanvas.height);
-        finLastDrawn=index;
-      };
-      scrubFin(0);
-      update();
+      trimSpriteCache(sheet);
+      loadSpriteSheet(sheet+1);
+      loadSpriteSheet(sheet-1);
+    }
+    finFrameCount=120;
+    finWanted=0;
+    finLastDrawn=-1;
+    scrubFin=function(progress){
+      finWanted=Math.max(0,Math.min(119,Math.round(progress*119)));
+      if(finWanted!==finLastDrawn) drawSpriteFrame();
     };
-    sprite.src='images/lusa-fin-360-mobile.webp';
+    drawSpriteFrame();
   }
 
-  /* ImageDecoder gives desktop browsers all 240 frames; mobile fallback uses a light 60-frame atlas. */
+  /* ImageDecoder gives supported browsers all 240 frames; mobile fallback streams high-resolution frame atlases. */
   if (finCanvas && finCtx && 'ImageDecoder' in window){
     fetch('images/lusa-fin-360-720.webp').then(function(response){
       if (!response.ok) throw new Error('Could not load the rotating fin.');
