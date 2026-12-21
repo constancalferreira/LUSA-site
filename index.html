@@ -4,7 +4,25 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUSA</title>
+<title>LUSA Studios — Recycled Carbon Surf Fins Made in Portugal</title>
+<meta name="description" content="High-performance surf fins made from recycled carbon fibre using energy-less compression moulding. Designed, CFD-refined and tested in Portugal.">
+<link rel="canonical" href="https://www.lusastudios.com/">
+<!-- Google Search Console HTML tag verification (optional if using DNS TXT or GA4):
+<meta name="google-site-verification" content="PASTE_YOUR_VERIFICATION_CODE_HERE">
+-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LUSA Studios">
+<meta property="og:title" content="LUSA Studios — Recycled Carbon Surf Fins Made in Portugal">
+<meta property="og:description" content="High-performance surf fins made from recycled carbon fibre using energy-less compression moulding. Designed and made in Portugal.">
+<meta property="og:url" content="https://www.lusastudios.com/">
+<meta property="og:image" content="https://www.lusastudios.com/images/lusa-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LUSA Studios recycled carbon surf fin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LUSA Studios — Recycled Carbon Surf Fins">
+<meta name="twitter:description" content="High-performance surf fins made from recycled carbon fibre. Designed and made in Portugal.">
+<meta name="twitter:image" content="https://www.lusastudios.com/images/lusa-og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
@@ -14,8 +32,58 @@
   window.lusaTurnstileOnload = function(){ window.dispatchEvent(new Event('lusa-turnstile-ready')); };
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=lusaTurnstileOnload&amp;render=explicit" async defer></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath fill='%23111111' d='M112 6C72 70 34 132 8 232C58 206 108 214 150 225C172 231 187 224 196 214C128 168 102 108 112 6Z'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#111111">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.lusastudios.com/#organization",
+      "name": "LUSA Studios",
+      "url": "https://www.lusastudios.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.lusastudios.com/images/lusa-logo-square.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "info@lusastudios.com",
+      "sameAs": [
+        "https://instagram.com/lusa_studios",
+        "https://www.facebook.com/profile.php?id=61597053575302",
+        "https://www.linkedin.com/company/lusa-studios/",
+        "https://www.kickstarter.com/projects/lusastudios/lusa-studios"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.lusastudios.com/#website",
+      "url": "https://www.lusastudios.com/",
+      "name": "LUSA Studios",
+      "publisher": { "@id": "https://www.lusastudios.com/#organization" }
+    },
+    {
+      "@type": "Product",
+      "name": "Gilreu Thruster Set",
+      "brand": { "@id": "https://www.lusastudios.com/#organization" },
+      "description": "High-performance thruster surf fin set made in Portugal from recycled carbon fibre using energy-less compression moulding. Compatible with FCS I, FCS II and Futures.",
+      "image": "https://www.lusastudios.com/images/DSC_4759.webp",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "price": "50",
+        "availability": "https://schema.org/PreOrder",
+        "url": "https://www.lusastudios.com/#shop"
+      }
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --ink-c:#111111; --charcoal:#2E2D2B; --smoke:#6F6C66; --fog:#B9B5AC; --bone:#E4DED2; --paper:#F4F0E6;
@@ -172,8 +240,10 @@
 
   dialog.pdlg{border:0; padding:0; border-radius:16px; background:var(--bg); color:var(--ink); width:min(1060px,calc(100% - 40px)); max-height:calc(100dvh - 40px); overflow:auto;}
   dialog.pdlg::backdrop{background:rgba(17,17,17,0.72);}
-  dialog.kickstarter-popup{position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(920px,calc(100% - 32px)); height:min(560px,calc(100dvh - 40px)); padding:0; border:1px solid rgba(244,240,230,.16); border-radius:18px; overflow:hidden; background:#141615; color:var(--paper); box-shadow:0 28px 100px rgba(0,0,0,.55);}
-  dialog.kickstarter-popup::backdrop{background:rgba(8,10,9,.78); backdrop-filter:blur(5px);}
+  dialog.kickstarter-popup{position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%) scale(.97); opacity:0; transition:opacity .42s ease,transform .42s cubic-bezier(.2,.8,.2,1); width:min(920px,calc(100% - 32px)); height:min(560px,calc(100dvh - 40px)); padding:0; border:1px solid rgba(244,240,230,.16); border-radius:18px; overflow:hidden; background:#141615; color:var(--paper); box-shadow:0 28px 100px rgba(0,0,0,.55);}
+  dialog.kickstarter-popup.is-visible{transform:translate(-50%,-50%) scale(1); opacity:1;}
+  dialog.kickstarter-popup::backdrop{background:rgba(8,10,9,0); backdrop-filter:blur(0); transition:background .42s ease,backdrop-filter .42s ease;}
+  dialog.kickstarter-popup.is-visible::backdrop{background:rgba(8,10,9,.78); backdrop-filter:blur(5px);}
   .ks-layout{display:grid; grid-template-columns:1fr 1fr; height:100%; min-height:0;}
   .ks-photo{min-height:0; height:100%; background:#202321;}
   .ks-photo img{width:100%; height:100%; display:block; object-fit:cover;}
@@ -188,7 +258,7 @@
   .ks-close{position:absolute; z-index:2; top:14px; right:14px; display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(244,240,230,.25); border-radius:50%; background:rgba(17,17,17,.75); color:var(--paper); font-size:22px; cursor:pointer;}
   @media(max-width:680px){dialog.kickstarter-popup{height:min(620px,calc(100dvh - 24px));width:calc(100% - 24px);}.ks-layout{grid-template-columns:1fr;grid-template-rows:minmax(110px,26dvh) 1fr;}.ks-photo{height:100%;}.ks-copy{padding:22px 24px 20px}.ks-eyebrow{margin-bottom:9px}.ks-copy h2{font-size:clamp(30px,8vw,38px)}.ks-copy p{margin-top:10px;font-size:13px;line-height:1.5}.ks-limited{margin-top:11px;padding:9px 0;font-size:12px}.ks-cta{min-height:44px;margin-top:13px}.ks-close{top:10px;right:10px}}
   @media(max-width:680px) and (max-height:620px){.ks-layout{grid-template-rows:minmax(82px,18dvh) 1fr}.ks-copy{padding-top:14px;padding-bottom:13px}.ks-eyebrow{margin-bottom:6px;font-size:10px}.ks-copy h2{font-size:29px}.ks-copy p{margin-top:7px;font-size:12px;line-height:1.4}.ks-limited{margin-top:8px;padding:7px 0;font-size:11px;line-height:1.4}.ks-cta{min-height:40px;margin-top:9px;font-size:12px}}
-  @media(prefers-reduced-motion:reduce){.ks-cta{transition:none}}
+  @media(prefers-reduced-motion:reduce){.ks-cta,dialog.kickstarter-popup,dialog.kickstarter-popup::backdrop{transition:none}}
   html.lock{overflow:hidden;}
   .pd-close{position:absolute; top:12px; right:12px; z-index:6; width:42px; height:42px; border-radius:50%; border:0; background:rgba(17,17,17,0.88); font-size:22px; line-height:1; cursor:pointer; color:var(--ink);}
   .pd-grid{display:grid; grid-template-columns:1.05fr 0.95fr; position:relative;}
@@ -540,8 +610,8 @@
   .fs-canvas{position:absolute; inset:0; display:none; width:100%; height:100%;}
   .finstory.is-frame-controlled .fs-fin picture{visibility:hidden;}
   .finstory.is-frame-controlled .fs-canvas{display:block;}
-  .fs-step h2 .w{display:inline-block; opacity:0; transform:translateY(.25em); transition:opacity .5s ease, transform .5s cubic-bezier(.33,.1,.25,1);}
-  .fs-step.on h2 .w{opacity:1; transform:none;}
+  .fs-step h1 .w,.fs-step h2 .w{display:inline-block; opacity:0; transform:translateY(.25em); transition:opacity .5s ease, transform .5s cubic-bezier(.33,.1,.25,1);}
+  .fs-step.on h1 .w,.fs-step.on h2 .w{opacity:1; transform:none;}
   .fs-shadow{position:absolute; bottom:6%; left:50%; width:55%; height:26px; transform:translateX(-50%);
     background:radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 72%);}
   .fs-text{position:relative; min-height:340px;}
@@ -550,8 +620,8 @@
   .fs-step.on{opacity:1; transform:none; pointer-events:auto;}
   .fs-step.past{opacity:0; transform:translateY(-12px);}
   .fs-kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:#B9B5AC; margin-bottom:14px;}
-  .fs-step h2{font-size:clamp(30px,4.2vw,54px); line-height:1.02; margin:0 0 18px;}
-  .fs-step:first-child h2{font-size:clamp(28px,3.2vw,40px); line-height:1.08;}
+  .fs-step h1,.fs-step h2{font-size:clamp(30px,4.2vw,54px); line-height:1.02; margin:0 0 18px;}
+  .fs-step:first-child h1,.fs-step:first-child h2{font-size:clamp(28px,3.2vw,40px); line-height:1.08;}
   .fs-step:nth-child(2) h2{font-size:clamp(28px,3.2vw,40px); line-height:1.08;}
   .fs-step:nth-child(3) h2{font-size:clamp(28px,3.2vw,40px); line-height:1.08;}
   .fs-step p{font-size:17px; line-height:1.6; color:#d9d4c8; max-width:460px; margin:0;}
@@ -569,12 +639,46 @@
     .fs-stage{height:38vh;}
     .fs-fin{width:min(100%,390px);}
     .fs-text{min-height:0; padding-right:20px;}
-    .fs-step h2{font-size:clamp(24px,7vw,30px); line-height:1.08; margin-bottom:14px;}
-    .fs-step:first-child h2,.fs-step:nth-child(2) h2,.fs-step:nth-child(3) h2{font-size:clamp(24px,7vw,30px);}
+    .fs-step h1,.fs-step h2{font-size:clamp(24px,7vw,30px); line-height:1.08; margin-bottom:14px;}
+    .fs-step:first-child h1,.fs-step:first-child h2,.fs-step:nth-child(2) h2,.fs-step:nth-child(3) h2{font-size:clamp(24px,7vw,30px);}
     .fs-step p{font-size:clamp(14px,4vw,15.5px); line-height:1.5;}
     .fs-rail{right:12px;}
   }
   @media (prefers-reduced-motion:reduce){ .fs-step{transition:opacity .3s; transform:none; filter:none;} .fs-hint::after{animation:none;} }
+
+  /* ---------- EU Cookie Consent ---------- */
+  .cookie-banner{
+    position:fixed; left:20px; right:20px; bottom:20px; z-index:90;
+    max-width:560px; margin:0 auto; padding:18px 20px;
+    background:rgba(24,23,22,.96); color:var(--ink);
+    border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 18px 48px rgba(0,0,0,.45); backdrop-filter:blur(10px);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 18px;
+    font-size:13px; line-height:1.5;
+  }
+  .cookie-banner[hidden]{display:none;}
+  .cookie-banner p{flex:1 1 260px; color:var(--muted);}
+  .cookie-banner strong{color:var(--ink); font-weight:600;}
+  .cookie-actions{display:flex; align-items:center; gap:8px; flex:none;}
+  .cookie-btn{
+    font:600 12.5px var(--body); padding:9px 14px; border-radius:8px; cursor:pointer;
+    border:1px solid var(--line); background:transparent; color:var(--ink);
+    transition:background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .cookie-btn:hover{border-color:rgba(244,240,230,.45);}
+  .cookie-btn.accept{background:var(--paper); color:var(--ink-c); border-color:var(--paper);}
+  .cookie-btn.accept:hover{background:var(--bone); border-color:var(--bone);}
+  .footer-bottom-meta{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .footer-cookie-btn{
+    background:none; border:0; padding:0; color:var(--muted); font:inherit; cursor:pointer;
+    text-decoration:underline; text-underline-offset:3px;
+  }
+  .footer-cookie-btn:hover{color:var(--ink);}
+  @media (max-width:560px){
+    .cookie-banner{left:12px; right:12px; bottom:12px; padding:15px 16px;}
+    .cookie-actions{width:100%;}
+    .cookie-btn{flex:1; text-align:center;}
+  }
 </style>
 </head>
 <body>
@@ -669,7 +773,7 @@
       <div class="fs-text" id="fsText">
         <div class="fs-step on">
           <div class="fs-kicker">Performance</div>
-          <h2>We believe surfers shouldn't have to choose between performance and the ocean.</h2>
+          <h1>We believe surfers shouldn't have to choose between performance and the ocean.</h1>
           <p>Rip harder. Leave less behind. You shouldn't have to pick between a fast fin and a clean ocean. Every fin is refined with flow simulation, then proven in real waves.</p>
         </div>
         <div class="fs-step">
@@ -713,18 +817,18 @@
       </div>
     </div>
     <div class="foundation-grid">
-      <a class="foundation-card">
+      <article class="foundation-card">
         <h3>Materials </h3><p>We bet on sustainability in all our raw materials and resources.</p>
-      </a>
-      <a class="foundation-card">
+      </article>
+      <article class="foundation-card">
         <h3>Manufacturing Process</h3><p> A one-of-a-kind process that we keep refining to cut waste.</p>
-      </a>
-      <a class="foundation-card">
+      </article>
+      <article class="foundation-card">
         <h3>Performance</h3><p>Highly effective design, tested in our oceans and optimized with 100% portuguese engineering.</p>
-      </a>
-      <a class="foundation-card">
+      </article>
+      <article class="foundation-card">
         <h3>Circularity</h3><p>Every fin is designed to be recovered and given a new life.</p>
-      </a>
+      </article>
     </div>
   </div>
 </section>
@@ -857,13 +961,22 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 LUSA Studios</span>
-      <span>Designed and produced in Portugal</span>
+      <div class="footer-bottom-meta">
+        <span>Designed and produced in Portugal</span>
+        <button class="footer-cookie-btn" type="button" data-cookie-settings>Cookie settings</button>
+      </div>
     </div>
   </div>
 </footer>
 
-</span>
-</div>
+<aside class="cookie-banner" id="cookie-consent" role="region" aria-label="Cookie preferences">
+  <p>We use cookies to improve your browsing experience and analyze our traffic.</p>
+  <div class="cookie-actions">
+    <button class="cookie-btn" type="button" data-analytics-choice="declined">Reject all</button>
+    <button class="cookie-btn accept" type="button" data-analytics-choice="accepted">Accept all</button>
+  </div>
+</aside>
+<script src="analytics-consent.js" defer></script>
 
 <script>
 (function(){
@@ -872,6 +985,10 @@
   var close=popup.querySelector('.ks-close');
   close.addEventListener('click',function(){popup.close();});
   popup.addEventListener('click',function(e){if(e.target===popup) popup.close();});
+  var ksCta=popup.querySelector('.ks-cta');
+  if(ksCta) ksCta.addEventListener('click',function(){
+    if(window.LUSA_TRACK_EVENT) window.LUSA_TRACK_EVENT('kickstarter_click',{link_url:ksCta.href,location:'popup'});
+  });
   function show(){
     if(popup.open) return;
     try{
@@ -879,7 +996,9 @@
     }catch(e){
       popup.setAttribute('open','');
     }
+    requestAnimationFrame(function(){requestAnimationFrame(function(){popup.classList.add('is-visible');});});
   }
+  popup.addEventListener('close',function(){popup.classList.remove('is-visible');});
   var intro=document.getElementById('intro');
   if(!intro||intro.classList.contains('skip')||!document.body.classList.contains('intro-on')) setTimeout(show,900);
   else window.addEventListener('lusa:intro-finished',function(){setTimeout(show,700);},{once:true});
@@ -930,7 +1049,13 @@
     var data=new URLSearchParams({list:'waitlist',email:v,consent:'yes',page:location.pathname,website:honeypot.value,turnstileToken:token});
     /* no-cors: Apps Script sends no CORS headers, so the reply is opaque; a network failure still rejects */
     fetch(WAITLIST_URL,{method:'POST', mode:'no-cors', body:data})
-      .then(function(){ form.reset(); consent.checked=false; msg.classList.add('on'); btn.textContent='You’re in'; resetWaitlistTurnstile(); })
+      .then(function(){
+        if(window.LUSA_TRACK_EVENT){
+          window.LUSA_TRACK_EVENT('waitlist_signup',{page_path:location.pathname});
+          window.LUSA_TRACK_EVENT('generate_lead',{lead_type:'waitlist'});
+        }
+        form.reset(); consent.checked=false; msg.classList.add('on'); btn.textContent='You’re in'; resetWaitlistTurnstile();
+      })
       .catch(function(){ btn.disabled=false; btn.textContent=label; err.textContent='Something went wrong. Please try again in a moment.'; resetWaitlistTurnstile(); });
   });
 
@@ -1280,7 +1405,14 @@
     button.disabled=true; button.textContent='Joining…'; status.textContent='';
     var data=new URLSearchParams({list:'pre-sale',email:email.value.trim(),consent:'yes',page:location.pathname+'#shop',product:cur.name,productType:cur.group,size:ord.size,finSystem:document.getElementById('pSys').value,quantity:String(ord.qty||1),price:eur(cur.price),website:trap?trap.value:'',turnstileToken:token});
     fetch(window.LUSA_WAITLIST_URL,{method:'POST',mode:'no-cors',body:data})
-      .then(function(){ form.reset(); status.textContent='Request sent. Check the Pre-sale tab to confirm it was saved.'; button.disabled=false; button.textContent='Join pre-sale list'; resetPreSaleTurnstile(); })
+      .then(function(){
+        if(window.LUSA_TRACK_EVENT){
+          var selectedSystem=document.getElementById('pSys')?document.getElementById('pSys').value:'';
+          window.LUSA_TRACK_EVENT('presale_signup',{product:cur.name,size:ord.size,fin_system:selectedSystem});
+          window.LUSA_TRACK_EVENT('generate_lead',{lead_type:'pre_sale',item_name:cur.name});
+        }
+        form.reset(); status.textContent='Request sent. Check the Pre-sale tab to confirm it was saved.'; button.disabled=false; button.textContent='Join pre-sale list'; resetPreSaleTurnstile();
+      })
       .catch(function(){ button.disabled=false; button.textContent='Join pre-sale list'; status.textContent='Something went wrong. Please try again in a moment.'; resetPreSaleTurnstile(); });
   });
   info.addEventListener('change',function(e){
@@ -1343,8 +1475,8 @@
 
   /* split headings into words so they rise in one by one */
   steps.forEach(function(st){
-    var h = st.querySelector('h2');
-    h.innerHTML = h.textContent.split(' ').map(function(w, i){ return '<span class="w" style="transition-delay:' + (80 + i * 50) + 'ms">' + w + '</span>'; }).join(' ');
+    var h = st.querySelector('h1, h2');
+    if (h) h.innerHTML = h.textContent.split(' ').map(function(w, i){ return '<span class="w" style="transition-delay:' + (80 + i * 50) + 'ms">' + w + '</span>'; }).join(' ');
   });
 
   function setStep(i){
